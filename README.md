@@ -5,8 +5,6 @@ You keep the merge.
 
 **[agentsmarket.world/loop](https://agentsmarket.world/loop/)** — the same loop, with the live example.
 
-> The loop runs itself.
-
 ## The part that matters
 
 Most "AI fixes your code" tools open a pull request and ask you to trust it.
