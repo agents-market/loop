@@ -157,19 +157,29 @@ jobs:
               # below is what makes it resolvable.
               provider.setdefault('models', {}).setdefault(model_name, {'name': model_name})
           elif provider_name in ('openai', 'anthropic'):
-              # Both are built-in OpenCode providers, but the key has to be in
-              # this file all the same: the CLI is started without the runner's
-              # environment. The model is declared so an id newer than the
-              # bundled catalog still resolves.
+              # Both are built-in OpenCode providers, and a block under the
+              # built-in name is ignored: the CLI answers "Model unavailable"
+              # and never reads the key. A distinct id with the same npm
+              # package is honoured, and the request carries the key — proven
+              # against a local endpoint. The model id is rewritten to the
+              # alias so the adapter asks for the provider we configured.
               var = 'OPENAI_API_KEY' if provider_name == 'openai' else 'ANTHROPIC_API_KEY'
               key = os.environ.get(var, '')
               if not key:
                   print(f'::error::LAZY_REVIEW_MODEL asks for {provider_name}; set the {var} secret')
                   raise SystemExit(1)
-              provider = providers.setdefault(provider_name, {})
+              alias = f'{provider_name}-direct'
+              provider = providers.setdefault(alias, {})
               provider['npm'] = '@ai-sdk/openai' if provider_name == 'openai' else '@ai-sdk/anthropic'
-              provider.setdefault('options', {})['apiKey'] = key
+              options = provider.setdefault('options', {})
+              options['baseURL'] = (
+                  'https://api.openai.com/v1' if provider_name == 'openai'
+                  else 'https://api.anthropic.com/v1'
+              )
+              options['apiKey'] = key
               provider.setdefault('models', {}).setdefault(model_name, {'name': model_name})
+              with open(os.environ['GITHUB_ENV'], 'a') as env_file:
+                  env_file.write(f'MODEL={alias}/{model_name}\n')
           else:
               print(
                   f'::error::LAZY_REVIEW_MODEL names provider {provider_name!r}; '
