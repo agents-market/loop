@@ -65,6 +65,10 @@ gh variable set LAZY_FIX_PROVIDER --body opencode
 gh variable set LAZY_FIX_MODEL    --body deepseek-v4.1-flash
 ```
 
+The fix's own review is a separate call and reads a review key:
+`MINIMAX_API_KEY` (the default) or `OPENROUTER_API_KEY` with
+`LAZY_FIX_REVIEW_PROVIDER=openrouter`. The Go key fixes; it does not review.
+
 ## 3. Read the repository and write the policy
 
 You write `.agentsmarket/loop.yaml`; the template ships an example to edit.
