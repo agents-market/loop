@@ -146,8 +146,9 @@ conventions: |
   same assertion style, no new dependency.
 ```
 
-Every key above is optional except `tests.command`; a value in the file wins
-over a repository variable of the same name.
+Every key above is optional except `tests.command`, and a value in the file wins
+over a repository variable of the same name. Schema and precedence:
+[`docs/loop-policy.md`](https://github.com/agents-market/github-workflows/blob/main/docs/loop-policy.md).
 
 ## What it will not do
 

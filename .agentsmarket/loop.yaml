@@ -3,8 +3,8 @@
 # This is the example that ships with the template; your values will differ.
 # `ai-issue-fix.yml` reads this file before it reads a repository variable, so
 # a fork carries the policy and CI is not decided by a settings page nobody can
-# diff. The schema is the keys below; every one is optional except
-# `tests.command`.
+# diff. Schema and precedence:
+# https://github.com/agents-market/github-workflows/blob/main/docs/loop-policy.md
 #
 # Written by `lazy-init` (interview, then apply) or by hand. Nothing secret
 # belongs here: the provider key is a GitHub secret.
