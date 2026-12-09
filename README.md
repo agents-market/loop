@@ -13,7 +13,7 @@ fails on the old code and passes on the patch.
 
 Most "AI fixes your code" tools open a pull request and ask you to trust it.
 This one refuses its own patch when no test can tell the two trees apart. Two
-real attempts from [agents-market/main](https://github.com/agents-market/main):
+real attempts from our own repository (private):
 
 ```
 Attempt 1
@@ -28,10 +28,9 @@ suggested, it was green, and it proved nothing: the old code passed it too.
 The loop threw it away and spent the second attempt on a test that fails
 before the fix.
 
-The loop's own review is what found the weak test
-([#419](https://github.com/agents-market/main/issues/419)); the fix that
-survived is [#443](https://github.com/agents-market/main/pull/443). A second
-finding is a draft right now: [#452](https://github.com/agents-market/main/pull/452).
+The loop's own review is what found the weak test; the fix that survived was
+merged by a human, and a second finding is a draft right now. That repository is
+private, so the screenshots below are from a public one.
 
 Here is the same loop on a repository it had never seen,
 [`loop-smoke`](https://github.com/agents-market/loop-smoke): the finding it
@@ -141,8 +140,8 @@ nothing here is a subscription.
 
 Early, and honest about it. Proven end to end on two repositories:
 
-- [`agents-market/main`](https://github.com/agents-market/main) — 11 issues from one
-  nightly review, 2 tested patches, 1 merged.
+- `agents-market/main` (private) — 11 issues from one nightly review, 2 tested
+  patches, 1 merged.
 - [`agents-market/loop-smoke`](https://github.com/agents-market/loop-smoke) — a
   repository the loop had never seen, created to test the install path: 4
   findings, 2 draft pull requests, nothing merged. The first review attempt
