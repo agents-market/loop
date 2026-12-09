@@ -9,8 +9,9 @@ workflows chain them. The patch is accepted only if its new test fails on the ol
 code and passes on the patch. A human merges.
 
 **What it is not.** Not a merge bot. Not a hosted service. GitHub only, and the
-reference setup is Node. The test gate is the proof; the loop's own review does not
-veto a patch yet, and nothing reviews the patch itself.
+reference setup is Node. The test gate is the proof; the loop's own review is
+advisory by default and vetoes a patch when `review.block_on` in
+`.agentsmarket/loop.yaml` names a severity.
 
 **What you need from the human.** An API key — a runner cannot use their
 subscription, because a subscription is licensed to the vendor's own agent

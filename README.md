@@ -165,10 +165,11 @@ over a repository variable of the same name. Schema and precedence:
 - **Merge without being asked.** `autonomy: patch` is the default; `merge`
   needs the repository to allow auto-merge, and branch protection still decides.
 - **Push to a branch you own.** The branch is `agentsmarket/fix-<finding>`.
-- **Open a PR when its own review fails to run.** A crashed review is no review.
-  The review's findings do not veto the patch yet, and nothing reviews the patch
-  itself — the **test gate** is what proves it. A second review of the pull
-  request is a workflow you add, not one this template ships.
+- **Open a PR when its own review fails to run, or finds what the policy
+  blocks.** A crashed review is no review. The review's findings are written to
+  the issue; by default they are advisory, and they veto the patch when
+  `review.block_on` in `.agentsmarket/loop.yaml` names a severity. The **test
+  gate** is still what proves it.
 - **Fix a finding with no test**, unless `tests.require_test: false`.
 - **Know why the test passes.** If the new test is green on the old code too, it
   is refused: `the test passes on the old code too — it guards nothing`.
