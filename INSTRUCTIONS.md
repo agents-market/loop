@@ -14,7 +14,8 @@ veto a patch yet, and nothing reviews the patch itself.
 
 **What you need from the human.** An API key — a runner cannot use their
 subscription, because a subscription is licensed to the vendor's own agent
-(`MINIMAX_API_KEY` is the reference; `OPENROUTER_API_KEY` works too) — and their
+(`MINIMAX_API_KEY` is the reference; `OPENROUTER_API_KEY` and `OPENCODE_API_KEY`
+work too) — and their
 answer to one question:
 *which command is the gate?* `pnpm test` and `pnpm -r test` are different gates; do
 not guess between them.
@@ -53,6 +54,15 @@ gh secret set OPENROUTER_API_KEY
 gh variable set LAZY_REVIEW_MODEL --body "openrouter/anthropic/claude-3.5-sonnet"
 gh variable set LAZY_FIX_PROVIDER --body openrouter
 gh variable set LAZY_FIX_MODEL    --body "anthropic/claude-3.5-sonnet"
+```
+
+For OpenCode Go, the fix half only — the review half runs the agent CLI, which
+needs a key a runner can hold:
+
+```bash
+gh secret set OPENCODE_API_KEY
+gh variable set LAZY_FIX_PROVIDER --body opencode
+gh variable set LAZY_FIX_MODEL    --body deepseek-v4.1-flash
 ```
 
 ## 3. Read the repository and write the policy
