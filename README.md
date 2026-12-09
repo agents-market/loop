@@ -20,7 +20,7 @@ Attempt 1
 ::warning::the test passes on the old code too — it guards nothing
 
 Attempt 2
-::notice::the patch applies and the tests pass: packages/pipeline-action/src/inputs.ts, packages/pipeline-action/tests/inputs-normalize.test.ts
+::notice::the patch applies and the tests pass: action.yml, tests/action-manifest.test.ts
 ```
 
 The first attempt looked right. It was the test the review itself had
