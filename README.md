@@ -121,8 +121,9 @@ Schema, precedence and the two commands that write it:
   needs the repository to allow auto-merge, and branch protection still decides.
 - **Push to a branch you own.** The branch is `agentsmarket/fix-<finding>`.
 - **Open a PR when its own review fails to run.** A crashed review is no review.
-  The review's findings do not veto the patch yet — the **test gate** is what
-  proves it.
+  The review's findings do not veto the patch yet, and nothing reviews the patch
+  itself — the **test gate** is what proves it. A second review of the pull
+  request is a workflow you add, not one this template ships.
 - **Fix a finding with no test**, unless `tests.require_test: false`.
 - **Know why the test passes.** If the new test is green on the old code too, it
   is refused: `the test passes on the old code too — it guards nothing`.
