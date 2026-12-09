@@ -106,8 +106,10 @@ leaves it.
 agent CLI, so it needs a key a runner can hold: MiniMax, or OpenRouter with
 `LAZY_REVIEW_MODEL=openrouter/<model-id>`. The fix half also takes
 `LAZY_FIX_PROVIDER=opencode` — the Go gateway, `OPENCODE_API_KEY`, and a model
-the plan serves (`minimax-m3`, `deepseek-v4.1-flash`). One OpenRouter key
-covers both halves; a Go plan is the cheapest on an open-weight model.
+the plan serves (`minimax-m3`, `deepseek-v4.1-flash`). The review of the patch
+is its own call — `LAZY_FIX_REVIEW_PROVIDER` (MiniMax by default) — so a Go fix
+is still reviewed on MiniMax. One OpenRouter key covers both halves; a Go plan
+is the cheapest on an open-weight model.
 
 Without the template, the two workflows are two files in this repository:
 [`.github/workflows/lazy-review-daily.yml`](.github/workflows/lazy-review-daily.yml)
