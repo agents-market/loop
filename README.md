@@ -33,6 +33,14 @@ The loop's own review is what found the weak test
 survived is [#443](https://github.com/agents-market/main/pull/443). A second
 finding is a draft right now: [#452](https://github.com/agents-market/main/pull/452).
 
+Here is the same loop on a repository it had never seen,
+[`loop-smoke`](https://github.com/agents-market/loop-smoke): the finding it
+filed, and the draft it opened.
+
+![The issue the loop filed: severity, location, the quote, and what breaks if it is skipped](./docs/issue.png)
+
+![The draft fix: the patch and the test it added](./docs/fix-pr.png)
+
 ## How it works
 
 ```
