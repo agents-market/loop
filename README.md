@@ -124,15 +124,24 @@ Schema, precedence and the two commands that write it:
 
 ## What it costs
 
-Three steps, two model calls each: one review, one fix attempt (at most two),
-one review of the fix. On MiniMax that is cents per finding. The model bill is
-yours; nothing here is a subscription.
+A review is one model call. A fix is two per attempt — one to read the finding,
+one to write the patch — and the loop allows two attempts, so a finding costs at
+most five calls. On MiniMax that is cents per finding. The model bill is yours;
+nothing here is a subscription.
 
 ## Status
 
-Early, and honest about it. Proven end to end on one repository
-(`agents-market/main`): 11 issues, 3 draft fix pull requests, 1 merged, 12
-attempts — 11 of the failures were the plumbing, one was the model. The
-plumbing is fixed. The next 3 repositories are the experiment.
+Early, and honest about it. Proven end to end on two repositories:
+
+- [`agents-market/main`](https://github.com/agents-market/main) — 11 issues from one
+  nightly review, 2 tested patches, 1 merged.
+- [`agents-market/loop-smoke`](https://github.com/agents-market/loop-smoke) — a
+  repository the loop had never seen, created to test the install path: 4
+  findings, 2 draft pull requests, nothing merged. The first review attempt
+  failed on the provider; the second filed four real findings, and the fixes
+  came back with tests.
+
+Of the failures along the way, almost all were the plumbing, not the model. The
+plumbing is what got fixed. The next 3 repositories are the experiment.
 
 MIT.
