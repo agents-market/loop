@@ -12,8 +12,9 @@ code and passes on the patch. A human merges.
 reference setup is Node. The test gate is the proof; the loop's own review does not
 veto a patch yet, and nothing reviews the patch itself.
 
-**What you need from the human.** A provider key (`MINIMAX_API_KEY` is the
-reference; `OPENROUTER_API_KEY` works too) and their answer to one question:
+**What you need from the human.** A provider key — `MINIMAX_API_KEY` is the
+reference, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` and `OPENROUTER_API_KEY` work
+too — and their answer to one question:
 *which command is the gate?* `pnpm test` and `pnpm -r test` are different gates; do
 not guess between them.
 
@@ -44,7 +45,18 @@ permission.
 gh secret set MINIMAX_API_KEY          # paste when prompted
 ```
 
-One secret. The reference install runs MiniMax end to end. For OpenRouter:
+One secret. The reference install runs MiniMax end to end. For a key you
+already have, set the secret and two variables — the review takes
+`<provider>/<model>`, the fix takes the two halves separately:
+
+```bash
+gh secret set OPENAI_API_KEY          # or ANTHROPIC_API_KEY
+gh variable set LAZY_REVIEW_MODEL --body "openai/gpt-6.2-sol"
+gh variable set LAZY_FIX_PROVIDER --body openai
+gh variable set LAZY_FIX_MODEL    --body "gpt-6.2-sol"
+```
+
+For OpenRouter:
 
 ```bash
 gh secret set OPENROUTER_API_KEY
