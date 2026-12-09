@@ -3,11 +3,41 @@
 A repository that reviews itself and only proposes a change a test can prove.
 You keep the merge.
 
-Two GitHub workflows and one file of policy. The review files one issue per
-finding. The fix turns one issue into one **draft** pull request whose new test
-fails on the old code and passes on the patch.
+Three parts — a review, a fixer and a policy writer — and two GitHub workflows
+that chain them. Each part works alone.
 
 > The loop runs itself. You keep the merge.
+
+## One command
+
+The review needs no GitHub, no secret and no workflow. In a checkout of yours,
+with an OpenCode, Claude Code or Codex CLI already configured:
+
+```bash
+# once per machine: a key with no money on it, only what downloads a pipeline
+npx -y @agentsmarket/cli@0.33.0 init
+
+# the review, through the agent CLI you already use
+npx -y @agentsmarket/cli@0.33.0 pipeline call lazy-review --local --human \
+  --inputs '{"scope": "HEAD .", "adapter": "opencode@1.1.0"}'
+```
+
+It reads the scope, prints findings with the code each one is about, and
+changes nothing. Add `"dry_run": false` to file each finding as an issue through
+`gh`, and `"model": "<provider>/<id>"` if the adapter's default is not the model
+you want. The code is read on your machine; nothing is uploaded.
+
+## Three parts
+
+| Part | What it does | Where it runs |
+|---|---|---|
+| `lazy-review` | finds: severity, location, the quote, what breaks, what is not checked | your machine, or a nightly workflow that files issues |
+| `lazy-fix` | one issue → one **draft** pull request: the smallest patch plus the test that fails before it | GitHub Actions, because it pushes a branch |
+| `lazy-init` | reads the repository, asks 0–8 questions the files cannot answer, writes `loop.yaml` with a rationale per value | your machine; optional |
+
+The two workflows are the glue: `lazy-review-daily.yml` runs the review and
+files one issue per finding; `ai-issue-fix.yml` runs the fix for one issue, and
+the test gate decides whether a pull request may exist.
 
 ## The part that matters
 
@@ -61,34 +91,38 @@ repository allows auto-merge.
 
 ## Install
 
-Five steps, about ten minutes. [`INSTRUCTIONS.md`](INSTRUCTIONS.md) is the same
-thing written for an AI agent to execute.
+Four steps. [`INSTRUCTIONS.md`](INSTRUCTIONS.md) is the same thing written for
+an AI agent to execute.
 
 ```bash
-# 1. the CLI and an identity (no money; it is what installs a pipeline)
-npm i -g @agentsmarket/cli@0.33.0 && agentsmarket init
+# 1. the template, as a new repository of yours
+gh repo create my-repo --template agents-market/loop --private
 
-# 2. the two workflows
-mkdir -p .github/workflows
-base=https://raw.githubusercontent.com/agents-market/github-workflows/main/workflows
-curl -fsSL "$base/lazy-review-daily.yml" -o .github/workflows/lazy-review-daily.yml
-curl -fsSL "$base/ai-issue-fix.yml"      -o .github/workflows/ai-issue-fix.yml
-
-# 3. the provider key
+# 2. the provider key (the reference install uses MiniMax; OpenRouter works too)
 gh secret set MINIMAX_API_KEY
 
-# 4. the policy — or copy .agentsmarket/loop.yaml from this repo and edit it
-agentsmarket pipeline call lazy-init --local --inputs /tmp/loop-interview.json
-agentsmarket pipeline call lazy-init --local --inputs /tmp/loop-apply.json
+# 3. the only setting with no default — in .agentsmarket/loop.yaml:
+#      tests:
+#        command: <the test command your CI already trusts>
 
-# 5. one run by hand: findings first, then the fix for one of them
-gh workflow run lazy-review-daily.yml -f dry_run=false -f scope='HEAD .' -f min_severity=should_fix
-gh workflow run ai-issue-fix.yml -f issue_number=<the issue number>
+# 4. one run by hand; it files the issues and starts their fixes
+gh workflow run lazy-review-daily.yml -f dry_run=false
 ```
 
-The review is scheduled at 03:17 UTC already; each new issue dispatches the fix
-by name, because a run started by `GITHUB_TOKEN` does not start another
-workflow.
+No local CLI, no identity, no snapshot: the runner installs the CLI and the
+pipelines itself. The review is scheduled at 03:17 UTC from then on, and each
+issue it files dispatches its own fix, because a run started by `GITHUB_TOKEN`
+does not start another workflow.
+
+**Providers.** MiniMax is the reference — the one we run end to end. OpenRouter
+is wired for both halves: set `LAZY_REVIEW_MODEL` (e.g.
+`openrouter/anthropic/claude-3.5-sonnet`), `LAZY_FIX_PROVIDER=openrouter` and
+`LAZY_FIX_MODEL` (e.g. `anthropic/claude-3.5-sonnet`), and add the
+`OPENROUTER_API_KEY` secret.
+
+Without the template, the two workflows are two files in this repository:
+[`.github/workflows/lazy-review-daily.yml`](.github/workflows/lazy-review-daily.yml)
+and [`ai-issue-fix.yml`](.github/workflows/ai-issue-fix.yml).
 
 ## The policy is a file
 
@@ -112,8 +146,8 @@ conventions: |
   same assertion style, no new dependency.
 ```
 
-Schema, precedence and the two commands that write it:
-[`docs/loop-policy.md`](https://github.com/agents-market/github-workflows/blob/main/docs/loop-policy.md).
+Every key above is optional except `tests.command`; a value in the file wins
+over a repository variable of the same name.
 
 ## What it will not do
 
@@ -129,6 +163,8 @@ Schema, precedence and the two commands that write it:
   is refused: `the test passes on the old code too — it guards nothing`.
 - **Work anywhere but GitHub**, or on a stack other than Node/pnpm without
   editing the setup steps.
+- **Run on any provider.** Two are wired: MiniMax (proven end to end) and
+  OpenRouter (wired, model resolution tested, no full run yet).
 
 ## What it costs
 

@@ -3,23 +3,59 @@
 This file is for an AI agent (you) to read and execute. It is the machine-readable
 version of https://agentsmarket.world/loop — read it instead of the page.
 
-**What this is.** Two GitHub workflows and one policy file. `lazy-review` reads the
-repository on a schedule and files one issue per finding. `ai-issue-fix` reads one
-issue, writes the smallest patch and a test, and opens a **draft** pull request. The
-patch is accepted only if the test fails on the old code and passes on the patch. A
-human merges.
+**What this is.** Three parts: `lazy-review` finds, `lazy-fix` turns one issue into
+one **draft** pull request with a test, `lazy-init` writes the policy. Two GitHub
+workflows chain them. The patch is accepted only if its new test fails on the old
+code and passes on the patch. A human merges.
 
-**What it is not.** Not a merge bot. Not a hosted service. GitHub only. The test gate
-is the proof; the loop's own review is a smoke test and does not veto a patch yet.
+**What it is not.** Not a merge bot. Not a hosted service. GitHub only, and the
+reference setup is Node. The test gate is the proof; the loop's own review does not
+veto a patch yet, and nothing reviews the patch itself.
 
-**What you need from the human before step 2.** A provider key (`MINIMAX_API_KEY` is
-what the reference install uses) and their answer to one question: *which command is
-the gate?* `pnpm test` and `pnpm -r test` are different gates; do not guess between
-them.
+**What you need from the human.** A provider key (`MINIMAX_API_KEY` is the
+reference; `OPENROUTER_API_KEY` works too) and their answer to one question:
+*which command is the gate?* `pnpm test` and `pnpm -r test` are different gates; do
+not guess between them.
 
 ---
 
-## 1. Read the repository
+## 1. Create the repository from the template
+
+```bash
+gh repo create <owner>/<name> --template agents-market/loop --private
+```
+
+For an existing repository, copy the two files instead:
+
+```bash
+mkdir -p .github/workflows
+base=https://raw.githubusercontent.com/agents-market/loop/main/.github/workflows
+curl -fsSL "$base/lazy-review-daily.yml" -o .github/workflows/lazy-review-daily.yml
+curl -fsSL "$base/ai-issue-fix.yml"      -o .github/workflows/ai-issue-fix.yml
+```
+
+Do not edit the workflows beyond the pins at the top. If the organisation forbids
+the permissions they ask for, the push fails with `403` and the error names the
+permission.
+
+## 2. The secret
+
+```bash
+gh secret set MINIMAX_API_KEY          # paste when prompted
+```
+
+One secret. The reference install runs MiniMax end to end. For OpenRouter:
+
+```bash
+gh secret set OPENROUTER_API_KEY
+gh variable set LAZY_REVIEW_MODEL --body "openrouter/anthropic/claude-3.5-sonnet"
+gh variable set LAZY_FIX_PROVIDER --body openrouter
+gh variable set LAZY_FIX_MODEL    --body "anthropic/claude-3.5-sonnet"
+```
+
+## 3. Read the repository and write the policy
+
+You write `.agentsmarket/loop.yaml`; the template ships an example to edit.
 
 Read these, and only these:
 
@@ -35,97 +71,34 @@ Never read `.env`, key files, `secrets/`, or anything the human did not point at
 Never send a lockfile's contents: the manifest says `pnpm` or `npm`, which is all the
 policy needs.
 
-## 2. Build the snapshot
+Write the file:
 
-Ten to twenty files, each truncated to 6000 characters, no secrets:
-
-```json
-{
-  "mode": "interview",
-  "goal": "Review the code nightly and open a tested draft fix for each finding; a human merges.",
-  "repo_files": {
-    "package.json": "…",
-    ".github/workflows/ci.yml": "…",
-    "README.md": "…"
-  }
-}
+```yaml
+version: 1
+autonomy: patch
+tests:
+  command: pnpm -r test        # the gate; ask the human, do not guess
+  setup: pnpm install --frozen-lockfile
+  working_directory: .
+  glob: '\.(test|spec)\.'
+  require_test: true
+limits:
+  max_open_prs: 3
+conventions: |
+  Concrete rules a fix must follow: the package manager, where tests live, how a
+  fix should look. Not adjectives.
 ```
 
-Write it to `/tmp/loop-interview.json`.
-
-## 3. Interview
-
-```bash
-agentsmarket pipeline call lazy-init --local --no-color \
-  --inputs "$(cat /tmp/loop-interview.json)"
-```
-
-The answer is `{questions: [{id, question, why, proposal}], notes}`. Ask the human
-every question that came back, in your own words, and wait. Do not answer for them;
-`proposal` is a default, not an answer. An empty list is a valid interview — the
-files answered everything — and you go straight to step 4 with `"answers": {}`.
-
-If the command fails because there is no identity on this machine:
-`npm i -g @agentsmarket/cli@0.33.0 && agentsmarket init`, then retry.
-
-## 4. Apply
-
-```json
-{
-  "mode": "apply",
-  "goal": "…the same goal…",
-  "repo_files": { "…the same snapshot…": "" },
-  "answers": { "tests.command": "pnpm -r test" }
-}
-```
-
-```bash
-agentsmarket pipeline call lazy-init --local --no-color \
-  --inputs "$(cat /tmp/loop-apply.json)"
-```
-
-You get `{policy, rationale, notes}`. Write `policy` to `.agentsmarket/loop.yaml`:
-
-- serialize it as YAML, not JSON;
-- `conventions` is a block scalar (`|`) and may wrap;
-- regexes keep their backslashes — single-quote them: `glob: '\.(test|spec)\.'`;
-- nothing secret goes in this file.
-
-Then check that the file parses, and that `tests.command` is a command you have seen
-in the CI:
+Then check that it parses, and that `tests.command` is a command you have seen in the
+CI:
 
 ```bash
 python3 -c "import yaml; print(yaml.safe_load(open('.agentsmarket/loop.yaml'))['tests']['command'])"
 ```
 
-If `notes` says a value is a guess (the ceiling, the glob), tell the human which one
-before you commit.
+Nothing secret goes in this file.
 
-## 5. Install the two workflows
-
-```bash
-mkdir -p .github/workflows
-base=https://raw.githubusercontent.com/agents-market/github-workflows/main/workflows
-curl -fsSL "$base/lazy-review-daily.yml" -o .github/workflows/lazy-review-daily.yml
-curl -fsSL "$base/ai-issue-fix.yml"      -o .github/workflows/ai-issue-fix.yml
-```
-
-Do not edit them beyond the pins at the top. If the repository's default workflow
-permissions are read-only, the workflows' own `permissions:` blocks still grant what
-they need; if the organisation forbids it, the push fails with `403` and the error
-names the permission.
-
-## 6. The secret
-
-```bash
-gh secret set MINIMAX_API_KEY          # paste when prompted
-```
-
-One secret. The pipelines run on the model the key belongs to; the workflow's
-`LAZY_FIX_PROVIDER` / `LAZY_FIX_MODEL` variables change it, and so does
-`LAZY_FIX_PROVIDER` for the review half.
-
-## 7. One run by hand
+## 4. One run by hand
 
 ```bash
 gh workflow run lazy-review-daily.yml \
@@ -138,13 +111,14 @@ Wait for the run, then list what it filed:
 gh issue list --label agentsmarket-audit --state open
 ```
 
-Pick one `should_fix` issue and run the fix for it:
+The review dispatches the fix for each issue it files. A second fix for one issue
+can be started by number:
 
 ```bash
 gh workflow run ai-issue-fix.yml -f issue_number=<N>
 ```
 
-## 8. Verify the loop
+## 5. Verify the loop
 
 Four things are true when it worked:
 
@@ -160,6 +134,62 @@ Four things are true when it worked:
 If the run ends without a pull request, the issue has a comment with the reason. Read
 it before changing anything.
 
+---
+
+## Optional: let `lazy-init` write the policy
+
+Use this when the repository is large or the human wants the policy justified. It
+returns questions first, then the policy with a rationale per value.
+
+Build a snapshot of ten to twenty files, each truncated to 6000 characters, no
+secrets:
+
+```json
+{
+  "mode": "interview",
+  "goal": "Review the code nightly and open a tested draft fix for each finding; a human merges.",
+  "repo_files": {
+    "package.json": "…",
+    ".github/workflows/ci.yml": "…",
+    "README.md": "…"
+  }
+}
+```
+
+Write it to `/tmp/loop-interview.json`, then:
+
+```bash
+npx -y @agentsmarket/cli@0.33.0 pipeline call lazy-init --local --no-color \
+  --inputs "$(cat /tmp/loop-interview.json)"
+```
+
+The answer is `{questions: [{id, question, why, proposal}], notes}`. Ask the human
+every question that came back, in your own words, and wait. Do not answer for them;
+`proposal` is a default, not an answer. An empty list is a valid interview — the
+files answered everything — and you go straight to apply with `"answers": {}`.
+
+```json
+{
+  "mode": "apply",
+  "goal": "…the same goal…",
+  "repo_files": { "…the same snapshot…": "" },
+  "answers": { "tests.command": "pnpm -r test" }
+}
+```
+
+Write `/tmp/loop-apply.json` and run the same command. You get
+`{policy, rationale, notes}`. Write `policy` to `.agentsmarket/loop.yaml`:
+
+- serialize it as YAML, not JSON;
+- `conventions` is a block scalar (`|`) and may wrap;
+- regexes keep their backslashes — single-quote them: `glob: '\.(test|spec)\.'`;
+- nothing secret goes in this file.
+
+If `notes` says a value is a guess (the ceiling, the glob), tell the human which one
+before you commit.
+
+---
+
 ## Failure modes
 
 | The log says | What it means | What to do |
@@ -170,6 +200,7 @@ it before changing anything.
 | `the finding is not mechanically fixable` | the finding needs a decision, not an edit | close or split it |
 | no `policy:` line | the file was not at `.agentsmarket/loop.yaml` in the checkout | check the path and the branch |
 | `Set the repository variable LAZY_FIX_TEST_COMMAND` | neither the file nor a variable names the gate | fix `tests.command` in the policy |
+| `LAZY_REVIEW_MODEL asks for openrouter; set the OPENROUTER_API_KEY secret` | the model names a provider whose key is missing | set the secret |
 
 ## Do not
 
@@ -181,7 +212,7 @@ it before changing anything.
 
 ## Report to the human
 
-- the policy file, and the one value `notes` called a guess;
+- the policy file, and the value you had to ask about;
 - the first issue the review filed, with its severity;
 - the draft pull request, and the line that proves the test was red before the fix;
-- the cost of one review and one fix attempt in model calls (2 + 2 + 2).
+- the cost of one cycle: one review call, up to four fix calls.
