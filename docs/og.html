@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>agents-market/loop — social preview</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 1280px;
+    height: 640px;
+    overflow: hidden;
+  }
+
+  body {
+    background:
+      radial-gradient(820px 460px at 94% 2%, rgba(52, 211, 153, 0.07), transparent 72%),
+      #050c0b;
+    color: #e7f3ef;
+    font-family: "Lato", "DejaVu Sans", "Liberation Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono {
+    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 58px 76px 56px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .label {
+    font-size: 17px;
+    letter-spacing: 0.06em;
+    color: rgba(110, 231, 183, 0.78);
+  }
+
+  h1 {
+    margin-top: 30px;
+    font-size: 70px;
+    line-height: 1.14;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    background: linear-gradient(98deg, #ecfdf5 0%, #a7f3d0 45%, #6ee7b7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  h1 .line { display: block; }
+
+  .term {
+    margin-top: 58px;
+    align-self: flex-start;
+    border: 1px solid rgba(110, 231, 183, 0.16);
+    border-radius: 12px;
+    background: rgba(8, 24, 21, 0.72);
+    padding: 26px 32px 28px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    align-items: baseline;
+    column-gap: 20px;
+    font-size: 24px;
+    line-height: 1.55;
+    white-space: nowrap;
+  }
+
+  .row + .row { margin-top: 6px; }
+
+  .attempt { color: #64807a; }
+  .bad  { color: #f87171; }
+  .good { color: #34d399; }
+
+  .footer {
+    margin-top: auto;
+    font-size: 17px;
+    letter-spacing: 0.02em;
+    color: #62746f;
+  }
+
+  .footer .dot { color: #34d399; padding: 0 2px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="label mono">agents-market/loop</div>
+
+    <h1>
+      <span class="line">The loop runs itself.</span>
+      <span class="line">You keep the merge.</span>
+    </h1>
+
+    <div class="term mono">
+      <div class="row">
+        <span class="attempt">attempt 1</span>
+        <span class="bad">the test passes on the old code too — it guards nothing</span>
+      </div>
+      <div class="row">
+        <span class="attempt">attempt 2</span>
+        <span class="good">the patch applies and the tests pass</span>
+      </div>
+    </div>
+
+    <div class="footer">MIT <span class="dot">·</span> two GitHub workflows <span class="dot">·</span> one policy file</div>
+  </div>
+</body>
+</html>
