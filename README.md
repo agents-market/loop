@@ -3,10 +3,37 @@
 A repository that reviews itself and only proposes a change a test can prove.
 You keep the merge.
 
-Three parts — a review, a fixer and a policy writer — and two GitHub workflows
-that chain them. Each part works alone.
+**[agentsmarket.world/loop](https://agentsmarket.world/loop/)** — the same loop, with the live example.
 
-> The loop runs itself. You keep the merge.
+> The loop runs itself.
+
+## The part that matters
+
+Most "AI fixes your code" tools open a pull request and ask you to trust it.
+This one refuses its own patch when no test can tell the two trees apart. Two
+real attempts from our own repository (private):
+
+```
+Attempt 1
+::warning::the test passes on the old code too — it guards nothing
+
+Attempt 2
+::notice::the patch applies and the tests pass: action.yml, tests/action-manifest.test.ts
+```
+
+The first attempt looked right. It was the test the review itself had
+suggested, it was green, and it proved nothing: the old code passed it too.
+The loop threw it away and spent the second attempt on a test that fails
+before the fix.
+
+The loop's own review is what found the weak test; the fix that survived was
+merged by a human, and a second finding is a draft right now. That repository
+is private, so the screenshot below is from a public one.
+
+Here is the same loop on a repository it had never seen,
+[`loop-smoke`](https://github.com/agents-market/loop-smoke): the draft it opened.
+
+![The draft fix: the patch and the test it added](./docs/fix-pr.png)
 
 ## One command
 
@@ -29,65 +56,22 @@ you want. The code is read on your machine; nothing is uploaded.
 
 ## Three parts
 
+A review, a fixer and a policy writer — and two GitHub workflows that chain
+them. Each part works alone.
+
 | Part | What it does | Where it runs |
 |---|---|---|
 | `lazy-review` | finds: severity, location, the quote, what breaks, what is not checked | your machine, or a nightly workflow that files issues |
 | `lazy-fix` | one issue → one **draft** pull request: the smallest patch plus the test that fails before it | GitHub Actions, because it pushes a branch |
 | `lazy-init` | reads the repository, asks 0–8 questions the files cannot answer, writes `loop.yaml` with a rationale per value | your machine; optional |
 
-The two workflows are the glue: `lazy-review-daily.yml` runs the review and
-files one issue per finding; `ai-issue-fix.yml` runs the fix for one issue, and
-the test gate decides whether a pull request may exist.
+`lazy-review-daily.yml` runs the review and files one issue per finding;
+`ai-issue-fix.yml` runs the fix for one issue, and the test gate decides
+whether a pull request may exist.
 
-## The part that matters
-
-Most "AI fixes your code" tools open a pull request and ask you to trust it.
-This one refuses its own patch when no test can tell the two trees apart. Two
-real attempts from our own repository (private):
-
-```
-Attempt 1
-::warning::the test passes on the old code too — it guards nothing
-
-Attempt 2
-::notice::the patch applies and the tests pass: action.yml, tests/action-manifest.test.ts
-```
-
-The first attempt looked right. It was the test the review itself had
-suggested, it was green, and it proved nothing: the old code passed it too.
-The loop threw it away and spent the second attempt on a test that fails
-before the fix.
-
-The loop's own review is what found the weak test; the fix that survived was
-merged by a human, and a second finding is a draft right now. That repository is
-private, so the screenshots below are from a public one.
-
-Here is the same loop on a repository it had never seen,
-[`loop-smoke`](https://github.com/agents-market/loop-smoke): the finding it
-filed, and the draft it opened.
+One finding, filed in [`loop-smoke`](https://github.com/agents-market/loop-smoke):
 
 ![The issue the loop filed: severity, location, the quote, and what breaks if it is skipped](./docs/issue.png)
-
-![The draft fix: the patch and the test it added](./docs/fix-pr.png)
-
-## How it works
-
-```
-lazy-review ──▶ issue ──▶ lazy-fix ──▶ test gate ──▶ draft PR ──▶ you
-  nightly        one per     one patch    red before,     Closes #N
-  03:17 UTC      finding     + one test   green after
-```
-
-| Rung | What happens | Who decides |
-|---|---|---|
-| `plan` | `lazy-review` decides what is wrong and files one issue per finding | the model |
-| `issue` | the issue is the unit of work | you may edit or close it |
-| `patch` | a draft pull request whose new test is red before the fix, green after | the workflow |
-| `merge` | `autonomy: merge` marks it ready and enables auto-merge — only if the repository allows it | branch protection |
-| `release` | a separate workflow; the loop never tags or publishes | you |
-
-`patch` is the default. Nothing merges unless you ask for `merge` and the
-repository allows auto-merge.
 
 ## Install
 
@@ -95,7 +79,7 @@ Four steps. [`INSTRUCTIONS.md`](INSTRUCTIONS.md) is the same thing written for
 an AI agent to execute.
 
 ```bash
-# 1. the template, as a new repository of yours
+# 1. the template, as a new repository of yours — or the two workflow files into an existing repo
 gh repo create my-repo --template agents-market/loop --private
 
 # 2. the provider key (the reference install uses MiniMax; OpenRouter works too)
@@ -123,6 +107,25 @@ is wired for both halves: set `LAZY_REVIEW_MODEL` (e.g.
 Without the template, the two workflows are two files in this repository:
 [`.github/workflows/lazy-review-daily.yml`](.github/workflows/lazy-review-daily.yml)
 and [`ai-issue-fix.yml`](.github/workflows/ai-issue-fix.yml).
+
+## How it works
+
+```
+lazy-review ──▶ issue ──▶ lazy-fix ──▶ test gate ──▶ draft PR ──▶ you
+  nightly        one per     one patch    red before,     Closes #N
+  03:17 UTC      finding     + one test   green after
+```
+
+| Rung | What happens | Who decides |
+|---|---|---|
+| `plan` | `lazy-review` decides what is wrong and files one issue per finding | the model |
+| `issue` | the issue is the unit of work | you may edit or close it |
+| `patch` | a draft pull request whose new test is red before the fix, green after | the workflow |
+| `merge` | `autonomy: merge` marks it ready and enables auto-merge — only if the repository allows it | branch protection |
+| `release` | a separate workflow; the loop never tags or publishes | you |
+
+`patch` is the default. Nothing merges unless you ask for `merge` and the
+repository allows auto-merge.
 
 ## The policy is a file
 
