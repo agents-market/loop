@@ -64,8 +64,8 @@ them. Each part works alone.
 | `lazy-init` | reads the repository, asks 0–8 questions the files cannot answer, writes `loop.yaml` with a rationale per value | your machine; optional |
 
 `lazy-review-daily.yml` runs the review and files one issue per finding;
-`ai-issue-fix.yml` runs the fix for one issue, and the test gate decides
-whether a pull request may exist.
+`ai-issue-fix.yml` runs the fix for one issue, and two gates decide whether a
+pull request may exist: the test gate, and the review gate the policy sets.
 
 One finding, filed in [`loop-smoke`](https://github.com/agents-market/loop-smoke):
 
@@ -116,16 +116,16 @@ and [`ai-issue-fix.yml`](.github/workflows/ai-issue-fix.yml).
 ## How it works
 
 ```
-lazy-review ──▶ issue ──▶ lazy-fix ──▶ test gate ──▶ draft PR ──▶ you
-  nightly        one per     one patch    red before,     Closes #N
-  03:17 UTC      finding     + one test   green after
+lazy-review ──▶ issue ──▶ lazy-fix ──▶ test gate ──▶ review gate ──▶ draft PR ──▶ you
+  nightly        one per     one patch    red before,    findings in     Closes #N
+  03:17 UTC      finding     + one test   green after    the diff
 ```
 
 | Rung | What happens | Who decides |
 |---|---|---|
 | `plan` | `lazy-review` decides what is wrong and files one issue per finding | the model |
 | `issue` | the issue is the unit of work | you may edit or close it |
-| `patch` | a draft pull request whose new test is red before the fix, green after | the workflow |
+| `patch` | a draft pull request whose new test is red before the fix, green after, and whose review found nothing `review.block_on` names | the workflow |
 | `merge` | `autonomy: merge` marks it ready and enables auto-merge — only if the repository allows it | branch protection |
 | `release` | a separate workflow; the loop never tags or publishes | you |
 
@@ -149,6 +149,10 @@ tests:
   require_test: true
 limits:
   max_open_prs: 3
+review:
+  on_diff: true
+  block_on: []     # a floor: [high] blocks high and critical; [] is advisory
+  advisory_on: [low]
 conventions: |
   TypeScript monorepo; vitest. A fix follows the file it edits: same imports,
   same assertion style, no new dependency.
@@ -163,10 +167,12 @@ over a repository variable of the same name. Schema and precedence:
 - **Merge without being asked.** `autonomy: patch` is the default; `merge`
   needs the repository to allow auto-merge, and branch protection still decides.
 - **Push to a branch you own.** The branch is `agentsmarket/fix-<finding>`.
-- **Open a PR when its own review fails to run.** A crashed review is no review.
-  The review's findings do not veto the patch yet, and nothing reviews the patch
-  itself — the **test gate** is what proves it. A second review of the pull
-  request is a workflow you add, not one this template ships.
+- **Open a PR when its own review fails to run, or says no.** A crashed review is
+  no review, and a finding at or above `review.block_on` in
+  `.agentsmarket/loop.yaml` opens nothing either. Nothing blocks until that file
+  names what should — the first version of the gate is advisory. The review still
+  runs on the diff, not on the pull request: a second review of the pull request
+  is a workflow you add, not one this template ships.
 - **Fix a finding with no test**, unless `tests.require_test: false`.
 - **Know why the test passes.** If the new test is green on the old code too, it
   is refused: `the test passes on the old code too — it guards nothing`.

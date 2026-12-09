@@ -6,11 +6,12 @@ version of https://agentsmarket.world/loop — read it instead of the page.
 **What this is.** Three parts: `lazy-review` finds, `lazy-fix` turns one issue into
 one **draft** pull request with a test, `lazy-init` writes the policy. Two GitHub
 workflows chain them. The patch is accepted only if its new test fails on the old
-code and passes on the patch. A human merges.
+code and passes on the patch, and, once the policy names what blocks, if the
+review of the diff found nothing at or above `review.block_on`. A human merges.
 
 **What it is not.** Not a merge bot. Not a hosted service. GitHub only, and the
-reference setup is Node. The test gate is the proof; the loop's own review does not
-veto a patch yet, and nothing reviews the patch itself.
+reference setup is Node. The test gate is the proof; the review gate reports
+everything and blocks nothing until the policy says what should.
 
 **What you need from the human.** An API key — a runner cannot use their
 subscription, because a subscription is licensed to the vendor's own agent
@@ -96,6 +97,10 @@ tests:
   require_test: true
 limits:
   max_open_prs: 3
+review:
+  on_diff: true
+  block_on: []     # a floor: [high] blocks high and critical; [] is advisory
+  advisory_on: [low]
 conventions: |
   Concrete rules a fix must follow: the package manager, where tests live, how a
   fix should look. Not adjectives.
