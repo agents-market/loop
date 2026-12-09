@@ -12,8 +12,10 @@ code and passes on the patch. A human merges.
 reference setup is Node. The test gate is the proof; the loop's own review does not
 veto a patch yet, and nothing reviews the patch itself.
 
-**What you need from the human.** A provider key (`MINIMAX_API_KEY` is the
-reference; `OPENROUTER_API_KEY` works too) and their answer to one question:
+**What you need from the human.** An API key — a runner cannot use their
+subscription, because a subscription is licensed to the vendor's own agent
+(`MINIMAX_API_KEY` is the reference; `OPENROUTER_API_KEY` works too) — and their
+answer to one question:
 *which command is the gate?* `pnpm test` and `pnpm -r test` are different gates; do
 not guess between them.
 

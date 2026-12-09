@@ -96,6 +96,12 @@ pipelines itself. The review is scheduled at 03:17 UTC from then on, and each
 issue it files dispatches its own fix, because a run started by `GITHUB_TOKEN`
 does not start another workflow.
 
+**A subscription or an API key.** The workflows run on a runner, so they need an
+API key: a subscription is licensed to the vendor's own agent, not to a runner.
+If you have a subscription instead, the local command above is the path — it
+runs inside the agent CLI on your machine, under your own plan, and no key
+leaves it.
+
 **Providers.** MiniMax is the reference — the one we run end to end. OpenRouter
 is wired for both halves: set `LAZY_REVIEW_MODEL` (e.g.
 `openrouter/anthropic/claude-3.5-sonnet`), `LAZY_FIX_PROVIDER=openrouter` and
