@@ -102,11 +102,12 @@ If you have a subscription instead, the local command above is the path — it
 runs inside the agent CLI on your machine, under your own plan, and no key
 leaves it.
 
-**Providers.** MiniMax is the reference — the one we run end to end. OpenRouter
-is wired for both halves: set `LAZY_REVIEW_MODEL` (e.g.
-`openrouter/anthropic/claude-3.5-sonnet`), `LAZY_FIX_PROVIDER=openrouter` and
-`LAZY_FIX_MODEL` (e.g. `anthropic/claude-3.5-sonnet`), and add the
-`OPENROUTER_API_KEY` secret.
+**Providers.** MiniMax, OpenRouter and OpenCode Go. The review half runs the
+agent CLI, so it needs a key a runner can hold: MiniMax, or OpenRouter with
+`LAZY_REVIEW_MODEL=openrouter/<model-id>`. The fix half also takes
+`LAZY_FIX_PROVIDER=opencode` — the Go gateway, `OPENCODE_API_KEY`, and a model
+the plan serves (`minimax-m3`, `deepseek-v4.1-flash`). One OpenRouter key
+covers both halves; a Go plan is the cheapest on an open-weight model.
 
 Without the template, the two workflows are two files in this repository:
 [`.github/workflows/lazy-review-daily.yml`](.github/workflows/lazy-review-daily.yml)
