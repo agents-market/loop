@@ -1,0 +1,41 @@
+# The policy of the loop.
+#
+# This is the example that ships with the template; your values will differ.
+# `ai-issue-fix.yml` reads this file before it reads a repository variable, so
+# a fork carries the policy and CI is not decided by a settings page nobody can
+# diff. Schema and precedence:
+# https://github.com/agents-market/github-workflows/blob/main/docs/loop-policy.md
+#
+# Written by `lazy-init` (interview, then apply) or by hand. Nothing secret
+# belongs here: the provider key is a GitHub secret.
+version: 1
+
+# One draft pull request per finding, and a human merges it.
+autonomy: patch
+
+tests:
+  # The gate: a patch is accepted only when this command is red on the old code
+  # and green on the patch. There is no safe default — name the command your CI
+  # already trusts.
+  command: pnpm -r test
+  # Run once before the tests; empty when nothing is needed.
+  setup: pnpm install --frozen-lockfile
+  # Where the command runs, relative to the repository root.
+  working_directory: .
+  # A new test file must match this regex to count as the test of the fix.
+  glob: '\.(test|spec)\.'
+  # false lets a documentation-only fix through without a test.
+  require_test: true
+
+limits:
+  # The ceiling on open fix pull requests; 0 = no ceiling. The review half
+  # still reads LAZY_FIX_MAX_OPEN_PRS when it stops filing.
+  max_open_prs: 3
+
+# What a fix must follow. Written for a model that will edit this code:
+# concrete rules, not adjectives.
+conventions: |
+  TypeScript monorepo on pnpm. Tests are vitest files colocated with the code
+  under tests/. A behaviour change should update the test that asserts it.
+  Prefer the smallest diff that answers the finding. Do not add dependencies
+  and do not reformat unrelated code.
