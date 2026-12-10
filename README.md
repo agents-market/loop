@@ -40,10 +40,10 @@ with an OpenCode, Claude Code or Codex CLI already configured:
 
 ```bash
 # once per machine: a key with no money on it, only what downloads a pipeline
-npx -y @agentsmarket/cli@0.33.0 init
+npx -y @agentsmarket/cli@0.34.0 init
 
 # the review, through the agent CLI you already use
-npx -y @agentsmarket/cli@0.33.0 pipeline call lazy-review --local --human \
+npx -y @agentsmarket/cli@0.34.0 pipeline call lazy-review --local --human \
   --inputs '{"scope": "HEAD .", "adapter": "opencode@1.1.0"}'
 ```
 
@@ -188,8 +188,9 @@ precedence:
   is refused: `the test passes on the old code too — it guards nothing`.
 - **Work anywhere but GitHub**, or on a stack other than Node/pnpm without
   editing the setup steps.
-- **Run on any provider.** Two are wired: MiniMax (proven end to end) and
-  OpenRouter (wired, model resolution tested, no full run yet).
+- **Run on any provider.** Three are wired: MiniMax (the review, proven end to
+  end), OpenCode Go (the fix, proven end to end), and OpenRouter (wired, model
+  resolution tested, no full run yet).
 
 ## What it costs
 
@@ -206,9 +207,11 @@ Early, and honest about it. Proven end to end on two repositories:
   patches, 1 merged.
 - [`agents-market/loop-smoke`](https://github.com/agents-market/loop-smoke) — a
   repository the loop had never seen, created to test the install path: 4
-  findings, 2 draft pull requests, nothing merged. The first review attempt
+  findings, 3 draft pull requests, nothing merged. The first review attempt
   failed on the provider; the second filed four real findings, and the fixes
-  came back with tests.
+  came back with tests. The latest draft came from the three-trust-level run:
+  the fix on OpenCode Go, the gate with no secret, the diff's own review on
+  MiniMax.
 
 Of the failures along the way, almost all were the plumbing, not the model. The
 plumbing is what got fixed. The next 3 repositories are the experiment.

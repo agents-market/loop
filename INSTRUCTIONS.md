@@ -180,7 +180,7 @@ secrets:
 Write it to `/tmp/loop-interview.json`, then:
 
 ```bash
-npx -y @agentsmarket/cli@0.33.0 pipeline call lazy-init --local --no-color \
+npx -y @agentsmarket/cli@0.34.0 pipeline call lazy-init --local --no-color \
   --inputs "$(cat /tmp/loop-interview.json)"
 ```
 
