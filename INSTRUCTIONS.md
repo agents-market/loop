@@ -57,18 +57,24 @@ gh variable set LAZY_FIX_PROVIDER --body openrouter
 gh variable set LAZY_FIX_MODEL    --body "anthropic/claude-3.5-sonnet"
 ```
 
-For OpenCode Go, the fix half only — the review half runs the agent CLI, which
-needs a key a runner can hold:
+For OpenCode Go, both halves, on one key:
 
 ```bash
 gh secret set OPENCODE_API_KEY
+# the fix
 gh variable set LAZY_FIX_PROVIDER --body opencode
 gh variable set LAZY_FIX_MODEL    --body deepseek-v4.1-flash
+# the patch's own review (the runtime constructs the provider)
+gh variable set LAZY_FIX_REVIEW_PROVIDER --body opencode
+gh variable set LAZY_FIX_REVIEW_MODEL    --body deepseek-v4.1-flash
+# the nightly review runs the agent CLI, whose config entry is opencode-go
+gh variable set LAZY_REVIEW_MODEL --body opencode-go/deepseek-v4.1-flash
 ```
 
-The fix's own review is a separate call and reads a review key:
-`MINIMAX_API_KEY` (the default) or `OPENROUTER_API_KEY` with
-`LAZY_FIX_REVIEW_PROVIDER=openrouter`. The Go key fixes; it does not review.
+The fix's own review is a separate call: `LAZY_FIX_REVIEW_PROVIDER` names its
+provider and key (`minimax` by default; `openrouter`; `opencode`). The daily
+review reaches the same Go key through the agent CLI's config, where the entry
+is `opencode-go` — the CLI reserves its own `opencode` name for a sign-in.
 
 ## 3. Read the repository and write the policy
 
