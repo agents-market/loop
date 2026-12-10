@@ -127,7 +127,7 @@ lazy-review ──▶ issue ──▶ lazy-fix ──▶ test gate ──▶ dra
 |---|---|---|
 | `plan` | `lazy-review` decides what is wrong and files one issue per finding | the model |
 | `issue` | the issue is the unit of work | you may edit or close it |
-| `propose` | a finding that cannot be patched mechanically becomes an **ADR-shaped issue** instead of a pull request: the problem, at least two options, the cost, the risk, the acceptance criteria and what would prove it wrong | you, on the proposal |
+| `propose` | the policy marked this path as one where a human decides: the model writes the proposal — the problem, at least two options, the cost, the risk, the acceptance criteria and what would prove it wrong — and the loop files it as an issue | you, on the proposal |
 | `patch` | a draft pull request whose new test is red before the fix, green after | the workflow |
 | `manual` | a draft and nothing more: even `auto_merge: true` leaves this path a draft | the `paths:` rule that named it |
 | `merge` | `autonomy: merge` marks it ready and enables auto-merge — only if the repository allows it | branch protection |
@@ -178,11 +178,11 @@ its machinery exists. Schema and precedence:
   needs the repository to allow auto-merge, and branch protection still decides.
   A path under a `manual` rule stays a draft even when a dispatch sends
   `auto_merge: true`.
-- **Open a pull request for a finding that needs a decision.** Under `propose`
-  the loop files the decision as an issue — the problem, at least two options,
-  the cost, the risk, the acceptance criteria and what would prove it wrong —
-  and opens no pull request. A human approves it; only then can a patch rung
-  run.
+- **Open a pull request for a path the policy marked as decided by a human.**
+  Under `propose` the model writes the proposal and the loop files it as an
+  issue — the problem, at least two options, the cost, the risk, the
+  acceptance criteria and what would prove it wrong — and opens no pull
+  request. A human approves it; only then can a patch rung run.
 - **Push to a branch you own.** The branch is `agentsmarket/fix-<finding>`.
 - **Open a PR when its own review fails to run, or finds what the policy
   blocks.** A crashed review is no review. The review's findings are written to
