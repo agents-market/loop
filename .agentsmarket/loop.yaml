@@ -13,6 +13,18 @@ version: 1
 # One draft pull request per finding, and a human merges it.
 autonomy: patch
 
+# Version 2 lets the rung depend on the file the finding points at. Rules are
+# read top to bottom and the last match wins. `propose` is the rung that files
+# a proposal instead of a patch: the problem, at least two options, the cost,
+# the risk, the acceptance criteria, and what would prove it wrong. To use
+# this block, change `version: 1` above to `version: 2` — the file refuses
+# `paths:` under version 1 rather than guess.
+# paths:
+#   - when: 'docs/**|*.md'
+#     autonomy: issue       # a human triages a doc finding
+#   - when: '**/payments*|**/escrow*|**/auth*'
+#     autonomy: propose     # a human decides before any code changes
+
 tests:
   # The gate: a patch is accepted only when this command is red on the old code
   # and green on the patch. There is no safe default — name the command your CI
