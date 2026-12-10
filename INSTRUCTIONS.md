@@ -215,6 +215,7 @@ before you commit.
 
 | The log says | What it means | What to do |
 |---|---|---|
+| `the tests fail on the patch: <the names of the tests>` | the patch broke the suite — most often it changed a behaviour an existing test asserts and did not update that test | re-run the fix, or update the test yourself; do **not** loosen the gate |
 | `the test passes on the old code too — it guards nothing` | the model wrote a test the old code already passes | do **not** loosen the gate; re-run the fix (the second attempt usually writes a real test) |
 | `the test_path <path> already exists` | the model pointed at an existing test file | re-run; it is told to add the test as an edit or use a new file |
 | `the finding is not real in the current checkout` | the finding is stale or already fixed | close the issue |
