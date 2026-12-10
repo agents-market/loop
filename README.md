@@ -116,6 +116,11 @@ Without the template, the two workflows are two files in this repository:
 [`.github/workflows/lazy-review-daily.yml`](.github/workflows/lazy-review-daily.yml)
 and [`ai-issue-fix.yml`](.github/workflows/ai-issue-fix.yml).
 
+Both pin the gate script by commit (`LOOP_GATE_REF`): a run executes the logic
+the template was synced to, not whatever `latest` points at that day.
+`scripts/sync-workflows.sh` moves the pin — it resolves the source repository's
+smoke-tested `latest` tag to the commit it names.
+
 ## How it works
 
 ```
