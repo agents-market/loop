@@ -32,6 +32,16 @@ limits:
   # still reads LAZY_FIX_MAX_OPEN_PRS when it stops filing.
   max_open_prs: 3
 
+# What the AI review of the diff found, and what this repository says about
+# it. Empty `block_on` blocks nothing: the review is advisory until a human
+# writes down what must not ship. A list is a floor — `high` also blocks
+# `critical` — and `must_fix` / `should_fix` / `nice_to_have` mean the same
+# as `critical` / `high` / `medium`.
+review:
+  on_diff: true
+  block_on: []
+  advisory_on: [low]
+
 # What a fix must follow. Written for a model that will edit this code:
 # concrete rules, not adjectives.
 conventions: |

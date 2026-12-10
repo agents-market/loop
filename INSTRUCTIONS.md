@@ -101,6 +101,10 @@ tests:
   require_test: true
 limits:
   max_open_prs: 3
+review:
+  on_diff: true
+  block_on: []     # a floor: [high] blocks high and critical; [] is advisory
+  advisory_on: [low]
 conventions: |
   Concrete rules a fix must follow: the package manager, where tests live, how a
   fix should look. Not adjectives.
