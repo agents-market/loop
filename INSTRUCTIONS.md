@@ -218,7 +218,8 @@ before you commit.
 | `the test passes on the old code too — it guards nothing` | the model wrote a test the old code already passes | do **not** loosen the gate; re-run the fix (the second attempt usually writes a real test) |
 | `the test_path <path> already exists` | the model pointed at an existing test file | re-run; it is told to add the test as an edit or use a new file |
 | `the finding is not real in the current checkout` | the finding is stale or already fixed | close the issue |
-| `the finding is not mechanically fixable` | the finding needs a decision, not an edit | close or split it — unless the path is under `autonomy: propose`, where the loop files the decision as an issue and opens no pull request |
+| `the finding is not mechanically fixable` | the finding needs a decision, not an edit | close or split it |
+| `the path is proposed, not patched` | the path is under `autonomy: propose`: the policy marked it as one where a human decides | read the proposal issue the loop filed — that is the work, and a human approves it |
 | no `policy:` line | the file was not at `.agentsmarket/loop.yaml` in the checkout | check the path and the branch |
 | `Set the repository variable LAZY_FIX_TEST_COMMAND` | neither the file nor a variable names the gate | fix `tests.command` in the policy |
 | `LAZY_REVIEW_MODEL asks for openrouter; set the OPENROUTER_API_KEY secret` | the model names a provider whose key is missing | set the secret |
