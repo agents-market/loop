@@ -223,6 +223,7 @@ before you commit.
 | no `policy:` line | the file was not at `.agentsmarket/loop.yaml` in the checkout | check the path and the branch |
 | `Set the repository variable LAZY_FIX_TEST_COMMAND` | neither the file nor a variable names the gate | fix `tests.command` in the policy |
 | `LAZY_REVIEW_MODEL asks for openrouter; set the OPENROUTER_API_KEY secret` | the model names a provider whose key is missing | set the secret |
+| `The provider's answer stopped in the middle of the JSON — a cut answer` | the review did not answer: the provider answered 200 and stopped, so there is no HTTP error to read — a plan's limit arrives like this, and so does an agent that read more than it could answer | give it less to read (`LAZY_REVIEW_SCOPE`) or ask another provider (`LAZY_REVIEW_MODEL`) |
 
 ## Do not
 
