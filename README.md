@@ -213,12 +213,11 @@ Early, and honest about it. Proven end to end on two repositories:
 - `agents-market/main` (private) — 11 issues from one nightly review, 2 tested
   patches, 1 merged.
 - [`agents-market/loop-smoke`](https://github.com/agents-market/loop-smoke) — a
-  repository the loop had never seen, created to test the install path: 4
-  findings, 3 draft pull requests, nothing merged. The first review attempt
-  failed on the provider; the second filed four real findings, and the fixes
-  came back with tests. The latest draft came from the three-trust-level run:
-  the fix on OpenCode Go, the gate with no secret, the diff's own review on
-  MiniMax.
+  repository the loop had never seen, created to test the install path:
+  findings from two nightly reviews, two draft pull requests, nothing merged.
+  The first review attempt failed on the provider; the second filed four real
+  findings, and the fixes came back with tests. The latest draft came from the
+  one-key run: the fix, the gate and the review of the diff all on OpenCode Go.
 
 Of the failures along the way, almost all were the plumbing, not the model. The
 plumbing is what got fixed. The next 3 repositories are the experiment.
