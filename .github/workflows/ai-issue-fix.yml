@@ -234,10 +234,7 @@ jobs:
     needs: [fix, verify, review]
     if: ${{ !cancelled() && needs.verify.result == 'success' && needs.review.result != 'success' }}
     runs-on: ubuntu-latest
-    permissions:
-      issues: write
-      pull-requests: read
-      contents: write
+    permissions: {issues: write, pull-requests: read, contents: write}
     steps:
       - uses: actions/checkout@v4
       - name: Fetch the script
