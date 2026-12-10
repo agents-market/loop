@@ -201,8 +201,8 @@ its machinery exists. Schema and precedence:
 - **Work anywhere but GitHub**, or on a stack other than Node/pnpm without
   editing the setup steps.
 - **Run on any provider.** Three are wired: MiniMax (the review, proven end to
-  end), OpenCode Go (the fix, proven end to end), and OpenRouter (wired, model
-  resolution tested, no full run yet).
+  end), OpenCode Go (the review, the fix and the proposal, proven end to end),
+  and OpenRouter (wired, model resolution tested, no full run yet).
 
 ## What it costs
 
@@ -223,6 +223,12 @@ Early, and honest about it. Proven end to end on two repositories:
   The first review attempt failed on the provider; the second filed four real
   findings, and the fixes came back with tests. The latest draft came from the
   one-key run: the fix, the gate and the review of the diff all on OpenCode Go.
+
+On 10.12 the nightly review itself ran on `opencode-go/deepseek-v4.1-flash`: it
+filed a real finding and closed three stale ones. The fix then refused to patch
+a path the policy marks `propose` — it filed a proposal with four options, the
+cost, the risk, the acceptance criteria and what would kill it, and opened no
+pull request. That is the rung working, not a failure.
 
 Of the failures along the way, almost all were the plumbing, not the model. The
 plumbing is what got fixed. The next 3 repositories are the experiment.
