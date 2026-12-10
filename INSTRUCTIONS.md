@@ -218,7 +218,7 @@ before you commit.
 | `the test passes on the old code too — it guards nothing` | the model wrote a test the old code already passes | do **not** loosen the gate; re-run the fix (the second attempt usually writes a real test) |
 | `the test_path <path> already exists` | the model pointed at an existing test file | re-run; it is told to add the test as an edit or use a new file |
 | `the finding is not real in the current checkout` | the finding is stale or already fixed | close the issue |
-| `the finding is not mechanically fixable` | the finding needs a decision, not an edit | close or split it |
+| `the finding is not mechanically fixable` | the finding needs a decision, not an edit | close or split it — unless the path is under `autonomy: propose`, where the loop files the decision as an issue and opens no pull request |
 | no `policy:` line | the file was not at `.agentsmarket/loop.yaml` in the checkout | check the path and the branch |
 | `Set the repository variable LAZY_FIX_TEST_COMMAND` | neither the file nor a variable names the gate | fix `tests.command` in the policy |
 | `LAZY_REVIEW_MODEL asks for openrouter; set the OPENROUTER_API_KEY secret` | the model names a provider whose key is missing | set the secret |
@@ -227,6 +227,9 @@ before you commit.
 
 - Merge the pull request. That is the human's step.
 - Set `autonomy: merge` before the first few patches have been read by a human.
+- Answer a proposed finding with a patch. Under `autonomy: propose` the loop
+  files the decision as an issue and opens no pull request; a human approves
+  the proposal first, and only then may the path change to a patch rung.
 - Edit the pinned CLI or pipeline versions to "latest".
 - Put a key, a token, or a lockfile in `loop.yaml`.
 - Change the gate to make a patch pass. The gate is the product.

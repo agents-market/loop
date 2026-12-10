@@ -127,6 +127,7 @@ lazy-review ──▶ issue ──▶ lazy-fix ──▶ test gate ──▶ dra
 |---|---|---|
 | `plan` | `lazy-review` decides what is wrong and files one issue per finding | the model |
 | `issue` | the issue is the unit of work | you may edit or close it |
+| `propose` | a finding that cannot be patched mechanically becomes an **ADR-shaped issue** instead of a pull request: the problem, at least two options, the cost, the risk, the acceptance criteria and what would prove it wrong | you, on the proposal |
 | `patch` | a draft pull request whose new test is red before the fix, green after | the workflow |
 | `manual` | a draft and nothing more: even `auto_merge: true` leaves this path a draft | the `paths:` rule that named it |
 | `merge` | `autonomy: merge` marks it ready and enables auto-merge — only if the repository allows it | branch protection |
@@ -166,9 +167,9 @@ Every key above is optional except `tests.command`, and a value in the file wins
 over a repository variable of the same name. `paths:` needs `version: 2`: rules
 are read top to bottom and the last match wins, and a path no rule matches
 inherits `autonomy:`. `manual` is a floor — it outranks the global `merge`, the
-`LAZY_FIX_AUTO_MERGE` variable and an `auto_merge: true` dispatch. `propose` and
-`canary` are reserved and refused until their machinery exists. Schema and
-precedence:
+`LAZY_FIX_AUTO_MERGE` variable and an `auto_merge: true` dispatch, and so is
+`propose`: a path under it never merges. `canary` is reserved and refused until
+its machinery exists. Schema and precedence:
 [`docs/loop-policy.md`](https://github.com/agents-market/github-workflows/blob/main/docs/loop-policy.md).
 
 ## What it will not do
@@ -177,6 +178,11 @@ precedence:
   needs the repository to allow auto-merge, and branch protection still decides.
   A path under a `manual` rule stays a draft even when a dispatch sends
   `auto_merge: true`.
+- **Open a pull request for a finding that needs a decision.** Under `propose`
+  the loop files the decision as an issue — the problem, at least two options,
+  the cost, the risk, the acceptance criteria and what would prove it wrong —
+  and opens no pull request. A human approves it; only then can a patch rung
+  run.
 - **Push to a branch you own.** The branch is `agentsmarket/fix-<finding>`.
 - **Open a PR when its own review fails to run, or finds what the policy
   blocks.** A crashed review is no review. The review's findings are written to
