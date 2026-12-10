@@ -21,10 +21,10 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: 'The commit and path to review, e.g. "HEAD ." or "HEAD packages/api".'
+        description: 'The commit and path to review, e.g. "HEAD ." or "HEAD packages/api". Empty reviews what the repository variable LAZY_REVIEW_SCOPE names — the same scope as the schedule.'
         required: false
         type: string
-        default: 'HEAD .'
+        default: ''
       min_severity:
         description: 'The floor: must_fix, should_fix or nice_to_have.'
         required: false
@@ -73,7 +73,7 @@ env:
   DEFAULT_SCOPE: ${{ vars.LAZY_REVIEW_SCOPE || 'HEAD .' }}
   DEFAULT_MIN_SEVERITY: ${{ vars.LAZY_REVIEW_MIN_SEVERITY || 'should_fix' }}
   # The review script is fetched at this ref, the same one the fix half uses.
-  LOOP_GATE_REF: 36c6755e6fed269519b76cf2fb0e255cc8b1262f
+  LOOP_GATE_REF: 682b865f0ce3b8f098a2a9aab0c28e58454588cb
 
 jobs:
   review:
@@ -162,7 +162,7 @@ jobs:
       # and save this run's only on success: a failed run must not move the
       # baseline past findings it never filed.
       - name: Restore the audit journal
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/agentsmarket-journal
           key: lazy-review-journal-${{ github.repository_id }}-${{ github.run_id }}
@@ -207,7 +207,7 @@ jobs:
 
       - name: Save the audit journal
         if: success()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/agentsmarket-journal
           key: lazy-review-journal-${{ github.repository_id }}-${{ github.run_id }}
