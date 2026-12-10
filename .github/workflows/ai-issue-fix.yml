@@ -19,7 +19,7 @@ concurrency:
 env:
   AGENTSMARKET_CLI_VERSION: ${{ vars.AGENTSMARKET_CLI_VERSION || '0.34.0' }}
   LAZY_FIX_VERSION: '0.1.6'
-  LOOP_GATE_REF: b5f18fd4fba2a53ddb02dac3effea885e36f6194
+  LOOP_GATE_REF: 682b865f0ce3b8f098a2a9aab0c28e58454588cb
   PROVIDER: ${{ vars.LAZY_FIX_PROVIDER || 'minimax' }}
   MODEL: ${{ vars.LAZY_FIX_MODEL || 'MiniMax-M3' }}
   TEST_COMMAND: ${{ vars.LAZY_FIX_TEST_COMMAND }}
