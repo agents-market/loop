@@ -19,7 +19,7 @@ concurrency:
 env:
   AGENTSMARKET_CLI_VERSION: ${{ vars.AGENTSMARKET_CLI_VERSION || '0.34.0' }}
   LAZY_FIX_VERSION: '0.1.6'
-  LOOP_GATE_REF: 36c6755e6fed269519b76cf2fb0e255cc8b1262f
+  LOOP_GATE_REF: e493aebbe1eead62cdb147e628984860601457b2
   PROVIDER: ${{ vars.LAZY_FIX_PROVIDER || 'minimax' }}
   MODEL: ${{ vars.LAZY_FIX_MODEL || 'MiniMax-M3' }}
   TEST_COMMAND: ${{ vars.LAZY_FIX_TEST_COMMAND }}
@@ -35,10 +35,7 @@ jobs:
     name: Fix the finding
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    permissions:
-      contents: read
-      issues: read
-      pull-requests: read
+    permissions: {contents: read, issues: read, pull-requests: read}
     env:
       # The throwaway identity lives here, not in a self-hosted runner's HOME.
       XDG_CONFIG_HOME: ${{ github.workspace }}/../loop-config
