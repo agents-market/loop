@@ -128,6 +128,7 @@ lazy-review ──▶ issue ──▶ lazy-fix ──▶ test gate ──▶ dra
 | `plan` | `lazy-review` decides what is wrong and files one issue per finding | the model |
 | `issue` | the issue is the unit of work | you may edit or close it |
 | `patch` | a draft pull request whose new test is red before the fix, green after | the workflow |
+| `manual` | a draft and nothing more: even `auto_merge: true` leaves this path a draft | the `paths:` rule that named it |
 | `merge` | `autonomy: merge` marks it ready and enables auto-merge — only if the repository allows it | branch protection |
 | `release` | a separate workflow; the loop never tags or publishes | you |
 
@@ -141,8 +142,13 @@ the repository, so a fork carries it and CI is not decided by a settings page
 nobody can diff.
 
 ```yaml
-version: 1
+version: 2
 autonomy: patch
+paths:
+  - when: 'docs/**|*.md'      # shell globs, `|`-separated; `*` crosses directories
+    autonomy: merge
+  - when: '**/payments*'
+    autonomy: manual          # a draft only, whatever else asks
 tests:
   command: pnpm -r test        # red before the fix, green after — or no PR
   setup: pnpm install --frozen-lockfile
@@ -157,13 +163,20 @@ conventions: |
 ```
 
 Every key above is optional except `tests.command`, and a value in the file wins
-over a repository variable of the same name. Schema and precedence:
+over a repository variable of the same name. `paths:` needs `version: 2`: rules
+are read top to bottom and the last match wins, and a path no rule matches
+inherits `autonomy:`. `manual` is a floor — it outranks the global `merge`, the
+`LAZY_FIX_AUTO_MERGE` variable and an `auto_merge: true` dispatch. `propose` and
+`canary` are reserved and refused until their machinery exists. Schema and
+precedence:
 [`docs/loop-policy.md`](https://github.com/agents-market/github-workflows/blob/main/docs/loop-policy.md).
 
 ## What it will not do
 
 - **Merge without being asked.** `autonomy: patch` is the default; `merge`
   needs the repository to allow auto-merge, and branch protection still decides.
+  A path under a `manual` rule stays a draft even when a dispatch sends
+  `auto_merge: true`.
 - **Push to a branch you own.** The branch is `agentsmarket/fix-<finding>`.
 - **Open a PR when its own review fails to run, or finds what the policy
   blocks.** A crashed review is no review. The review's findings are written to
