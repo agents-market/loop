@@ -102,14 +102,15 @@ If you have a subscription instead, the local command above is the path — it
 runs inside the agent CLI on your machine, under your own plan, and no key
 leaves it.
 
-**Providers.** MiniMax, OpenRouter and OpenCode Go. The review half runs the
-agent CLI, so it needs a key a runner can hold: MiniMax, or OpenRouter with
-`LAZY_REVIEW_MODEL=openrouter/<model-id>`. The fix half also takes
-`LAZY_FIX_PROVIDER=opencode` — the Go gateway, `OPENCODE_API_KEY`, and a model
-the plan serves (`minimax-m3`, `deepseek-v4.1-flash`). The review of the patch
-is its own call — `LAZY_FIX_REVIEW_PROVIDER` (MiniMax by default) — so a Go fix
-is still reviewed on MiniMax. One OpenRouter key covers both halves; a Go plan
-is the cheapest on an open-weight model.
+**Providers.** MiniMax, OpenRouter and OpenCode Go, and every half can run on
+one key. The fix half takes `LAZY_FIX_PROVIDER=opencode` — the Go gateway,
+`OPENCODE_API_KEY`, a model the plan serves (`minimax-m3`,
+`deepseek-v4.1-flash`). The patch's own review is its own call and takes
+`LAZY_FIX_REVIEW_PROVIDER=opencode` with `LAZY_FIX_REVIEW_MODEL`; the nightly
+review runs the agent CLI and takes `LAZY_REVIEW_MODEL` in the form
+`<provider>/<model>`, with `opencode-go` (not `opencode` — the CLI reserves
+that name for its sign-in) reaching the same Go key. One OpenRouter key also
+covers both halves; a Go plan is the cheapest on an open-weight model.
 
 Without the template, the two workflows are two files in this repository:
 [`.github/workflows/lazy-review-daily.yml`](.github/workflows/lazy-review-daily.yml)
