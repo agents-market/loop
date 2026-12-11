@@ -168,18 +168,14 @@ it before changing anything.
 Use this when the repository is large or the human wants the policy justified. It
 returns questions first, then the policy with a rationale per value.
 
-Build a snapshot of ten to twenty files, each truncated to 6000 characters, no
-secrets:
+`lazy-init` runs on the **human's own agent** — the one they already have and
+already pay for — so the install costs their subscription, not a marketplace key.
+The agent reads the repository itself: there is no snapshot to assemble.
 
 ```json
 {
   "mode": "interview",
-  "goal": "Review the code nightly and open a tested draft fix for each finding; a human merges.",
-  "repo_files": {
-    "package.json": "…",
-    ".github/workflows/ci.yml": "…",
-    "README.md": "…"
-  }
+  "goal": "Review the code nightly and open a tested draft fix for each finding; a human merges."
 }
 ```
 
@@ -193,13 +189,12 @@ npx -y @agentsmarket/cli@0.34.0 pipeline call lazy-init --local --no-color \
 The answer is `{questions: [{id, question, why, proposal}], notes}`. Ask the human
 every question that came back, in your own words, and wait. Do not answer for them;
 `proposal` is a default, not an answer. An empty list is a valid interview — the
-files answered everything — and you go straight to apply with `"answers": {}`.
+repository answered everything — and you go straight to apply with `"answers": {}`.
 
 ```json
 {
   "mode": "apply",
   "goal": "…the same goal…",
-  "repo_files": { "…the same snapshot…": "" },
   "answers": { "tests.command": "pnpm -r test" }
 }
 ```
@@ -214,6 +209,10 @@ Write `/tmp/loop-apply.json` and run the same command. You get
 
 If `notes` says a value is a guess (the ceiling, the glob), tell the human which one
 before you commit.
+
+If the agent CLI is not on the machine, the run fails with a sentence that says so
+(`BINARY_MISSING`). Install the agent — `opencode`, Claude Code or Codex — and run
+it again; the pipeline names the adapter it wants in `adapter`.
 
 ---
 

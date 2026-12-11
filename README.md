@@ -61,7 +61,7 @@ them. Each part works alone.
 |---|---|---|
 | `lazy-review` | finds: severity, location, the quote, what breaks, what is not checked | your machine, or a nightly workflow that files issues |
 | `lazy-fix` | one issue → one **draft** pull request: the smallest patch plus the test that fails before it | GitHub Actions, because it pushes a branch |
-| `lazy-init` | reads the repository, asks 0–8 questions the files cannot answer, writes `loop.yaml` with a rationale per value | your machine; optional |
+| `lazy-init` | reads the repository with your own agent, asks 0–8 questions the code cannot answer, writes `loop.yaml` with a rationale per value | your machine; optional |
 
 `lazy-review-daily.yml` runs the review and files one issue per finding;
 `ai-issue-fix.yml` runs the fix for one issue, and the test gate decides
