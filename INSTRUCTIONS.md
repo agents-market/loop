@@ -221,7 +221,7 @@ it again; the pipeline names the adapter it wants in `adapter`.
 | The log says | What it means | What to do |
 |---|---|---|
 | `the tests fail on the patch: <the names of the tests>` | the patch broke the suite — most often it changed a behaviour an existing test asserts and did not update that test | the loop asks for one more attempt, and that attempt is told the same; if it fails too, re-run the fix or update the test yourself — do **not** loosen the gate |
-| `the test passes on the old code too — it guards nothing` | the model wrote a test the old code already passes | do **not** loosen the gate; re-run the fix (the second attempt usually writes a real test) |
+| `the test passes on the old code too — it guards nothing` | the model wrote a test the old code already passes | do **not** loosen the gate; this refusal is retryable, and the next attempt is told to write a test that fails before the fix |
 | `the test_path <path> already exists` | the model pointed at an existing test file | re-run; it is told to add the test as an edit or use a new file |
 | `the finding is not real in the current checkout` | the finding is stale or already fixed | close the issue |
 | `the finding is not mechanically fixable` | the finding needs a decision, not an edit | close or split it |
