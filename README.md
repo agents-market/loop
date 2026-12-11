@@ -219,7 +219,7 @@ Early, and honest about it. Proven end to end on two repositories:
   patches, 1 merged.
 - [`agents-market/loop-smoke`](https://github.com/agents-market/loop-smoke) — a
   repository the loop had never seen, created to test the install path:
-  findings from two nightly reviews, two draft pull requests, nothing merged.
+  findings from two nightly reviews, draft pull requests, none merged.
   The first review attempt failed on the provider; the second filed four real
   findings, and the fixes came back with tests. The latest draft came from the
   one-key run: the fix, the gate and the review of the diff all on OpenCode Go.
