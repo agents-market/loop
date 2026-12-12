@@ -4,8 +4,12 @@
 # to re-sync is how the same workflow ends up in three versions.
 #
 # `--check` prints what a newer source changes and exits 1 when this checkout
-# differs; `--dry-run` prints the same and exits 0; no flag applies. Both stage
+# differs; `--dry-run` prints the same and exits 0; no flag installs the two
+# workflows when they are missing and updates them otherwise. All modes stage
 # the download in a temp directory, so a dry run leaves the tree untouched.
+#
+# The script is fetched fresh for each run (`curl … | bash`), so there is no
+# installed copy to keep in date; section 6 of INSTRUCTIONS.md is the one-liner.
 #
 # The sync pins `LOOP_GATE_REF` by commit. The source ships `latest` because it
 # cannot name the commit that contains itself; a template can, and must — a ref
@@ -45,6 +49,7 @@ for f in lazy-review-daily.yml ai-issue-fix.yml; do
   fi
   stale=1
   if [ "$dry_run" = 0 ]; then
+    mkdir -p "$(dirname "$target")"
     cp "$staged/$f" "$target"
     echo "synced $f at $ref"
     continue
