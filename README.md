@@ -119,7 +119,9 @@ and [`ai-issue-fix.yml`](.github/workflows/ai-issue-fix.yml).
 Both pin the gate script by commit (`LOOP_GATE_REF`): a run executes the logic
 the template was synced to, not whatever `latest` points at that day.
 `scripts/sync-workflows.sh` moves the pin — it resolves the source repository's
-smoke-tested `latest` tag to the commit it names.
+smoke-tested `latest` tag to the commit it names. `--check` prints what a newer
+source changes and exits `1` while the copy differs; `--dry-run` prints the same
+and exits `0`; without a flag the script applies the update.
 
 ## How it works
 

@@ -32,11 +32,15 @@ gh repo create <owner>/<name> --template agents-market/loop --private
 For an existing repository, copy the two files instead:
 
 ```bash
-mkdir -p .github/workflows
-base=https://raw.githubusercontent.com/agents-market/loop/main/.github/workflows
-curl -fsSL "$base/lazy-review-daily.yml" -o .github/workflows/lazy-review-daily.yml
-curl -fsSL "$base/ai-issue-fix.yml"      -o .github/workflows/ai-issue-fix.yml
+mkdir -p .github/workflows scripts
+raw=https://raw.githubusercontent.com/agents-market/loop/main
+curl -fsSL "$raw/.github/workflows/lazy-review-daily.yml" -o .github/workflows/lazy-review-daily.yml
+curl -fsSL "$raw/.github/workflows/ai-issue-fix.yml"      -o .github/workflows/ai-issue-fix.yml
+curl -fsSL "$raw/scripts/sync-workflows.sh"               -o scripts/sync-workflows.sh
+chmod +x scripts/sync-workflows.sh
 ```
+
+The script is the update path (section 6): keep it next to the workflows.
 
 Do not edit the workflows beyond the pins at the top. If the organisation forbids
 the permissions they ask for, the push fails with `403` and the error names the
@@ -160,6 +164,31 @@ Four things are true when it worked:
 
 If the run ends without a pull request, the issue has a comment with the reason. Read
 it before changing anything.
+
+## 6. Update
+
+Updates are pulled, not pushed. The template is a one-shot copy — GitHub does not
+keep it in sync — and nothing in the repository changes on its own. The gate
+stays pinned to the commit you synced: a ref that moves under a run would make
+"red before, green after" two different checks.
+
+```bash
+scripts/sync-workflows.sh --check    # what a newer source changes; exit 1 if this copy differs
+scripts/sync-workflows.sh --dry-run  # the same, exit 0
+scripts/sync-workflows.sh            # apply both workflows, gate pinned to that commit
+```
+
+`--check` and `--dry-run` download the source's smoke-tested `latest` into a temp
+directory and print a unified diff per changed file, so the moving parts are
+lines you can read: `LOOP_GATE_REF`, `LAZY_FIX_VERSION`, `LAZY_REVIEW_VERSION`,
+`AGENTSMARKET_CLI_VERSION`. Both write nothing; `--check` exits `1` while the
+copy differs, which is what a reminder job needs. Without a flag the same
+download replaces the two workflow files whole.
+
+Your key, provider, model, test command and limits live in secrets, repository
+variables and `.agentsmarket/loop.yaml`, so they survive an update. A hand edit
+inside a workflow does not. The policy file is not touched at all: `lazy-init`
+rewrites it, and only when you ask.
 
 ---
 
