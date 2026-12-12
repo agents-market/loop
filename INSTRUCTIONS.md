@@ -29,18 +29,15 @@ not guess between them.
 gh repo create <owner>/<name> --template agents-market/loop --private
 ```
 
-For an existing repository, copy the two files instead:
+For an existing repository, one command installs both workflows:
 
 ```bash
-mkdir -p .github/workflows scripts
-raw=https://raw.githubusercontent.com/agents-market/loop/main
-curl -fsSL "$raw/.github/workflows/lazy-review-daily.yml" -o .github/workflows/lazy-review-daily.yml
-curl -fsSL "$raw/.github/workflows/ai-issue-fix.yml"      -o .github/workflows/ai-issue-fix.yml
-curl -fsSL "$raw/scripts/sync-workflows.sh"               -o scripts/sync-workflows.sh
-chmod +x scripts/sync-workflows.sh
+curl -fsSL https://raw.githubusercontent.com/agents-market/loop/main/scripts/sync-workflows.sh | bash
 ```
 
-The script is the update path (section 6): keep it next to the workflows.
+It downloads them at the source's smoke-tested `latest` and pins the gate to
+that commit. The same command updates them (section 6); nothing is left in the
+repository to refresh.
 
 Do not edit the workflows beyond the pins at the top. If the organisation forbids
 the permissions they ask for, the push fails with `403` and the error names the
@@ -173,21 +170,24 @@ stays pinned to the commit you synced: a ref that moves under a run would make
 "red before, green after" two different checks.
 
 ```bash
-# a copy installed before this section existed carries the old script: refresh it once
-curl -fsSL https://raw.githubusercontent.com/agents-market/loop/main/scripts/sync-workflows.sh -o scripts/sync-workflows.sh
-chmod +x scripts/sync-workflows.sh
+url=https://raw.githubusercontent.com/agents-market/loop/main/scripts/sync-workflows.sh
 
-scripts/sync-workflows.sh --check    # what a newer source changes; exit 1 if this copy differs
-scripts/sync-workflows.sh --dry-run  # the same, exit 0
-scripts/sync-workflows.sh            # apply both workflows, gate pinned to that commit
+curl -fsSL "$url" | bash                  # install or update
+curl -fsSL "$url" | bash -s -- --check    # what a newer source changes; exit 1 if this copy differs
+curl -fsSL "$url" | bash -s -- --dry-run  # the same, exit 0
 ```
 
-`--check` and `--dry-run` download the source's smoke-tested `latest` into a temp
-directory and print a unified diff per changed file, so the moving parts are
-lines you can read: `LOOP_GATE_REF`, `LAZY_FIX_VERSION`, `LAZY_REVIEW_VERSION`,
-`AGENTSMARKET_CLI_VERSION`. Both write nothing; `--check` exits `1` while the
-copy differs, which is what a reminder job needs. Without a flag the same
-download replaces the two workflow files whole.
+The line fetches the current updater each time, so there is no installed copy to
+refresh. `--check` and `--dry-run` download the source's smoke-tested `latest`
+into a temp directory and print a unified diff per changed file, so the moving
+parts are lines you can read: `LOOP_GATE_REF`, `LAZY_FIX_VERSION`,
+`LAZY_REVIEW_VERSION`, `AGENTSMARKET_CLI_VERSION`. Both write nothing;
+`--check` exits `1` while the copy differs, which is what a reminder job needs.
+Without a flag the same download replaces the two workflow files whole, or
+creates them when the repository has none.
+
+A template clone also has `scripts/sync-workflows.sh`; it is the same script and
+does the same.
 
 Your key, provider, model, test command and limits live in secrets, repository
 variables and `.agentsmarket/loop.yaml`, so they survive an update. A hand edit

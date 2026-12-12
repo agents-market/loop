@@ -1,0 +1,19 @@
+# Tests the updater that ships with the template. It is not part of the loop:
+# the paths filter keeps it out of the way unless scripts/ changes.
+name: Template updater test
+
+on:
+  push:
+    paths: ['scripts/**']
+  pull_request:
+    paths: ['scripts/**']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/sync-workflows.test.sh

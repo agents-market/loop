@@ -86,4 +86,12 @@ if ! out=$("$script" --check example/remote "$ref" 2>&1); then
 fi
 [ "$(grep -c '^up to date: ' <<<"$out")" = 2 ] || fail "--check did not report both files up to date"
 
-echo "ok: sync-workflows check/dry-run/apply"
+# install: a repository that has no workflows yet
+install=$root/install
+mkdir -p "$install"
+cd "$install"
+"$script" example/remote "$ref" >/dev/null || fail "install failed in a repository without .github/workflows"
+grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/ai-issue-fix.yml || fail "install did not create the fix workflow"
+grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/lazy-review-daily.yml || fail "install did not create the review workflow"
+
+echo "ok: sync-workflows check/dry-run/apply/install"
