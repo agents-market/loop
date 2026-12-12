@@ -173,6 +173,10 @@ stays pinned to the commit you synced: a ref that moves under a run would make
 "red before, green after" two different checks.
 
 ```bash
+# a copy installed before this section existed carries the old script: refresh it once
+curl -fsSL https://raw.githubusercontent.com/agents-market/loop/main/scripts/sync-workflows.sh -o scripts/sync-workflows.sh
+chmod +x scripts/sync-workflows.sh
+
 scripts/sync-workflows.sh --check    # what a newer source changes; exit 1 if this copy differs
 scripts/sync-workflows.sh --dry-run  # the same, exit 0
 scripts/sync-workflows.sh            # apply both workflows, gate pinned to that commit
