@@ -40,10 +40,10 @@ with an OpenCode, Claude Code or Codex CLI already configured:
 
 ```bash
 # once per machine: a key with no money on it, only what downloads a pipeline
-npx -y @agentsmarket/cli@0.34.0 init
+npx -y @agentsmarket/cli@0.36.0 init
 
 # the review, through the agent CLI you already use
-npx -y @agentsmarket/cli@0.34.0 pipeline call lazy-review --local --human \
+npx -y @agentsmarket/cli@0.36.0 pipeline call lazy-review --local --human \
   --inputs '{"scope": "HEAD .", "adapter": "opencode@1.1.0"}'
 ```
 
