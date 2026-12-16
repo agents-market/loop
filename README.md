@@ -39,11 +39,9 @@ The review needs no GitHub, no secret and no workflow. In a checkout of yours,
 with an OpenCode, Claude Code or Codex CLI already configured:
 
 ```bash
-# no key, no account: the spec is the copy in this repository
+# one command: no key, no account, only the agent CLI already on your machine
 curl -fsSL https://raw.githubusercontent.com/agents-market/loop/main/review/pipeline.yaml \
-  -o /tmp/lazy-review.yaml
-
-# the review, through the agent CLI you already use
+  -o /tmp/lazy-review.yaml && \
 npx -y @agentsmarket/cli@0.36.0 pipeline call lazy-review --local --human \
   --file /tmp/lazy-review.yaml \
   --inputs '{"scope": "HEAD ."}'
