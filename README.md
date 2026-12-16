@@ -39,13 +39,21 @@ The review needs no GitHub, no secret and no workflow. In a checkout of yours,
 with an OpenCode, Claude Code or Codex CLI already configured:
 
 ```bash
-# once per machine: a key with no money on it, only what downloads a pipeline
-npx -y @agentsmarket/cli@0.36.0 init
+# no key, no account: the spec is the copy in this repository
+curl -fsSL https://raw.githubusercontent.com/agents-market/loop/main/review/pipeline.yaml \
+  -o /tmp/lazy-review.yaml
 
 # the review, through the agent CLI you already use
 npx -y @agentsmarket/cli@0.36.0 pipeline call lazy-review --local --human \
-  --inputs '{"scope": "HEAD .", "adapter": "opencode@1.1.0"}'
+  --file /tmp/lazy-review.yaml \
+  --inputs '{"scope": "HEAD ."}'
 ```
+
+No marketplace identity is needed: the spec is the copy in `review/pipeline.yaml`
+and the run uses whatever agent CLI is already signed in on the machine.
+`"adapter": "auto"` picks the first installed one (OpenCode, Claude Code or
+Codex); name one explicitly with `"adapter": "opencode@1.1.0"` if you have
+several.
 
 It reads the scope, prints findings with the code each one is about, and
 changes nothing. Add `"dry_run": false` to file each finding as an issue through
@@ -94,7 +102,9 @@ gh workflow run lazy-review-daily.yml -f dry_run=false
 No local CLI, no identity, no snapshot: the runner installs the CLI and the
 pipelines itself. The review is scheduled at 03:17 UTC from then on, and each
 issue it files dispatches its own fix, because a run started by `GITHUB_TOKEN`
-does not start another workflow.
+does not start another workflow. If the repository already has CI that should
+run on the draft branch, set the `LAZY_FIX_CI_WORKFLOW` repository variable to
+its workflow file (e.g. `ci.yml`); the publish job dispatches it by name.
 
 **A subscription or an API key.** The workflows run on a runner, so they need an
 API key: a subscription is licensed to the vendor's own agent, not to a runner.
@@ -144,6 +154,7 @@ lazy-review ──▶ issue ──▶ lazy-fix ──▶ test gate ──▶ dra
 | `patch` | a draft pull request whose new test is red before the fix, green after | the workflow |
 | `manual` | a draft and nothing more: even `auto_merge: true` leaves this path a draft | the `paths:` rule that named it |
 | `merge` | `autonomy: merge` marks it ready and enables auto-merge — only if the repository allows it | branch protection |
+| `canary` | merge-class like `merge` on a path the policy calls low-risk, plus an automatic revert when a production signal fires | the monitor and the revert workflow |
 | `release` | a separate workflow; the loop never tags or publishes | you |
 
 `patch` is the default. Nothing merges unless you ask for `merge` and the
@@ -181,8 +192,12 @@ over a repository variable of the same name. `paths:` needs `version: 2`: rules
 are read top to bottom and the last match wins, and a path no rule matches
 inherits `autonomy:`. `manual` is a floor — it outranks the global `merge`, the
 `LAZY_FIX_AUTO_MERGE` variable and an `auto_merge: true` dispatch, and so is
-`propose`: a path under it never merges. `canary` is reserved and refused until
-its machinery exists. Schema and precedence:
+`propose`: a path under it never merges. `canary` is merge-class like `merge`
+on an explicitly low-risk path, plus an automatic revert when a production
+signal fires; it is refused under `.git/`, `.github/` and `.agentsmarket/`, and
+it needs the separate revert caller described in the policy doc before it can
+do what it says. Do not enable it before ten patches on that path were read by
+a human and its revert fired once on purpose. Schema and precedence:
 [`docs/loop-policy.md`](https://github.com/agents-market/github-workflows/blob/main/docs/loop-policy.md).
 
 ## What it will not do
@@ -196,6 +211,11 @@ its machinery exists. Schema and precedence:
   issue — the problem, at least two options, the cost, the risk, the
   acceptance criteria and what would prove it wrong — and opens no pull
   request. A human approves it; only then can a patch rung run.
+- **Let `canary` override a floor or run without a revert caller.** `manual` and
+  `propose` stay floors under `canary`, it is refused under `.git/`, `.github/`
+  and `.agentsmarket/`, and the template ships the review and fix workflows
+  only — the signal-driven revert caller is separate and described in the policy
+  doc.
 - **Push to a branch you own.** The branch is `agentsmarket/fix-<finding>`.
 - **Open a PR when its own review fails to run, or finds what the policy
   blocks.** A crashed review is no review. The review's findings are written to
@@ -236,6 +256,13 @@ filed a real finding and closed three stale ones. The fix then refused to patch
 a path the policy marks `propose` — it filed a proposal with four options, the
 cost, the risk, the acceptance criteria and what would kill it, and opened no
 pull request. That is the rung working, not a failure.
+
+On 14.12 the canary rung fired end to end on `loop-smoke`: a `canary` path
+auto-merged a tested patch (#63), a synthetic production signal dispatched
+`loop-canary-signal`, and the revert workflow merged the revert pull request
+(#65). The signal came from a test dispatch, not a live monitor, so `canary`
+still waits for ten human-read patches and a real production signal before it
+is trusted on a real path.
 
 Of the failures along the way, almost all were the plumbing, not the model. The
 plumbing is what got fixed. The next 3 repositories are the experiment.

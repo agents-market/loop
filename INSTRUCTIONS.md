@@ -77,6 +77,14 @@ provider and key (`minimax` by default; `openrouter`; `opencode`). The daily
 review reaches the same Go key through the agent CLI's config, where the entry
 is `opencode-go` — the CLI reserves its own `opencode` name for a sign-in.
 
+If the repository already has CI that should run on the draft branch (a pull
+request opened by `GITHUB_TOKEN` does not trigger `pull_request`), set the
+repository variable `LAZY_FIX_CI_WORKFLOW` to that workflow file, e.g.:
+
+```bash
+gh variable set LAZY_FIX_CI_WORKFLOW --body ci.yml
+```
+
 ## 3. Read the repository and write the policy
 
 You write `.agentsmarket/loop.yaml`; the template ships an example to edit.
