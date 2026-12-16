@@ -5,6 +5,7 @@
 set -euo pipefail
 
 script=$(cd "$(dirname "$0")" && pwd)/sync-workflows.sh
+repo=$(cd "$(dirname "$0")/.." && pwd)
 root=$(mktemp -d)
 trap 'rm -rf "$root"' EXIT
 ref=1111111111111111111111111111111111111111
@@ -94,4 +95,13 @@ cd "$install"
 grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/ai-issue-fix.yml || fail "install did not create the fix workflow"
 grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/lazy-review-daily.yml || fail "install did not create the review workflow"
 
-echo "ok: sync-workflows check/dry-run/apply/install"
+# The local-review copy in review/pipeline.yaml is what the one-command README
+# path runs; it must be the same lazy-review version the nightly workflow pins.
+pinned=$(sed -n "s/^  LAZY_REVIEW_VERSION: '\\([^']*\\)'$/\\1/p" "$repo/.github/workflows/lazy-review-daily.yml")
+vendored=$(sed -n 's/^version: //p' "$repo/review/pipeline.yaml" | head -1)
+if [ -z "$pinned" ] || [ "$pinned" != "$vendored" ]; then
+  echo "FAIL: review/pipeline.yaml is ${vendored:-missing}, workflow pins ${pinned:-missing}" >&2
+  exit 1
+fi
+
+echo "ok: sync-workflows check/dry-run/apply/install; local review pipeline matches $pinned"

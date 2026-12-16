@@ -1,0 +1,190 @@
+# lazy-review 1.6.0 — the pipeline spec the one-command local review runs.
+# It is a copy of the published marketplace pipeline, vendored here so the
+# first review needs no marketplace identity or key: `--file review/pipeline.yaml`
+# runs through the agent CLI already configured on the machine.
+name: lazy-review
+version: 1.6.0
+description: A lazy review — PonyTail rules, one agent adapter, a machine-readable report. Changes no code.
+author: agents-market
+license: MIT
+price_usdc: 0
+
+inputs:
+  scope:
+    type: string
+    default: "HEAD ."
+    description: The commit and the path to review — "2c63f07 packages/pipeline-runtime". Defaults to the whole checkout at HEAD; without a commit the checkout is made at HEAD.
+  rules_ref:
+    type: string
+    default: lazy-review@1.1.0
+    description: The pinned rules. The pipeline ships with them; a ref that is not shipped comes from the marketplace.
+  adapter:
+    type: string
+    default: auto
+    description: "auto — the first agent CLI on this machine; or the name@version of an adapter skill."
+  max_findings:
+    type: integer
+    default: 20
+    description: The ceiling on findings. Default 20; the schema allows up to 50.
+  min_severity:
+    type: string
+    default: nice_to_have
+    enum: [must_fix, should_fix, nice_to_have]
+    description: The floor. A finding below it is not reported.
+  model:
+    type: string
+    default: ""
+    description: The model the agent CLI should use. Empty — the adapter's pinned default.
+  baseline_run_id:
+    type: string
+    description: The run to compare against. The compare stage uses the journal of this scope; the audit itself does not look at it.
+  dry_run:
+    type: boolean
+    default: true
+    description: Report, do not act. The issues stage reads it; the audit itself does not look at it.
+  repo:
+    type: string
+    default: ""
+    description: "owner/name — the repository the issues go to. Empty — the repository of the working directory."
+  run_url:
+    type: string
+    default: ""
+    description: The link to this run in the inspector — it goes into the body of every issue.
+
+stages:
+  - id: audit
+    uses: tool:agent_cli
+    # One attempt used to be enough — "a second call would not make a
+    # malformed answer right". The benchmark said otherwise: on 04.12.2026
+    # MiniMax wrote a 24 KB JSON and left one double quote unescaped inside a
+    # text value, and a re-roll wrote the same answer as valid JSON. The
+    # runtime's default is `single` (one retry), and the cost is only paid on
+    # a run that would otherwise have failed outright.
+    inputs:
+      adapter: "$input.adapter"
+      rules_ref: "$input.rules_ref"
+      scope: "$input.scope"
+      max_findings: "$input.max_findings"
+      min_severity: "$input.min_severity"
+      model: "$input.model"
+      # The agent reads the code from its own checkout of the commit under
+      # review, and the run fails if it changed anything there.
+      worktree: true
+    # The shape of the answer. The runtime shows this schema to the agent and
+    # checks the answer against it — one shape, one place, and a review that
+    # does not fit it is refused instead of being filed as "no findings".
+    output_schema:
+      type: object
+      required:
+        - summary
+        - assumed_load
+        - findings
+        - verdict
+        - lean_lines
+        - lean_dependencies
+        - not_checked
+      properties:
+        summary:
+          type: string
+          minLength: 1
+        assumed_load:
+          type: string
+        findings:
+          type: array
+          maxItems: 50
+          items:
+            type: object
+            required:
+              - severity
+              - category
+              - title
+              - location
+              - what
+              - problem
+              - fix
+              - if_skipped
+              - snippet
+              - snippet_hash
+            properties:
+              severity:
+                type: string
+                enum: [must_fix, should_fix, nice_to_have]
+              category:
+                type: string
+                enum: [bug, risk, scale, test, slow, lean]
+              title:
+                type: string
+                minLength: 1
+              location:
+                type: string
+                minLength: 1
+                # The line number is asked for, not demanded. The pattern
+                # "^.+:[0-9]+(-[0-9]+)?$" killed a whole review on 05.12.2026:
+                # one finding of twelve named the file without a line, and
+                # the validator refused the answer — twelve good findings
+                # and a summary, gone. The rules ask for a file and a line;
+                # the schema stops killing runs over a field a human reads.
+                # The id of a finding comes from the quote, not from here, so
+                # nothing downstream depends on the format.
+              what:
+                type: string
+              problem:
+                type: string
+              fix:
+                type: string
+              if_skipped:
+                type: string
+              snippet_hash:
+                type: string
+              # The code the finding is about, quoted as it is. The id of the
+              # finding is computed from it, so a quote that changes the
+              # wording changes the finding — which is the point.
+              snippet:
+                type: string
+                minLength: 1
+                description: The code the finding is about, quoted as it is. The id of the finding is computed from it, so a quote that changes the wording changes the finding — which is the point.
+        verdict:
+          type: string
+        lean_lines:
+          type: integer
+        lean_dependencies:
+          type: integer
+        not_checked:
+          type: array
+          items:
+            type: string
+
+  # The model is done. What follows is arithmetic: an id that does not depend
+  # on how the model phrased the finding, the order, the floor, the ceiling.
+  - id: normalize
+    uses: tool:audit_normalize
+    inputs:
+      # The whole answer of the audit stage: the findings, and next to them
+      # the evidence that says which scope was reviewed.
+      audit: "{{ stages.audit.outputs }}"
+      min_severity: "{{ inputs.min_severity }}"
+      max_findings: "{{ inputs.max_findings }}"
+
+  # And the diff against the run before this one. The journal of a scope is
+  # its last run, so the second run of a review says "nothing new" when
+  # nothing is new.
+  - id: compare
+    uses: tool:audit_compare
+    inputs:
+      findings: "{{ stages.normalize.outputs.findings }}"
+      scope_hash: "{{ stages.normalize.outputs.scope_hash }}"
+      coverage_hash: "{{ stages.normalize.outputs.coverage_hash }}"
+      rules_hash: "{{ stages.normalize.outputs.rules_hash }}"
+
+  # The diff becomes GitHub issues. A stage of its own, because a review that
+  # files issues and a review that does not are the same review with one
+  # switch off — and the switch is `dry_run`, which is on by default.
+  - id: issues
+    uses: tool:audit_issues
+    inputs:
+      diff: "{{ stages.compare.outputs }}"
+      repo: "{{ inputs.repo }}"
+      dry_run: "{{ inputs.dry_run }}"
+      rules_hash: "{{ stages.normalize.outputs.rules_hash }}"
+      scope_hash: "{{ stages.normalize.outputs.scope_hash }}"
+      run_url: "{{ inputs.run_url }}"
