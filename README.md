@@ -33,6 +33,8 @@ Here is the same loop on a repository it had never seen,
 
 ![The draft fix: the patch and the test it added](./docs/fix-pr.png)
 
+Measurements on other people's merged pull requests → [`docs/yield.md`](docs/yield.md).
+
 ## One command
 
 The review needs no GitHub, no secret and no workflow. In a checkout of yours,
