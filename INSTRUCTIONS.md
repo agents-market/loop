@@ -13,6 +13,23 @@ reference setup is Node. The test gate is the proof; the loop's own review is
 advisory by default and vetoes a patch when `review.block_on` in
 `.agentsmarket/loop.yaml` names a severity.
 
+**Try the review without installing anything.** The review alone runs on a
+checkout of yours through the agent CLI already configured on the machine
+(OpenCode, Claude Code or Codex); no marketplace key or account is involved,
+and nothing is uploaded:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/agents-market/loop/main/review/pipeline.yaml \
+  -o /tmp/lazy-review.yaml && \
+npx -y @agentsmarket/cli@0.36.0 pipeline call lazy-review --local --human \
+  --file /tmp/lazy-review.yaml \
+  --inputs '{"scope": "HEAD ."}'
+```
+
+Set `"adapter": "opencode@1.1.0"` (or another installed CLI) if more than one
+is installed; add `"dry_run": false` to file findings as issues through `gh`.
+The GitHub install below adds the scheduled review and the tested fixes.
+
 **What you need from the human.** An API key — a runner cannot use their
 subscription, because a subscription is licensed to the vendor's own agent
 (`MINIMAX_API_KEY` is the reference; `OPENROUTER_API_KEY` and `OPENCODE_API_KEY`
