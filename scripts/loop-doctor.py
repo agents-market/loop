@@ -284,7 +284,8 @@ def suggest_glob(tests: list[str], current: str) -> str:
     """
     if not tests or all(glob_matches(current, rel) for rel in tests):
         return ''
-    for candidate in (r'\.(test|spec)\.', r'\.(test|spec)\.|(^|/)tests?/|(^|/)__tests__/'):
+    for candidate in (r'\.(test|spec)\.',
+                      r'\.(test|spec)\.|(^|/)tests?/|(^|/)__tests__/|_test\.py$|(?:^|/)test_[^/]+\.py$'):
         if all(glob_matches(candidate, rel) for rel in tests):
             return candidate
     return ''
@@ -353,28 +354,47 @@ def collect(repo: Path) -> dict:
     return facts
 
 
+def version_tuple(text: str) -> tuple[int, int, int] | None:
+    match = re.match(r'v?(\d+)(?:\.(\d+))?(?:\.(\d+))?', text.strip())
+    if not match:
+        return None
+    return tuple(int(part or 0) for part in match.groups())
+
+
+def branch_satisfies(branch: str, active: tuple[int, int, int]) -> bool:
+    match = re.match(r'^(>=|<=|>|<|\^|~)?\s*(.+)$', branch.strip())
+    if not match:
+        return True
+    want = version_tuple(match.group(2))
+    if want is None:
+        return True
+    op = match.group(1) or '='
+    if op == '>=':
+        return active >= want
+    if op == '>':
+        return active > want
+    if op == '<=':
+        return active <= want
+    if op == '<':
+        return active < want
+    if op == '^':
+        return active >= want and active[0] == want[0]
+    if op == '~':
+        return active >= want and active[:2] == want[:2]
+    return active[0] == want[0]
+
+
 def node_satisfies(pinned: str, active: str) -> bool:
     """Does the active Node version satisfy the pin, for the shapes people write?"""
     if not pinned or not active:
         return True
-    numbers = re.search(r'(\d+)', pinned)
-    if not numbers:
+    active_version = version_tuple(active)
+    if active_version is None:
         return True
-    try:
-        active_major = int(active.split('.', 1)[0])
-        pinned_major = int(numbers.group(1))
-    except ValueError:
+    branches = [branch for branch in pinned.split('||') if branch.strip()]
+    if not branches:
         return True
-    spec = pinned.strip()
-    if spec.startswith('>='):
-        return active_major >= pinned_major
-    if spec.startswith('>'):
-        return active_major > pinned_major
-    if spec.startswith('<='):
-        return active_major <= pinned_major
-    if spec.startswith('<'):
-        return active_major < pinned_major
-    return active_major == pinned_major
+    return any(branch_satisfies(branch, active_version) for branch in branches)
 
 
 def propose(facts: dict) -> dict:
@@ -420,8 +440,7 @@ def hints_for(facts: dict) -> list[str]:
     if pinned and active and not node_satisfies(pinned, active):
         hints.append(f'Node: active v{active} does not satisfy {node["source"]} ({pinned}); '
                      'switch node before --run and make sure the runner has the same version')
-    if pinned and re.match(r'v?\d+(\.\d+)?$', pinned.strip()) \
-            and pinned.strip().split('.', 1)[0].lstrip('v') != '22':
+    if pinned and not node_satisfies(pinned, '22'):
         hints.append(f'Node: {node["source"]} pins {pinned}, but ai-issue-fix.yml runs '
                      'actions/setup-node with node-version 22; align the workflow or pin in tests.setup')
     pm = facts['package_manager']
