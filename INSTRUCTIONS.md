@@ -105,6 +105,20 @@ gh variable set LAZY_FIX_CI_WORKFLOW --body ci.yml
 ## 3. Read the repository and write the policy
 
 You write `.agentsmarket/loop.yaml`; the template ships an example to edit.
+Ask the repository first — it writes nothing:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/agents-market/loop/main/scripts/loop-doctor.py \
+  | python3 - --repo . --json
+```
+
+It reads the manifests, lockfiles, CI `run:` lines, test files and any existing
+policy, and prints a proposed `tests:` block plus the reasons a red run would
+not prove the fix: Node or package-manager pins, a missing workspace build or
+bundle, a co-located test glob the default misses. With `--run` it executes
+the proposed setup and command on HEAD; a red HEAD refuses every patch, so
+that baseline has to be green before the loop can do anything. The recipes it
+reads are in [`docs/recipes.md`](docs/recipes.md).
 
 Read these, and only these:
 
