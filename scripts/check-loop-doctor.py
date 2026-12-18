@@ -164,6 +164,20 @@ def main() -> int:
               and not doctor.node_satisfies('>=24', '22.23.4')
               and doctor.node_satisfies('26', '26.15.1')
               and not doctor.node_satisfies('26', '22.23.4'))
+        check('node: || ranges, caret and tilde are compared as versions',
+              doctor.node_satisfies('^24.15.0 || >=26.15.1', '26.15.1')
+              and doctor.node_satisfies('^24.15.0 || >=26.15.1', '24.22.1')
+              and not doctor.node_satisfies('^24.15.0 || >=26.15.1', '24.4.0')
+              and not doctor.node_satisfies('^24.15.0 || >=26.15.1', '22.23.4')
+              and not doctor.node_satisfies('>=26.15.1', '26.15.0')
+              and doctor.node_satisfies('~24.15.0', '24.15.9')
+              and not doctor.node_satisfies('~24.15.0', '24.16.0'))
+        check('glob: a python test script does not hide the JS glob suggestion',
+              doctor.suggest_glob(['src/a.test.ts', 'src/test/fixtures.ts', 'scripts/x_test.py'],
+                                  doctor.DEFAULT_TEST_GLOB)
+              == r'\.(test|spec)\.|(^|/)tests?/|(^|/)__tests__/|_test\.py$|(?:^|/)test_[^/]+\.py$',
+              repr(doctor.suggest_glob(['src/a.test.ts', 'src/test/fixtures.ts',
+                                        'scripts/x_test.py'], doctor.DEFAULT_TEST_GLOB)))
 
         # --run: a green command, a failing setup, and a red suite with hints.
         run_repo = tmp / 'run'
