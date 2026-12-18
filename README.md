@@ -99,6 +99,22 @@ gh secret set MINIMAX_API_KEY
 gh workflow run lazy-review-daily.yml -f dry_run=false
 ```
 
+Before step 3, ask the repository what its gate is:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/agents-market/loop/main/scripts/loop-doctor.py \
+  | python3 - --repo . --run
+```
+
+`loop-doctor.py` reads the manifests, lockfiles, CI workflows and test files,
+prints the `tests:` block it would write — Node, package manager, setup, test
+command and the test glob that matches the files — and with `--run` executes
+the setup and the command on HEAD. It names the usual monorepo reasons a red
+run proves nothing: a missing workspace build or bundle, a native optional
+binding, a Node or `packageManager` mismatch, co-located tests outside the
+default glob. It writes nothing. [`docs/recipes.md`](docs/recipes.md) has the
+recipes.
+
 No local CLI, no identity, no snapshot: the runner installs the CLI and the
 pipelines itself. The review is scheduled at 03:17 UTC from then on, and each
 issue it files dispatches its own fix, because a run started by `GITHUB_TOKEN`
