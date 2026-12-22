@@ -11,7 +11,7 @@ first batch from four more repositories, measured the same way on 2026-12-16.
 The last fifteen rows are one batch from `steilerDev/cornerstone`, measured
 with the harness in `agents-market/github-workflows`
 (`scripts/loop-yield.py`). Twenty-one rows across five repositories is a sample,
-not a verdict — and fifteen of them come from one repository, so the
+not a verdict — and sixteen of them come from one repository, so the
 per-repository share is not broad yet.
 
 ## Method
@@ -372,9 +372,9 @@ Raw results, one line per PR (one entry per changed client test file in `results
 - A `runtime` or `build` red is expected for a PR that adds a new API or a new
   module. The gate refuses those as proof; the row reports them rather than
   hiding them in the `assertion` count.
-- Sample size and mix: twenty-one PRs across five repositories, but fifteen of
-  them are from `steilerDev/cornerstone` (the first row, #2398, is one more
-  measurement from that repository). The number that matters is the share over
+- Sample size and mix: twenty-one PRs across five repositories, but sixteen of
+  them are from `steilerDev/cornerstone` (the fifteen-row batch plus the first
+  row, #2398). The number that matters is the share over
   many repositories; the next batch should come from other repositories.
 - Across all twenty-one rows, 238 changed test files were measured: 213 failed
   on the old code and 25 passed on both sides. The gate accepts only
