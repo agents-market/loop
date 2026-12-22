@@ -205,6 +205,15 @@ def main() -> int:
               result.get('error') == 'the setup command failed'
               and result['tests'] is None, json.dumps(result))
 
+        check('diagnose: a failed pnpm script is not a version mismatch',
+              doctor.diagnose(' ELIFECYCLE  Test failed.\n'
+                              ' ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @pinchy/web@0.13.0-dev test')
+              == [], json.dumps(doctor.diagnose('ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL')))
+        check('diagnose: an unsupported engine still names the version hint',
+              any('version differs' in hint
+                  for hint in doctor.diagnose('ERR_PNPM_UNSUPPORTED_ENGINE  Unsupported engine')),
+              json.dumps(doctor.diagnose('ERR_PNPM_UNSUPPORTED_ENGINE')))
+
         run_repo2 = tmp / 'run2'
         write(run_repo2, 'package.json', json.dumps({'name': 'run2'}))
         result = doctor.run_plan(run_repo2, {'command': '', 'setup': '', 'working_directory': '.'}, 30)

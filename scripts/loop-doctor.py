@@ -58,8 +58,10 @@ FAILURE_HINTS = (
     (re.compile(r'Cannot find native binding|@rolldown/binding|@rollup/rollup-|@esbuild/|lightningcss-'),
      'a native optional dependency is missing: an install with --omit=optional or another '
      'platform leaves it out; install it and the platform package'),
-    (re.compile(r'ERR_PNPM_|Engine ".*" is incompatible|Unsupported engine|Unsupported package manager|'
-                r'requires Node\.js v', re.I),
+    # A failed `pnpm test` ends with ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL, which
+    # is the script's failure, not a version mismatch; only the engine codes.
+    (re.compile(r'ERR_PNPM_UNSUPPORTED_ENGINE|ERR_PNPM_BAD_PM_VERSION|Engine ".*" is incompatible|'
+                r'Unsupported engine|Unsupported package manager|requires Node\.js v', re.I),
      'the Node or package manager version differs from what the repository declares: align '
      'node and the packageManager version before the gate can pass'),
     (re.compile(r'No test files found|No tests found|No test suite found', re.I),
