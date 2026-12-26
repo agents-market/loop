@@ -29,7 +29,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  LOOP_GATE_REF: e28f04d697722a16758e2a216a61506297ddcd3b
+  LOOP_GATE_REF: fc6292784b091e113c75b2cde5690a9a555254d7
 
 jobs:
   proof:
