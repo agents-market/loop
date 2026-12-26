@@ -46,7 +46,8 @@ not guess between them.
 gh repo create <owner>/<name> --template agents-market/loop --private
 ```
 
-For an existing repository, one command installs both workflows:
+For an existing repository, one command installs the workflows (the review,
+the fix, and the optional proof gate and canary revert):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/agents-market/loop/main/scripts/sync-workflows.sh | bash
@@ -232,6 +233,30 @@ Your key, provider, model, test command and limits live in secrets, repository
 variables and `.agentsmarket/loop.yaml`, so they survive an update. A hand edit
 inside a workflow does not. The policy file is not touched at all: `lazy-init`
 rewrites it, and only when you ask.
+
+## 7. Optional: proof gate and canary
+
+The sync also installs two workflows that need no secret.
+
+`lazy-proof.yml` runs on every pull request: it takes the changed unit test
+files, runs them on the pull request (must pass) and on the base tree with
+only those test files restored from the pull request, and reports which tests
+fail on the old code at an assertion. It posts one sticky comment and a step
+summary. Verdicts: `proved`, `no-proof`, `no-tests`, `head-failed`, `error`.
+Only `assertion` proves the change; `green-on-old`, `build`, `runtime` and
+`unknown` do not. Blocking is off by default — set the repository variable
+`LAZY_PROOF_BLOCK=true` to fail the check on `no-proof`. Jest and Vitest are
+detected from `package.json`; for another runner set `LAZY_PROOF_TEST_COMMAND`
+to a command template with `{tests}` and `{out}`.
+
+`loop-canary-revert.yml` is the way back for `autonomy: canary`. A monitor
+sends a `repository_dispatch` of type `loop-canary-signal`; a human can fire
+`workflow_dispatch` with `pr`, `reason`, `source`, `signal_id` and optionally
+`merged_sha`. It reverts only a merged loop pull request whose receipt says
+`autonomy.rung == "canary"`, through a revert pull request with auto-merge
+enabled. The repository must allow auto-merge. The payload contract is in
+`docs/loop-policy.md` in
+[`agents-market/github-workflows`](https://github.com/agents-market/github-workflows/blob/main/docs/loop-policy.md#canary-and-the-revert-path).
 
 ---
 

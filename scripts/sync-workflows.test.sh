@@ -26,6 +26,19 @@ env:
   LAZY_REVIEW_VERSION: '1.6.0'
   LOOP_GATE_REF: latest
 YAML
+cat > "$fixtures/example/remote/$ref/workflows/lazy-proof.yml" <<'YAML'
+env:
+  LOOP_GATE_REF: latest
+YAML
+mkdir -p "$fixtures/example/remote/$ref/scripts"
+printf 'print("revert")\n' > "$fixtures/example/remote/$ref/scripts/loop-revert.py"
+cat > "$fixtures/example/remote/$ref/workflows/loop-canary-revert.yml" <<'YAML'
+env:
+  LOOP_GATE_REF: latest
+  LOOP_REVERT_SHA256: latest
+YAML
+revert_sha=$( (sha256sum "$fixtures/example/remote/$ref/scripts/loop-revert.py" 2>/dev/null ||
+  shasum -a 256 "$fixtures/example/remote/$ref/scripts/loop-revert.py") | awk '{print $1}')
 
 bin=$root/bin
 mkdir -p "$bin"
@@ -57,6 +70,15 @@ env:
   LAZY_REVIEW_VERSION: '1.5.0'
   LOOP_GATE_REF: e6679ee497d3c109673e166792a10d9649f1afaf
 YAML
+cat > "$checkout/.github/workflows/lazy-proof.yml" <<'YAML'
+env:
+  LOOP_GATE_REF: e6679ee497d3c109673e166792a10d9649f1afaf
+YAML
+cat > "$checkout/.github/workflows/loop-canary-revert.yml" <<'YAML'
+env:
+  LOOP_GATE_REF: e6679ee497d3c109673e166792a10d9649f1afaf
+  LOOP_REVERT_SHA256: 0000000000000000000000000000000000000000000000000000000000000000
+YAML
 cd "$checkout"
 before=$(cksum .github/workflows/*.yml)
 
@@ -81,11 +103,13 @@ grep -q "^+  LOOP_GATE_REF: $ref$" <<<"$out" || fail "--dry-run did not show the
 grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/ai-issue-fix.yml || fail "apply did not pin the gate"
 grep -q "LAZY_FIX_VERSION: '0.1.6'" .github/workflows/ai-issue-fix.yml || fail "apply did not take the source pins"
 grep -q "LAZY_REVIEW_VERSION: '1.6.0'" .github/workflows/lazy-review-daily.yml || fail "apply skipped the review workflow"
+grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/lazy-proof.yml || fail "apply skipped the proof workflow"
+grep -q "^  LOOP_REVERT_SHA256: $revert_sha$" .github/workflows/loop-canary-revert.yml || fail "apply did not pin the revert script hash"
 
 if ! out=$("$script" --check example/remote "$ref" 2>&1); then
   fail "--check exited non-zero after apply"
 fi
-[ "$(grep -c '^up to date: ' <<<"$out")" = 2 ] || fail "--check did not report both files up to date"
+[ "$(grep -c '^up to date: ' <<<"$out")" = 4 ] || fail "--check did not report all four files up to date"
 
 # install: a repository that has no workflows yet
 install=$root/install
@@ -94,6 +118,8 @@ cd "$install"
 "$script" example/remote "$ref" >/dev/null || fail "install failed in a repository without .github/workflows"
 grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/ai-issue-fix.yml || fail "install did not create the fix workflow"
 grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/lazy-review-daily.yml || fail "install did not create the review workflow"
+grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/lazy-proof.yml || fail "install did not create the proof workflow"
+grep -q "^  LOOP_REVERT_SHA256: $revert_sha$" .github/workflows/loop-canary-revert.yml || fail "install did not pin the revert script hash"
 
 # The local-review copy in review/pipeline.yaml is what the one-command README
 # path runs; it must be the same lazy-review version the nightly workflow pins.

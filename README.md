@@ -138,14 +138,17 @@ review runs the agent CLI and takes `LAZY_REVIEW_MODEL` in the form
 that name for its sign-in) reaching the same Go key. One OpenRouter key also
 covers both halves; a Go plan is the cheapest on an open-weight model.
 
-Without the template, the two workflows are two files in this repository:
-[`.github/workflows/lazy-review-daily.yml`](.github/workflows/lazy-review-daily.yml)
-and [`ai-issue-fix.yml`](.github/workflows/ai-issue-fix.yml).
+Without the template, the workflows are files in this repository:
+[`.github/workflows/lazy-review-daily.yml`](.github/workflows/lazy-review-daily.yml),
+[`ai-issue-fix.yml`](.github/workflows/ai-issue-fix.yml), and the two optional
+ones below — [`lazy-proof.yml`](.github/workflows/lazy-proof.yml) and
+[`loop-canary-revert.yml`](.github/workflows/loop-canary-revert.yml).
 
-Both pin the gate script by commit (`LOOP_GATE_REF`): a run executes the logic
-the template was synced to, not whatever `latest` points at that day. One line
-moves the pin — it fetches the current updater, resolves the source repository's
-smoke-tested `latest` tag, and writes both workflows:
+All pin the gate script by commit (`LOOP_GATE_REF`), and the canary revert
+also pins its script by SHA-256: a run executes the logic the template was
+synced to, not whatever `latest` points at that day. One line moves the pins —
+it fetches the current updater, resolves the source repository's smoke-tested
+`latest` tag, and writes the workflows:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/agents-market/loop/main/scripts/sync-workflows.sh | bash
@@ -216,6 +219,41 @@ do what it says. Do not enable it before ten patches on that path were read by
 a human and its revert fired once on purpose. Schema and precedence:
 [`docs/loop-policy.md`](https://github.com/agents-market/github-workflows/blob/main/docs/loop-policy.md).
 
+## The proof gate on every pull request
+
+`lazy-proof.yml` asks the gate's question of **any** pull request, not only
+the loop's own: it runs the unit test files the pull request changed on the
+pull request (they must pass) and on the base tree with only those test files
+restored from the pull request, then classifies each old-code failure with the
+gate's own `classify_red`. It needs no key and no secret.
+
+The answer is a sticky comment (`<!-- agentsmarket-proof -->`) and a step
+summary. Only `assertion` — the test fails at what it asserted — proves the
+change; `green-on-old`, `build`, `runtime` and `unknown` do not. Verdicts are
+`proved`, `no-proof`, `no-tests`, `head-failed` and `error`. Blocking is off by
+default; set the repository variable `LAZY_PROOF_BLOCK=true` to fail the check
+on `no-proof`. Runner detection covers Jest and Vitest; set
+`LAZY_PROOF_TEST_COMMAND` to a template with `{tests}` and `{out}` for another
+runner. The logic is `scripts/loop-proof.py` in
+[`agents-market/github-workflows`](https://github.com/agents-market/github-workflows/blob/main/scripts/loop-proof.py).
+
+## Canary: merge with a way back
+
+`autonomy: canary` is merge-class like `merge` on an explicitly low-risk path,
+plus the automatic revert when a production signal fires. The second half is
+[`loop-canary-revert.yml`](.github/workflows/loop-canary-revert.yml): a monitor
+sends `repository_dispatch` of type `loop-canary-signal` (or a human fires
+`workflow_dispatch` with `pr`, `reason`, `source`, `signal_id`, optionally
+`merged_sha`), and `scripts/loop-revert.py` reverts the merged canary pull
+request through a revert PR with auto-merge. Only a merged loop PR whose
+receipt says `autonomy.rung == "canary"` can be reverted; a signal naming
+anything else is refused. The payload contract and the rules are in
+[`docs/loop-policy.md`](https://github.com/agents-market/github-workflows/blob/main/docs/loop-policy.md#canary-and-the-revert-path).
+
+Do not enable `canary` before a human has read the loop's patches on that path
+and the revert has fired once on purpose. The repository must allow auto-merge
+for either half to merge.
+
 ## What it will not do
 
 - **Merge without being asked.** `autonomy: patch` is the default; `merge`
@@ -227,11 +265,11 @@ a human and its revert fired once on purpose. Schema and precedence:
   issue — the problem, at least two options, the cost, the risk, the
   acceptance criteria and what would prove it wrong — and opens no pull
   request. A human approves it; only then can a patch rung run.
-- **Let `canary` override a floor or run without a revert caller.** `manual` and
+- **Let `canary` override a floor or run without a way back.** `manual` and
   `propose` stay floors under `canary`, it is refused under `.git/`, `.github/`
-  and `.agentsmarket/`, and the template ships the review and fix workflows
-  only — the signal-driven revert caller is separate and described in the policy
-  doc.
+  and `.agentsmarket/`, and `loop-canary-revert.yml` is the way back: a
+  monitor sends `loop-canary-signal` and a merged canary PR is reverted through
+  a pull request.
 - **Push to a branch you own.** The branch is `agentsmarket/fix-<finding>`.
 - **Open a PR when its own review fails to run, or finds what the policy
   blocks.** A crashed review is no review. The review's findings are written to
