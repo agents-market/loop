@@ -1,0 +1,110 @@
+[
+ {
+  "repo": "DiffoHQ/diffo",
+  "pr": 245,
+  "title": "feat: layer summaries are written for someone new to the code",
+  "merged_at": "2026-12-22",
+  "base": "2294c1f34d66a3622ec87d4704cd88e178279ac4",
+  "head": "754cd69223dec2f47de02c6b3658285a9b65be0c",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/server/prompt.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "DiffoHQ/diffo",
+  "pr": 243,
+  "title": "perf: a changeset of thousands of files stays quick to move through",
+  "merged_at": "2026-12-21",
+  "base": "2146d77bb2890fb5fc0f33805557769b45dfb4ac",
+  "head": "cbaa875296d6ff80975ea4be0bebe6ea193d665b",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/ui/components/Parked.test.tsx",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/ui/hooks.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "DiffoHQ/diffo",
+  "pr": 236,
+  "title": "feat: install diffo from a Claude Code plugin marketplace",
+  "merged_at": "2026-12-16",
+  "base": "41db70d72604bad6a03804458160397ea7bb7648",
+  "head": "5853ad7d336f6ddda39ac1195a160baddc3596ca",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/skill.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "DiffoHQ/diffo",
+  "pr": 230,
+  "title": "fix: a thread jump to a reviewed file stays on screen",
+  "merged_at": "2026-12-08",
+  "base": "c8b78311d610a6920795de47177489eafa32b7cf",
+  "head": "38551b2a51e3ee10afc84991fda8edb747183d46",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/ui/components/ReadingPane.test.tsx",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "DiffoHQ/diffo",
+  "pr": 227,
+  "title": "fix: a reply in a reviewer agent's thread is answered once, by your agent",
+  "merged_at": "2026-12-08",
+  "base": "9ef9e80dae12ff108cf926320babb4cf08e5e491",
+  "head": "3e6ff9407e0a2a14a873f108b5ec50f937cb1184",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/server/reviewer-api.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/server/reviewers.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "DiffoHQ/diffo",
+  "pr": 228,
+  "title": "feat: the agent asks with choices; you answer on a card in the thread",
+  "merged_at": "2026-12-08",
+  "base": "98de2763ae2721a0e25e443a236c5aa84048f073",
+  "head": "d71ed013fb04a404224eb5512445ebf80b4d355a",
+  "green_on_head": false,
+  "tests": 7,
+  "head_failed": [
+   "src/server/review-api.test.ts"
+  ]
+ }
+]

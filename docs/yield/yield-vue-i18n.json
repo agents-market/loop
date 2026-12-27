@@ -1,0 +1,96 @@
+[
+ {
+  "repo": "intlify/vue-i18n",
+  "pr": 3082,
+  "title": "feat: link the errors to the docs in production, with the locale and the key of the message",
+  "merged_at": "2026-12-27",
+  "base": "a66e48d9218627597904b530375909046015199b",
+  "head": "c6ee35d8ef2b50520ca2393a728967e5194f92b0",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core-base/test/errors.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/message-compiler/test/errors.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/vue-i18n-core/test/errors.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "intlify/vue-i18n",
+  "pr": 3041,
+  "title": "fix(vue-i18n-core): keep `$t` and `$i18n` on legacy components after unmount",
+  "merged_at": "2026-12-27",
+  "base": "d0e38b2699055399c9d1fa92a83b918ccaa1201a",
+  "head": "d72c361b39ece01ca7b91772ecd19107680924ec",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/vue-i18n-core/test/mixin.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "intlify/vue-i18n",
+  "pr": 3078,
+  "title": "fix(core-base): do not mix up the formats of n() and d() when an option is undefined",
+  "merged_at": "2026-12-27",
+  "base": "714030d2a1334dbaf0a3a0bd74b34e40e95cbd28",
+  "head": "bddeb32474142643521eb159fe74647a52c15b98",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core-base/test/formatter.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/vue-i18n-core/test/components/NumberFormat.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "intlify/vue-i18n",
+  "pr": 3076,
+  "title": "feat: support BigInt values in n, $n and i18n-n",
+  "merged_at": "2026-12-27",
+  "base": "7b1dee3da9d82ebaf4fb8e508f2bacb00dfb32d9",
+  "head": "9a2e0cbdad53ed4dc7b420ad8b78f04622dc2cf3",
+  "green_on_head": false,
+  "tests": 4,
+  "head_failed": [
+   "packages/vue-i18n-core/test/composer.test.ts"
+  ],
+  "head_output": "closest package.json\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\n  - ESM syntax in a file loaded as CommonJS (scripts/aliases.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\nICU version: 78.3\n"
+ },
+ {
+  "repo": "intlify/vue-i18n",
+  "pr": 3065,
+  "title": "fix(shared): update components and sync watchers after mergeLocaleMessage",
+  "merged_at": "2026-12-26",
+  "base": "97d43da51f1d253b195fbd0dfeb13952eb21e70c",
+  "head": "bbbe0483b94883612689691fbf3f88dff0957bc2",
+  "green_on_head": false,
+  "tests": 2,
+  "head_failed": [
+   "packages/vue-i18n-core/test/composer.test.ts"
+  ],
+  "head_output": "closest package.json\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\n  - ESM syntax in a file loaded as CommonJS (scripts/aliases.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\nICU version: 78.3\n"
+ }
+]

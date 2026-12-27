@@ -1,0 +1,140 @@
+[
+ {
+  "repo": "OpenAEC-Foundation/open-calc-studio",
+  "pr": 245,
+  "title": "fix: Opslaan als geeft geen dubbele .ifcCalc.ifcCalc meer",
+  "merged_at": "2026-12-22",
+  "base": "f9f046be719b28e9722d9a42a559d96c0cf93cfb",
+  "head": "445579807a4b1296ca70e6905f58ec8fe96b72e2",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/test/saveAsDoubleExtension.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "OpenAEC-Foundation/open-calc-studio",
+  "pr": 243,
+  "title": "feat: programs outside the app need a key that is new at every start (#236, step 1)",
+  "merged_at": "2026-12-22",
+  "base": "5e23d9d8a6c125c85bea98b0d29d6a0cd89a5d7e",
+  "head": "0d96b76363fb02c163a06ae852b150b5dc5239f4",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/test/desktopKey.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "OpenAEC-Foundation/open-calc-studio",
+  "pr": 246,
+  "title": "feat(commands): everything Calc can do is a command with a fixed name (#236)",
+  "merged_at": "2026-12-22",
+  "base": "e92ea0e044bb127f90a5ce333ab7f7e2849cf420",
+  "head": "b48f2c48bc2e20ccbb099c398cc91bed987527fb",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/test/commands-estimate.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/test/commands-files.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/test/commands-prices.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/test/commands-rows.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/test/commands-screen.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/test/commands-sheets.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/test/commands-sources.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/test/commands.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/test/siteAppTools.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "OpenAEC-Foundation/open-calc-studio",
+  "pr": 248,
+  "title": "feat(commands): open, save and inspect an estimate (#236)",
+  "merged_at": "2026-12-22",
+  "base": "4d22eaf84cb9535708d0f07653ccd4d9d20e78c6",
+  "head": "373d5ac6ee76b77d8ce3c6ec680d2db3c4d94a29",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/test/commands-files.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "src/test/commands.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/test/knownbugsFileOpenSave.test.tsx",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/test/knownbugsUiFileName117.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/test/saveAsDefault.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/test/saveAsDoubleExtension.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/test/sniffNativeProject.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ }
+]

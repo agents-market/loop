@@ -1,0 +1,194 @@
+[
+ {
+  "repo": "expressots/expressots",
+  "pr": 1258,
+  "title": "fix(compat): log each dependency that fails after the first one",
+  "merged_at": "2026-12-27",
+  "base": "038d621a18cb990ac0efb8a716effa72fca26ec1",
+  "head": "4fbe7630fbbad2f06918c2eca533f2fbf129f71f",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/compat/src/di/resolution/async-errors.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/compat/src/di/resolution/late-errors.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/compat/src/provider/validation/validator-fault.spec.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "expressots/expressots",
+  "pr": 1269,
+  "title": "fix(adapter-express): keep the gateway proxy, the service client and validation to their promises",
+  "merged_at": "2026-12-27",
+  "base": "636eaf3bf1f828247d0bf2200f6f3390e806a2b3",
+  "head": "5ef212bed46e45315370ba4df2576b1b5c1a881d",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/adapter-express/src/adapter-express/micro-api/gateway/service-proxy.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/adapter-express/src/adapter-express/micro-api/middleware-micro.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/adapter-express/src/adapter-express/micro-api/service-mesh/service-client.spec.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/adapter-express/src/adapter-express/validated-without-schema.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/adapter-express/src/adapter-express/validation-each-parameter.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/adapter-express/src/adapter-express/validation-missing-package.spec.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "expressots/expressots",
+  "pr": 1267,
+  "title": "feat(cli)!: move upgrade and check to the packages and paths of 5.0",
+  "merged_at": "2026-12-27",
+  "base": "9bbc9aed70b4910d8bdd45a605739940957b7221",
+  "head": "a0c329fb218eb1199539f587a97639c3cad2680d",
+  "green_on_head": false,
+  "tests": 9,
+  "head_failed": [
+   "packages/cli/test/upgrade/fixes.spec.ts",
+   "packages/cli/test/upgrade/mixed.spec.ts",
+   "packages/cli/test/upgrade/versions.spec.ts",
+   "packages/cli/test/upgrade/env-forms.spec.ts"
+  ],
+  "head_output": "\"@expressots/core\");\n      85 | \t\texpect(fs.existsSync(path.join(root, \"src/load-env.ts\"))).toBe(false);\n\n      at test/upgrade/env-forms.spec.ts:82:24\n\nSnapshot Summary\n › 3 snapshots failed from 1 test suite. Inspect your code changes or re-run jest with `-u` to update them.\n\nTest Suites: 4 failed, 5 passed, 9 total\nTests:       26 failed, 168 passed, 194 total\nSnapshots:   3 failed, 1 passed, 4 total\nTime:        134.106 s\n\n"
+ },
+ {
+  "repo": "expressots/expressots",
+  "pr": 1266,
+  "title": "fix(cli,micro): openapi keeps secrets out of paths and says why a config does not load",
+  "merged_at": "2026-12-27",
+  "base": "6fcdc8ccae17832262eb0cfaae7e51762ed11552",
+  "head": "9752c365c1e135bd15ad6b99adf0b07e707c10e6",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/cli/test/openapi/no-app.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/cli/test/openapi/v5-openapi.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/cli/test/openapi/v5-secrets.spec.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/micro/src/node/rate-limit.spec.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "expressots/expressots",
+  "pr": 1253,
+  "title": "feat(compat,adapter-express)!: allow no other website until one is named",
+  "merged_at": "2026-12-27",
+  "base": "752cb89167706b12dd8ab679c16161c45f2721f2",
+  "head": "ea0b6dd645ab6a73772a29cc8072030b2b2961c0",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/mcp-server/src/tools/add-middleware.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/adapter-express/src/adapter-express/application-express.early.spec/collectMiddlewarePresetInfo.early.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/adapter-express/src/adapter-express/cors-origins.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/adapter-express/src/adapter-express/unread-body-headers.spec.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/compat/src/middleware/cors-credentials.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/compat/src/middleware/middleware-service.early.spec/security.early.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/compat/src/middleware/preset-security.spec.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "expressots/expressots",
+  "pr": 1256,
+  "title": "fix(core,micro): settle the body of a client that left, and keep pieces and validation errors short",
+  "merged_at": "2026-12-27",
+  "base": "ddd7297dfb5e9025ee09523100348e1d1bbc31cd",
+  "head": "c639d10a9cfb74368a4878426852850a25017906",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/src/next/validation-limit.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/micro/src/node/left-body.spec.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/micro/test/reused-buffer.spec.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

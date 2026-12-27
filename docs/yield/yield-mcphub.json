@@ -1,0 +1,87 @@
+[
+ {
+  "repo": "samanhappy/mcphub",
+  "pr": 1943,
+  "title": "fix(lock): invalidate inherited keyed-lock reentry when outer holder releases",
+  "merged_at": "2026-12-22",
+  "base": "02cb2f33660cb90b57186a9126b40053d3e6953a",
+  "head": "01d1fcbd06172286d719900b3981223ad608c160",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "tests/services/replicaLock.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "samanhappy/mcphub",
+  "pr": 1928,
+  "title": "fix(keepalive): ignore stale health check results after interval cleanup",
+  "merged_at": "2026-12-21",
+  "base": "7c1ee1cd3a727376659d231bde213f9cc17ea981",
+  "head": "d7b48c07e3b2995e99d9f56d52abbd65a1c05d82",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "tests/services/keepAliveService.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "samanhappy/mcphub",
+  "pr": 1921,
+  "title": "fix(mcp): keep on-demand servers alive during prompts/get",
+  "merged_at": "2026-12-21",
+  "base": "e8d8bbdb82e34291b83eefb96d97ad41e951305c",
+  "head": "397cc04a73a638c84ff9b69742925f440c3efe77",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "tests/services/mcpService-onDemand.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "samanhappy/mcphub",
+  "pr": 1918,
+  "title": "fix(oauth): reject raw braces in normalizeResourceUri",
+  "merged_at": "2026-12-21",
+  "base": "b442d0f5b63f55a8c1bbf5a0bcc9b7a1249c040d",
+  "head": "f8c5436afaba6c446c89a33e00cdc7161069f74b",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "tests/utils/resourceUri.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "samanhappy/mcphub",
+  "pr": 1916,
+  "title": "fix(cache): harden package name validation and npx/uvx spec parsing",
+  "merged_at": "2026-12-21",
+  "base": "b442d0f5b63f55a8c1bbf5a0bcc9b7a1249c040d",
+  "head": "0a7a20467d63167a85cf9168be815692a9eb4d52",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/utils/cacheUtils.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

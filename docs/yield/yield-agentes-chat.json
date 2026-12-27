@@ -1,0 +1,244 @@
+[
+ {
+  "repo": "agentes-chat/agentes-chat",
+  "pr": 3542,
+  "title": "feat(engine): agents send documents to connected apps as PDF or Word",
+  "merged_at": "2026-12-25",
+  "base": "d5a134b402e11b2dcf487fa7fda765bb54e6a204",
+  "head": "eec921858329e6dcd9433ed8483413384ca00e98",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/client/test/approval-kind.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/composio-connectors.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/native-meta-tiktok.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/native-telegram.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/office-live.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/engine/test/pdf.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/engine/test/send-file-tools.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/voice.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "agentes-chat/agentes-chat",
+  "pr": 3539,
+  "title": "feat(engine): any agent creates a department for a person who may",
+  "merged_at": "2026-12-25",
+  "base": "c569ddc31a5542dff175dbbfc1ca3009624690d2",
+  "head": "f323bd928e70f01649812e3c3c0d9f21751d1165",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/web/test/right-hand-actions.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/client/test/action-cards-lib.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/agent-groups.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/right-hand-cards.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/run-policy.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/said-means-done.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/engine/test/setup-tools.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "agentes-chat/agentes-chat",
+  "pr": 3530,
+  "title": "feat: a computer's details are for its owner and those who may configure it",
+  "merged_at": "2026-12-25",
+  "base": "d5a134b402e11b2dcf487fa7fda765bb54e6a204",
+  "head": "cd2ca66b5894098253b029b62ec1ab2cf0b41891",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/mobile/test/features/devices.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "apps/server/test/mcp-workspace.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "apps/web/test/devices.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/client/test/no-ai-lib.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/device-links.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/device-tools.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/devices.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "agentes-chat/agentes-chat",
+  "pr": 3526,
+  "title": "fix(providers): read OpenAI's credit_balance_exhausted as an account with no credit",
+  "merged_at": "2026-12-25",
+  "base": "2c6a4ccf9a5a4ed8caf053cbdcd60380a8fed87b",
+  "head": "48651763ae9122ae5a5ac5c03e39e6c733395694",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/providers/test/openai.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "agentes-chat/agentes-chat",
+  "pr": 3537,
+  "title": "feat: download a Drive folder or a selection as one zip",
+  "merged_at": "2026-12-25",
+  "base": "c569ddc31a5542dff175dbbfc1ca3009624690d2",
+  "head": "4fc8bba14b07e19c36565c6a8eb70eaf90043220",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/server/test/drive-folders.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "apps/web/test/artifacts.test.tsx",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "apps/web/test/drive-folders.test.tsx",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/client/test/api.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/engine/test/drive-zip.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/engine/test/zip-stream.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "agentes-chat/agentes-chat",
+  "pr": 3079,
+  "title": "fix(engine,web): routines waiting on a plan share one inbox row, pushed only when the reset is overdue",
+  "merged_at": "2026-12-25",
+  "base": "ef8203ac35a838c2e17cd5671761ed858c1abe45",
+  "head": "ffd70a2bad7bd158d6bb3b5813b9c0953a7a8977",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/web/test/notifications.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/next-account.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/notifications.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/push-locales.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/engine/test/usage-pause.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

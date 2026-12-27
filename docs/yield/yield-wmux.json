@@ -1,0 +1,214 @@
+[
+ {
+  "repo": "openwong2kim/wmux",
+  "pr": 3900,
+  "title": "fix(fanout): a worker stopped by an expired sign-in says so on its row",
+  "merged_at": "2026-12-22",
+  "base": "c52cf3d928bf442aff1363660e69d27d320c55c2",
+  "head": "b1cd7a4ec3c176db24c3fba9bb074cf70aa9fc45",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/daemon/__tests__/callerNudgeDelivery.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/daemon/__tests__/signedOutPanes.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/main/agentAuth/__tests__/agentAuthLost.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/main/deck/__tests__/fanoutCallerNotify.test.ts",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "src/main/deck/__tests__/fanoutWorkerWatch.test.ts",
+    "red": true,
+    "class": "unknown"
+   }
+  ]
+ },
+ {
+  "repo": "openwong2kim/wmux",
+  "pr": 3890,
+  "title": "feat(bots): work item cards, a Needs you home, and calmer chat type",
+  "merged_at": "2026-12-21",
+  "base": "7e65accef36cab6293259b9cd9752599c36c5331",
+  "head": "42c1f82de1f21aeee72db5c5c71a29f65c07066e",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/renderer/components/Bots/__tests__/BotsItemCard.dynamic.test.tsx",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/renderer/components/Bots/__tests__/BotsPage.dynamic.test.tsx",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "src/renderer/components/Bots/__tests__/BotsWorkPanel.dynamic.test.tsx",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "src/renderer/components/Bots/__tests__/botsItems.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/renderer/components/Bots/__tests__/botsNeedsYou.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/renderer/components/Bots/__tests__/botsTimeline.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "src/renderer/components/Bots/__tests__/messageFold.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "openwong2kim/wmux",
+  "pr": 3889,
+  "title": "feat(inbox): Open the Inbox on launch setting",
+  "merged_at": "2026-12-21",
+  "base": "b55c107fbdd5e893f7f9dfa7bb8cd1a272dbd883",
+  "head": "43a3ec96104a4157f949a7e5791b6a96a32c99df",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/renderer/components/Layout/__tests__/appLayout.sessionSaveInvariants.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/renderer/components/Layout/__tests__/firstBootSequence.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "src/renderer/components/Notification/__tests__/inboxLaunch.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/renderer/components/Settings/__tests__/SettingsPanel.notifications.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/renderer/stores/slices/__tests__/workspaceSlice.loadSession.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "openwong2kim/wmux",
+  "pr": 3888,
+  "title": "feat(inbox): Catch up view, what each agent said since you last looked",
+  "merged_at": "2026-12-21",
+  "base": "8ea2b748a2ed2cff50c36e3b80c4a832d129ec19",
+  "head": "47e84fba888791c6ff95dafa0af333f531dffa79",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/main/history/__tests__/catchUp.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/renderer/components/Notification/__tests__/NotificationPanel.catchUp.dynamic.test.tsx",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "src/renderer/components/Notification/__tests__/catchUpModel.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/shared/__tests__/inboxCatchUp.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "openwong2kim/wmux",
+  "pr": 3879,
+  "title": "Remove approval_press, approval.press and deck.completeWork",
+  "merged_at": "2026-12-20",
+  "base": "29dd0defdd8d337db444fb8ff40d91617f74ea15",
+  "head": "697b723858c1acb2d84354c3bc248b80b622b768",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/main/deck/__tests__/deckWorkStore.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "src/main/ipc/__tests__/rpcInvoke.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "src/main/pipe/handlers/__tests__/approvalPressBlock.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "src/main/pipe/handlers/__tests__/approvals.rpc.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "openwong2kim/wmux",
+  "pr": 3876,
+  "title": "Publish a custom agent's reported turn end on agent.lifecycle (source 'program')",
+  "merged_at": "2026-12-19",
+  "base": "ef7dde248d750024c085a07fe621666b70a6786d",
+  "head": "7b640f3214b021efea48404c732167abe074c71a",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/daemon/__tests__/DaemonPTYBridge.customTurnEnd.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/daemon/__tests__/DaemonPTYBridge.selfReport.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/main/notification/__tests__/DaemonNotificationRouter.lifecycle.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

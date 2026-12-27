@@ -1,0 +1,97 @@
+[
+ {
+  "repo": "floci-io/floci-ui",
+  "pr": 648,
+  "title": "feat(aws): Auto Scaling groups in the Cloud Explorer",
+  "merged_at": "2026-12-24",
+  "base": "e1d744306cc32f0651ef794fb9a2480f603fa0bf",
+  "head": "f63d480ea47ecd3be24b133e21198f508346453c",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/api/src/adapter-aws/AwsAutoScalingAdapter.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/api/src/adapter-aws/awsErrors.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/api/src/routes/clouds.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "floci-io/floci-ui",
+  "pr": 696,
+  "title": "feat(azure): RBAC role assignments and definitions in the Cloud Explorer",
+  "merged_at": "2026-12-24",
+  "base": "a0952e83d9db65bae2aa5899a27b1ea4f8f26af5",
+  "head": "30c8479c9d9737552f6be322abc645722dfc9272",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/api/src/adapter-azure/AzureAuthorizationAdapter.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "floci-io/floci-ui",
+  "pr": 695,
+  "title": "feat(azure): Communication Services Email mailbox in the Cloud Explorer",
+  "merged_at": "2026-12-24",
+  "base": "a0952e83d9db65bae2aa5899a27b1ea4f8f26af5",
+  "head": "26bbf185a0a25da1753dcc1420c846977574f9fb",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/api/src/adapter-azure/AzureCommunicationEmailAdapter.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "floci-io/floci-ui",
+  "pr": 668,
+  "title": "feat(aws): create and delete EKS clusters",
+  "merged_at": "2026-12-24",
+  "base": "a0952e83d9db65bae2aa5899a27b1ea4f8f26af5",
+  "head": "3d269c90afcff2e2f4b970c43a4f38dfd17ad4cf",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/api/src/adapter-aws/AwsEksAdapter.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "floci-io/floci-ui",
+  "pr": 497,
+  "title": "fix(paymentcryptography): the keys of the account are closed to another origin",
+  "merged_at": "2026-12-05",
+  "base": "3d28ddb2e157791d53f19f9e31364d4f353f63e6",
+  "head": "ebcddeeb02cfb47067431f9e56ed1ace524ef6f5",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/api/src/index.cors.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

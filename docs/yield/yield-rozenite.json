@@ -1,0 +1,216 @@
+[
+ {
+  "repo": "callstackincubator/rozenite",
+  "pr": 597,
+  "title": "fix(middleware): map IPv6 loopback debugger origins to 127.0.0.1",
+  "merged_at": "2026-12-11",
+  "base": "af8af7b0db98212973acad73fbb6b0dba740c51b",
+  "head": "4c09d5c3ece584e1d118216212427a47116aa4a8",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/middleware/src/__tests__/agent-debugger-origin.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "callstackincubator/rozenite",
+  "pr": 588,
+  "title": "feat(redux-devtools-plugin): support actionCreators in the Dispatcher",
+  "merged_at": "2026-11-24",
+  "base": "becfe86544a5f61dfc06d8bec934a85ab94ff91f",
+  "head": "b694ee428e75159cd1f8b2555e4b5b9c73412e6f",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/redux-devtools-plugin/src/__tests__/runtime.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "callstackincubator/rozenite",
+  "pr": 583,
+  "title": "feat(zustand-plugin): add Zustand plugin",
+  "merged_at": "2026-11-15",
+  "base": "b25c58d5e89450d2bc9982b9b672bc2710d21d49",
+  "head": "088f33f815b8c8f881a0fc1452340bde9c71cddf",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/agent-sdk/src/__tests__/plugin-sdks.test.ts",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "packages/cli/src/__tests__/skills-registry.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/zustand-plugin/src/__tests__/package-contents.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/zustand-plugin/src/__tests__/protocol-fake-pair.test.ts",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "packages/zustand-plugin/src/__tests__/react-native-entry.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/zustand-plugin/src/__tests__/release-bundle.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/zustand-plugin/src/runtime/__tests__/agent-tools.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/zustand-plugin/src/runtime/__tests__/panel-writes.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/zustand-plugin/src/runtime/__tests__/set-deep.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/zustand-plugin/src/runtime/__tests__/store-registry.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/zustand-plugin/src/shared/__tests__/codec.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/zustand-plugin/src/shared/__tests__/patch.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/zustand-plugin/src/ui/history/__tests__/filter.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/zustand-plugin/src/ui/history/__tests__/model.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/zustand-plugin/src/ui/utils/__tests__/encoded.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/zustand-plugin/src/ui/utils/__tests__/trace.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/zustand-plugin/src/zustand/__tests__/middleware.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/zustand-plugin/src/zustand/__tests__/observe.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "callstackincubator/rozenite",
+  "pr": 578,
+  "title": "fix(react-navigation-plugin): support Expo Router 58",
+  "merged_at": "2026-11-11",
+  "base": "6b33f5a2377274a9c4043559252ff381d007c4e3",
+  "head": "62744b45c318c84fbfad9a2223d15492abcd654f",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/react-navigation-plugin/src/react-native/__tests__/expoRouterActions.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/react-navigation-plugin/src/react-native/__tests__/useReactNavigationEvents.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "callstackincubator/rozenite",
+  "pr": 571,
+  "title": "fix(cli): generate plugins on the current Rozenite 2.x packages",
+  "merged_at": "2026-11-08",
+  "base": "af5b0d7c71ace824261f5453461ea6de8648fd70",
+  "head": "0e64dc6f5b648942ffb3cc410359996f8b2632f6",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/cli/src/__tests__/plugin-template.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "callstackincubator/rozenite",
+  "pr": 570,
+  "title": "chore: upgrade playground to Expo SDK 58",
+  "merged_at": "2026-11-07",
+  "base": "af5b0d7c71ace824261f5453461ea6de8648fd70",
+  "head": "4f4d9331dcf76f1d8134c5324f973bbff0d372d0",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/cli/src/__tests__/tsc-build.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "callstackincubator/rozenite",
+  "pr": 567,
+  "title": "fix(ui): let resizable data tables fill their container",
+  "merged_at": "2026-11-09",
+  "base": "af5b0d7c71ace824261f5453461ea6de8648fd70",
+  "head": "f16e25975817744f4786675e855942a02b1ed80e",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/ui/src/data-table/data-table.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/ui/src/virtualized-data-table/virtualized-data-table.test.tsx",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

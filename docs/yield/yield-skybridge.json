@@ -1,0 +1,194 @@
+[
+ {
+  "repo": "alpic-ai/skybridge",
+  "pr": 1186,
+  "title": "feat(renderer): add ClaudeForm and ChatgptForm to show the hosts' native forms",
+  "merged_at": "2026-12-23",
+  "base": "528b040ee58d86da71dbafc4ae2ede6fddccb664",
+  "head": "6d1b346d09a743565e1b825a296e453887269d67",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/renderer/src/forms/forms.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "alpic-ai/skybridge",
+  "pr": 1185,
+  "title": "feat(renderer): add before and after props to the shells to show custom messages",
+  "merged_at": "2026-12-23",
+  "base": "a1e7c07e074b520d3002e162f1a7fae83b798d0f",
+  "head": "d08da5494b60a6e9500da721308245cf2459e4f6",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/renderer/src/shells/shells.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "alpic-ai/skybridge",
+  "pr": 1180,
+  "title": "feat(renderer): extract the devtools host renderer into @skybridge/renderer",
+  "merged_at": "2026-12-22",
+  "base": "826ab29bff44b35920d862c595d3f6e24a02a70c",
+  "head": "08e4ffa23dcabe1604b9f9dcdb7c0f05a943a6ef",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/renderer/src/host.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/renderer/src/iframe.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "alpic-ai/skybridge",
+  "pr": 1176,
+  "title": "fix(core): keep children of a content-less DataLLM grouping parent",
+  "merged_at": "2026-12-15",
+  "base": "eca8fb30bec1a337c0026f76938209570729ffa5",
+  "head": "619d11709b51c7f2962a100fd6bb73adfe4fd467",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/src/web/data-llm.test.tsx",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "alpic-ai/skybridge",
+  "pr": 1173,
+  "title": "fix(core): treat empty publicDir as disabled in build steps",
+  "merged_at": "2026-12-02",
+  "base": "918deee6dfaffab4798e2718fbeb473b1ebf25f5",
+  "head": "fa6545ef128ab17ed30cb192711da0adfea67b37",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/src/cli/build-steps.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "alpic-ai/skybridge",
+  "pr": 1165,
+  "title": "fix(vite-plugin): use forward slashes in the view globs and pattern on Windows",
+  "merged_at": "2026-12-02",
+  "base": "5cd3f8ca0d67826aef39f568dadb737a3ba94f95",
+  "head": "9eae65c3273fbebe404d28a13c80a4565651560e",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/vite-plugin/src/plugin.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "alpic-ai/skybridge",
+  "pr": 1163,
+  "title": "fix(core): start view HTML with a doctype",
+  "merged_at": "2026-12-13",
+  "base": "ff0ab5beb1da0c5605893d99376b4ea3bf9c8561",
+  "head": "5fe13f258cda55efa5d1f901e234bc047570c417",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/src/test/view.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "alpic-ai/skybridge",
+  "pr": 1156,
+  "title": "fix(core): keep views whose comments or strings contain // or /*",
+  "merged_at": "2026-11-19",
+  "base": "883dbbcda7fffb965260a43c539af00cf0df6db2",
+  "head": "89f498031c2d286d773d187c97c8686a723e20a2",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/src/views/validate-view.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "alpic-ai/skybridge",
+  "pr": 1154,
+  "title": "fix(core): reject setOpenInAppUrl when the host does not expose it",
+  "merged_at": "2026-11-12",
+  "base": "933855c8a449aaa0fec72275438fed96804904c8",
+  "head": "f58ff908892a9a1b91cf0390a012ea89e5dec6ed",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/src/web/bridges/adaptor.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "alpic-ai/skybridge",
+  "pr": 1152,
+  "title": "fix(test): keep tool calls and results in the history between turns",
+  "merged_at": "2026-11-12",
+  "base": "56a55fc744d5f2d6e8720e5901ba5048f4d82c34",
+  "head": "3d893bc60a558ff92e4e141867f30b7c10f3f2f5",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/test/src/in-process.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "alpic-ai/skybridge",
+  "pr": 1149,
+  "title": "perf(core): load views in a single round trip",
+  "merged_at": "2026-11-09",
+  "base": "9afa5fa52522923022de30f27a4b785df68104c3",
+  "head": "3236c10a06eae7e823747301e9b3e347b0761e5e",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/src/server/view-resource-resolution.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

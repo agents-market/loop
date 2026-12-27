@@ -1,0 +1,119 @@
+[
+ {
+  "repo": "web-infra-dev/rstest",
+  "pr": 2437,
+  "title": "fix(core): release expect.extend matchers between VM test files",
+  "merged_at": "2026-12-22",
+  "base": "dfbee3a5fb68b5bcbbfcaca4a376c09baf6945a4",
+  "head": "53480be6e71165cfb50357657b973d63902087e6",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/tests/runtime/api/expect.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "web-infra-dev/rstest",
+  "pr": 2434,
+  "title": "perf(core): avoid unnecessary VM worker restarts by rechecking heap usage after GC",
+  "merged_at": "2026-12-22",
+  "base": "5a36c60753a2aac9f59645db80c17c999536a2d5",
+  "head": "c92de1d53ce8bf5a01a8176f69e4dd2d5fd9db17",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/tests/pool/poolRunner.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "web-infra-dev/rstest",
+  "pr": 2433,
+  "title": "fix(core): read `$` keys with non-ASCII letters in `each` names",
+  "merged_at": "2026-12-22",
+  "base": "5a36c60753a2aac9f59645db80c17c999536a2d5",
+  "head": "649ca6a8bd79366a6fd1f1d983d29478f706c578",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/tests/runner/util.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "web-infra-dev/rstest",
+  "pr": 2432,
+  "title": "refactor(core): resolve worker reporter options once per project dispatch",
+  "merged_at": "2026-12-21",
+  "base": "c8aba1711142b227df9e237ca11a45ecfb5fa1d4",
+  "head": "7e64dc6ad9885bb9f00466d801f4a34fc7ca97dd",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/tests/api/result.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/core/tests/reporter/utils.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "web-infra-dev/rstest",
+  "pr": 2429,
+  "title": "feat(core): prebundle jsdom 31.0 through 31.3 by default",
+  "merged_at": "2026-12-21",
+  "base": "04277675ca1d1e714ca009dc9590a3504104dea3",
+  "head": "2c51e80fdefe3dac5877981c92d3629206f87a31",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/tests/core/testEnvironmentModule.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "web-infra-dev/rstest",
+  "pr": 2427,
+  "title": "perf(core): skip redundant jsdom probes",
+  "merged_at": "2026-12-21",
+  "base": "dae315a931165919034cbc3ddf6991b03c8e6eb3",
+  "head": "73034814d78ca2367493688b77e8256a68333ccd",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/tests/core/testEnvironmentModule.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/core/tests/runtime/worker/env/jsdom.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/core/tests/runtime/worker/env/testEnvironmentModule.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

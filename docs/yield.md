@@ -2,17 +2,30 @@
 
 The gate makes one small, testable claim: a patch is accepted only when the
 test the patch adds **fails on the old code** and **passes on the patch**. This
-page measures that claim on merged, AI-generated pull requests in public
-repositories — pull requests this loop did not write.
+page measures that claim on merged pull requests in public repositories — pull
+requests this loop did not write.
 
-The first row is one repository and one pull request, measured alone and
-written to be reproducible rather than flattering. The next five rows are a
-first batch from four more repositories, measured the same way on 2026-12-16.
-The last fifteen rows are one batch from `steilerDev/cornerstone`, measured
-with the harness in `agents-market/github-workflows`
-(`scripts/loop-yield.py`). Twenty-one rows across five repositories is a sample,
-not a verdict — and sixteen of them come from one repository, so the
-per-repository share is not broad yet.
+The first twenty-one rows are the original small sample, from pull requests
+with AI provenance markers (the author, co-author and body markers are noted in
+the rows below). The first row is one repository and one pull request, measured
+alone and written to be reproducible rather than flattering. The next five rows
+are a first batch from four more repositories, measured the same way on
+2026-12-16. The last fifteen rows of that sample are one batch from
+`steilerDev/cornerstone`, measured with the harness in
+`agents-market/github-workflows` (`scripts/loop-yield.py`). Those twenty-one
+rows across five repositories are a narrow sample, not a verdict — sixteen of
+them come from one repository, so the per-repository share is not broad.
+
+From 2026-12-22 through 2026-12-27 a broader wave measured 190 more merged pull
+requests across 33 repositories (494 changed unit test files). These are merged
+public pull requests that changed unit tests, from repositories selected for an
+active PR flow; AI authorship was **not** verified for each of them, so they
+are not called AI-generated. Their per-repository table is in the
+*The 2026-12-22 – 2026-12-27 waves* section below, with sanitized raw receipts
+in [`docs/yield/`](yield/). With the original
+twenty-one rows, the page now covers 211 pull requests across 38 repositories
+and 732 changed test files — a broader sample, still not a representative
+survey.
 
 ## Method
 
@@ -21,16 +34,25 @@ For one merged pull request:
 1. **Which tests.** The unit test files the PR changed (`*.test.ts`,
    `*.test.tsx`, `*.test.mjs`); end-to-end and database-service integration
    tests are excluded, because they need a running application or service and
-   are not what the gate runs.
+   are not what the gate runs. The 2026-12 waves kept that rule but also picked
+   up `*.spec.ts(x)` and tests under `__tests__`, and measured a named suite
+   slice in repositories with several test roots (for example only
+   `apps/agor-daemon/src/` for `Preset-io/agor` and `packages/core/tests/` for
+   `web-infra-dev/rstest`).
 2. **Head.** The PR head, all changed tests at once. This must be green;
    otherwise the environment is wrong and nothing below it means anything.
+   Entries whose head was not green are reported as head-fail and excluded from
+   totals (9 in the 2026-12 waves).
 3. **Old.** The same tests, with every non-test file reverted to the PR's base
    commit — the gate's own `revert()` rule. The first six rows ran the changed
    test files one at a time. The cornerstone batch ran all changed test files
    in one Jest invocation per tree: Jest isolates test suites, so a failed
    import in one suite does not hide another suite's assertion, and `--json`
    reports each suite's own status and message. Re-running #2398 with the
-   harness gave the same seventeen classes as the one-at-a-time result.
+   harness gave the same seventeen classes as the one-at-a-time result. The
+   2026-12 waves used the same revert rule; some repositories needed a small
+   adapter to normalize bun `test`, `node:test` TAP, Rstest or multi-package
+   workspace Vitest/Jest JSON into the same per-file result shape.
 4. **Class.** The gate's own classifier (`scripts/loop-gate.py`,
    `classify_red`):
    - `assertion` — the test ran and failed on what it asserted;
@@ -46,7 +68,11 @@ For one merged pull request:
    repository. The five small rows from 2026-12-16 used Node 22.23.4 in fresh
    clones under a temp directory; the cornerstone batch used Node 24.22.1, the
    repository's installed dependencies and `npm run build -w shared`, in
-   disposable clones.
+   disposable clones. The 2026-12-22 – 2026-12-27 waves ran in disposable
+   clones with each repository's own Node/package-manager version and its own
+   runner (Vitest, Jest, `bun test`, `node:test` or Rstest), following its CI
+   steps; commands and suite slices vary by repository and are noted with the
+   table below.
 
 ## 2026-12-11 — `steilerDev/cornerstone#2398`
 
@@ -363,6 +389,122 @@ Raw results, one line per PR (one entry per changed client test file in `results
 ]
 ```
 
+## The 2026-12-22 – 2026-12-27 waves
+
+This section is a broader sample, separate from the twenty-one rows above: 190
+unique valid merged pull requests across 33 public repositories, measured with
+the same `loop-yield` method and classifier (`classify_red`). The rows are
+merged public pull requests that changed unit tests, from repositories selected
+because they had an active PR flow and a channel for a measurement post — not
+because AI authorship was established. AI authorship was not verified for
+these PRs, and a repository's rows are a slice of its merged PRs that changed
+tests (usually recent ones), not all of its pull requests.
+
+| Repository | Valid PRs | Tests | `assertion` | `runtime` | `build` | `unknown` | `green` | PRs with `assertion` | Head-fail excluded |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `agentconnect-md/agentconnect` | 4 | 11 | 6 | 1 | 4 | 0 | 0 | 4 | 0 |
+| `agentes-chat/agentes-chat` | 6 | 34 | 24 | 6 | 4 | 0 | 0 | 6 | 0 |
+| `alpic-ai/skybridge` | 11 | 12 | 8 | 0 | 3 | 0 | 1 | 8 | 0 |
+| `apollographql/apollo-client-devtools` | 5 | 13 | 2 | 0 | 8 | 1 | 2 | 2 | 0 |
+| `Bitterbot-AI/bitterbot-desktop` | 5 | 21 | 7 | 2 | 2 | 8 | 2 | 3 | 0 |
+| `callstackincubator/rozenite` | 7 | 26 | 4 | 6 | 14 | 2 | 0 | 3 | 0 |
+| `callstackincubator/simlock` | 5 | 9 | 5 | 2 | 1 | 0 | 1 | 3 | 0 |
+| `capricorn86/happy-dom` | 5 | 12 | 9 | 1 | 2 | 0 | 0 | 5 | 0 |
+| `Cawlumm/lyftr` | 6 | 8 | 6 | 1 | 0 | 0 | 1 | 5 | 0 |
+| `cluesmith/codev` | 4 | 21 | 5 | 3 | 0 | 0 | 13 | 3 | 1 |
+| `decionis/agentsafe` | 7 | 21 | 15 | 2 | 4 | 0 | 0 | 6 | 0 |
+| `depwire/depwire` | 3 | 15 | 5 | 2 | 5 | 0 | 3 | 2 | 2 |
+| `DiffoHQ/diffo` | 5 | 7 | 5 | 1 | 1 | 0 | 0 | 4 | 1 |
+| `expressots/expressots` | 5 | 23 | 18 | 0 | 2 | 0 | 3 | 5 | 1 |
+| `firefox-devtools/profiler` | 6 | 7 | 3 | 2 | 1 | 0 | 1 | 3 | 0 |
+| `floci-io/floci-ui`‡ | 7 | 21 | 7 | 3 | 9 | 0 | 2 | 3 | 0 |
+| `Get-Concord-AI/concord-mcp` | 8 | 11 | 6 | 1 | 2 | 0 | 2 | 6 | 0 |
+| `happier-dev/happier` | 4 | 14 | 8 | 3 | 0 | 0 | 3 | 4 | 0 |
+| `heypinchy/pinchy` | 6 | 8 | 7 | 1 | 0 | 0 | 0 | 5 | 0 |
+| `intlify/vue-i18n`† | 3 | 6 | 4 | 2 | 0 | 0 | 0 | 2 | 2 |
+| `made-in-common/node-modules-inspector` | 7 | 14 | 5 | 6 | 2 | 0 | 1 | 3 | 0 |
+| `noodle-rest/noodle` | 8 | 26 | 13 | 6 | 2 | 0 | 5 | 7 | 0 |
+| `open-mercato/cezar` | 5 | 14 | 7 | 6 | 0 | 0 | 1 | 4 | 1 |
+| `OpenAEC-Foundation/open-calc-studio` | 4 | 18 | 2 | 1 | 15 | 0 | 0 | 2 | 0 |
+| `openwong2kim/wmux` | 6 | 28 | 8 | 5 | 9 | 2 | 4 | 3 | 0 |
+| `prapaa-ai/agav` | 7 | 14 | 11 | 1 | 1 | 0 | 1 | 6 | 1 |
+| `Preset-io/agor` | 5 | 8 | 6 | 1 | 1 | 0 | 0 | 4 | 0 |
+| `rajudandigam/agent-inspect` | 8 | 16 | 11 | 4 | 0 | 0 | 1 | 7 | 0 |
+| `razzant/claudexor` | 5 | 22 | 12 | 4 | 4 | 0 | 2 | 4 | 0 |
+| `samanhappy/mcphub` | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 5 | 0 |
+| `TanStack/devtools` | 5 | 5 | 2 | 1 | 0 | 0 | 2 | 2 | 0 |
+| `web-infra-dev/rstest` | 6 | 9 | 5 | 2 | 0 | 0 | 2 | 4 | 0 |
+| `zereight/gitlab-mcp` | 7 | 15 | 1 | 0 | 8 | 6 | 0 | 1 | 0 |
+| **33 repositories** | **190** | **494** | **242** | **76** | **104** | **19** | **53** | **134** | **9** |
+
+Reading: across the 33 repositories, 494 changed test files were measured on a
+valid green head: 242 (49%) failed on the old code with an assertion and would
+be accepted as proof; 76 crashed with `runtime`, 104 failed to load or compile
+(`build`), 19 were `unknown` (refused), and 53 passed on both trees (`green`).
+134 of the 190 valid PRs had at least one `assertion`; 9 additional PRs had a
+non-green head in the local environment and are reported as excluded/not
+measured rather than counted in the totals.
+
+Footnotes and measurement slices:
+
+- `†` `intlify/vue-i18n` is partial: 3 valid PRs / 6 tests; 2 more PRs (#3065,
+  #3076) failed on head in `packages/vue-i18n-core/test/composer.test.ts`
+  locally and are reported as not measured.
+- `‡` `floci-io/floci-ui` was measured as two suites — `packages/api` with
+  `bun test` and `packages/frontend` with Vitest. PR #497 appears in both
+  files; the PR is counted once in the Valid PRs and PRs with assertion
+  columns, while all test results are kept (7 unique PRs / 21 tests, matching
+  the notes).
+- `depwire/depwire`, `OpenAEC-Foundation/open-calc-studio`,
+  `open-mercato/cezar` and `intlify/vue-i18n` were measured even though they
+  did not receive a Discussion post in these waves (`cezar` was already in the
+  earlier email list; `vue-i18n` was partial; `open-calc-studio` was not taken
+  into a post batch).
+- Suite selection is a slice, not a repository-wide claim: `Preset-io/agor`
+  measured only `apps/agor-daemon/src/`; `TanStack/devtools` only
+  `packages/devtools-a11y/tests/`; `web-infra-dev/rstest` only
+  `packages/core/tests/` (through a Rstest-to-Jest JSON adapter);
+  `noodle-rest/noodle` only the root `tests/` slice, not `gui/`;
+  `cluesmith/codev` measured `packages/codev` with `CI=true` so integration
+  tests were skipped; `open-mercato/cezar` ran with `--maxWorkers=1` and a
+  clean `HOME`; `expressots/expressots` combined Jest and Vitest package
+  runners (#1267 failed on head on 4 snapshot suites and is not counted);
+  `Bitterbot-AI/bitterbot-desktop` and `callstackincubator/rozenite` used
+  workspace/multi-config Vitest adapters, and several repositories needed
+  JUnit/TAP/Rstest adapters to produce the same per-file JSON shape.
+- All 9 head-fail entries (the last column): `DiffoHQ/diffo` #228;
+  `cluesmith/codev` #2465; `depwire/depwire` #89 and #83; `open-mercato/cezar`
+  #3103; `expressots/expressots` #1267; `intlify/vue-i18n` #3065 and #3076;
+  `prapaa-ai/agav` #1513. A few other PRs were skipped before measurement
+  because they needed a database, an e2e suite or a binary dependency, or
+  touched only integration/e2e tests (for example `agentconnect` PRs that
+  changed Postgres/Testcontainers tests and `alpic-ai/skybridge` #1182, an e2e
+  spec); they are not in the 190 either.
+- `unknown` clusters where a runner's output has no marker the classifier
+  recognizes: 6 of 15 tests in `zereight/gitlab-mcp` (TAP/ENOENT output from
+  refactor PRs), 8 of 21 in `Bitterbot-AI/bitterbot-desktop` (desktop renderer
+  tests), 2 of 26 in `callstackincubator/rozenite`, 2 of 28 in
+  `openwong2kim/wmux`. The gate refuses them, same as elsewhere.
+
+Raw receipts, one JSON file per measured repository/suite (sanitized: any
+machine-local clone or report paths were removed; fields are `repo`, `pr`,
+`title`, `merged_at`, `base`, `head`, `reverted`, `green_on_head`, and either
+`results` with `{test, red, class}` or `tests`/`head_failed` for excluded
+head-fails), are in [`docs/yield/`](yield/). To recompute the table above and
+the totals:
+
+    python3 docs/yield/recompute.py
+
+The script reads every `docs/yield/yield-*.json`, skips entries with
+`green_on_head: false` as not measured, counts each `(repo, pr)` once across
+files (so floci-ui #497 is one PR but all its test results count), prints the
+per-repository table and the wave totals, and checks that every generated row
+appears in this page. Adding the wave totals to the original twenty-one rows
+(238 tests: 91 assertion, 35 runtime, 78 build, 9 unknown, 25 green) gives 211
+pull requests across 38 repositories and 732 test files: 333 assertion, 111
+runtime, 182 build, 28 unknown, 78 green; 153 of 211 PRs had at least one
+assertion.
+
 ## What these rows do not say
 
 - They do not say the patch is correct — only that the test distinguishes old
@@ -372,15 +514,27 @@ Raw results, one line per PR (one entry per changed client test file in `results
 - A `runtime` or `build` red is expected for a PR that adds a new API or a new
   module. The gate refuses those as proof; the row reports them rather than
   hiding them in the `assertion` count.
-- Sample size and mix: twenty-one PRs across five repositories, but sixteen of
-  them are from `steilerDev/cornerstone` (the fifteen-row batch plus the first
-  row, #2398). The number that matters is the share over
-  many repositories; the next batch should come from other repositories.
-- Across all twenty-one rows, 238 changed test files were measured: 213 failed
-  on the old code and 25 passed on both sides. The gate accepts only
+- Sample size and mix: the original twenty-one rows across five repositories
+  are skewed to `steilerDev/cornerstone` (sixteen of the twenty-one: the
+  fifteen-row batch plus the first row, #2398). The 2026-12 waves add 190
+  unique valid PRs across 33 more repositories (494 changed test files, 9
+  head-fail PRs excluded); those PRs were selected for active PR flow and their
+  AI authorship was not verified. Combined, the page covers 211 PRs across 38
+  repositories and 732 changed test files. This is a broader sample than the
+  first twenty-one rows, but still not a representative survey.
+- Across the original twenty-one rows, 238 changed test files were measured:
+  213 failed on the old code and 25 passed on both sides. The gate accepts only
   `assertion`, so 91 files (38%) would be accepted as proof; 35 failed with
   `runtime`, 78 with `build`, and 9 were `unknown` (refused). Nineteen of the
   21 PRs had at least one `assertion`; every row's head was green.
+- Across the 190 wave PRs, 494 test files were measured: 441 failed on the old
+  code and 53 passed on both sides. 242 files (49%) would be accepted as proof;
+  76 were `runtime`, 104 `build`, 19 `unknown`; 134 of the 190 PRs had at least
+  one `assertion`, and 9 further PRs were excluded as head-fail (not measured).
+- Across all 211 PRs in both samples, 732 test files were measured: 654 failed
+  on the old code and 78 passed on both sides; 333 (45%) would be accepted as
+  proof, 111 were `runtime`, 182 `build`, 28 `unknown`; 153 of the 211 PRs had
+  at least one `assertion`.
 - The cornerstone batch measured only client unit test files; server tests were
   not measured. Five PRs whose changed client tests were not green on head in
   this environment (#2347, #2361, #2362, #2369, #2375) and two PRs with more

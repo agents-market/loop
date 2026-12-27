@@ -1,0 +1,161 @@
+[
+ {
+  "repo": "zereight/gitlab-mcp",
+  "pr": 1270,
+  "title": "refactor(pipelines): extract pipeline, job, and artifact tools from index.ts (#516)",
+  "merged_at": "2026-12-25",
+  "base": "80ea314959bb42614cb7a6b816aa2614a5cae10e",
+  "head": "ae99a24f3e7d172af569788a4092c09ce31b8e50",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/path-segment-encoding.test.ts",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "test/utils/pipeline-tools.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "zereight/gitlab-mcp",
+  "pr": 1267,
+  "title": "refactor(repository-files): extract repository file and tree tools from index.ts",
+  "merged_at": "2026-12-25",
+  "base": "06c0225b175ee6653a3dc166b5d6bd71c89a3e7f",
+  "head": "b0786f9bbaa8ea7879531fd49cfc598cd9fe240e",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/path-segment-encoding.test.ts",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "test/utils/repository-file-tools.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "zereight/gitlab-mcp",
+  "pr": 1269,
+  "title": "refactor(work-items): extract work item and timeline event tools from index.ts (#516)",
+  "merged_at": "2026-12-25",
+  "base": "9d5e6473761ec146e7d0fcddd5126dd07e60583a",
+  "head": "1383cfad325668220408d3c95635befbf1705350",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/path-segment-encoding.test.ts",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "test/utils/work-item-tools.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "zereight/gitlab-mcp",
+  "pr": 1265,
+  "title": "refactor(projects): extract project and group tools from index.ts",
+  "merged_at": "2026-12-24",
+  "base": "c8f10fef4c26ab939d3ef382e50e57a5b2d77913",
+  "head": "21c1d42705aeb5a02097db91aea842cf2dbb77be",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/path-segment-encoding.test.ts",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "test/utils/project-tools.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "zereight/gitlab-mcp",
+  "pr": 1264,
+  "title": "refactor(emoji-reactions): extract emoji reaction tools from index.ts",
+  "merged_at": "2026-12-24",
+  "base": "737e50c01d8baa5bf9521b75db606f27123994c7",
+  "head": "7d58a896910dc8c05322b0bce7e28a7bc46909dd",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/path-segment-encoding.test.ts",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "test/utils/emoji-reaction-tools.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "zereight/gitlab-mcp",
+  "pr": 1259,
+  "title": "refactor(users): extract user and member tools from index.ts",
+  "merged_at": "2026-12-23",
+  "base": "f3f9e0d70f321f6065effa9ab7a44f9703770b39",
+  "head": "28db23af012b18ea2b11c72ea32685032342c105",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/path-segment-encoding.test.ts",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "test/utils/user-tools.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "zereight/gitlab-mcp",
+  "pr": 1208,
+  "title": "fix: stream get_pipeline_job_output instead of reading the whole log",
+  "merged_at": "2026-12-23",
+  "base": "b9d9ea6ce15d18ff71cf2cf70b9b46812763bf27",
+  "head": "9fa74c9029f8909faa737a1e515f3aab2b6bf2a2",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/get-pipeline-job-output-schema.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "test/live/get-pipeline-job-output-paging.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "test/utils/job-log-search.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ }
+]

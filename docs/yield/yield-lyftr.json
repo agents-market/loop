@@ -1,0 +1,114 @@
+[
+ {
+  "repo": "Cawlumm/lyftr",
+  "pr": 384,
+  "title": "Demo that never ages, and wrong facts put right",
+  "merged_at": "2026-12-22",
+  "base": "88929a36a972ac699beb7577de6adf3567f9fb5e",
+  "head": "cd266b5bb2e9e0f4376bd634e1c29f20c220ebc6",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/app/src/components/auth/WelcomeScreen.test.tsx",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "Cawlumm/lyftr",
+  "pr": 352,
+  "title": "Stop Gym Mode's reps and weight tiles selecting their value on tap (#151)",
+  "merged_at": "2026-12-16",
+  "base": "057899035decfa8518a82232994a0a953929df8c",
+  "head": "84ae80f8e193c57e1d343742e500cd9d2883e069",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/app/src/components/workouts/SetFields.test.tsx",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "Cawlumm/lyftr",
+  "pr": 351,
+  "title": "Show weigh-ins to one decimal (#325)",
+  "merged_at": "2026-12-16",
+  "base": "057899035decfa8518a82232994a0a953929df8c",
+  "head": "3687fd68fa5b2ff4deb896e3c357ebe726b28c06",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/app/src/components/uploads/PendingLogRow.test.tsx",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "Cawlumm/lyftr",
+  "pr": 347,
+  "title": "A workout in progress belongs to the account that started it",
+  "merged_at": "2026-12-11",
+  "base": "470d11c3c1e40192f4e1a2722fc3c083ed576d8c",
+  "head": "b5b6efd19493f11dc0c669b5d5a78e2cd7a64b2f",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/app/src/components/shell/useSignOut.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "apps/app/src/lib/finishWorkout.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "apps/app/src/lib/sessionOwner.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "Cawlumm/lyftr",
+  "pr": 341,
+  "title": "Sign-in and sign-up: pressed states, 44-high links, fields on the shared radius",
+  "merged_at": "2026-12-11",
+  "base": "ad466e932eb329392ff6da35fb62fb63d99a9aaa",
+  "head": "27852543b0ad568f39dd6cdd0c2e4dbb252b7fec",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/app/src/components/auth/RegisterScreen.test.tsx",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "Cawlumm/lyftr",
+  "pr": 339,
+  "title": "Exercise library and settings: same gutter, same header, pressed states",
+  "merged_at": "2026-12-11",
+  "base": "d302a2c1a10cff7d2e9868543e20ea5e27f9bd52",
+  "head": "a36bf5f3db9b83b376edabaa06f2c072c973eee7",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/app/src/components/ui/PageHeader.test.tsx",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

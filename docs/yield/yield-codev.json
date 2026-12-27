@@ -1,0 +1,168 @@
+[
+ {
+  "repo": "cluesmith/codev",
+  "pr": 2512,
+  "title": "Fix #2508: Conversation view stuck behind a window that never got through a slow tunnel",
+  "merged_at": "2026-12-20",
+  "base": "31797b12a78af2ad72f4872efb70afe0c4e3939e",
+  "head": "a55628337106c49cc86a9218063c2f0dfa5884b0",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/ide-server-windows.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/ide-version.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/spec-2296-comparer.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/servers/conversation/__tests__/stream.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/codev/src/terminal/__tests__/session-manager.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "cluesmith/codev",
+  "pr": 2511,
+  "title": "Fix #2510: answer Claude Code 2.1.353's account dialog and its confirming screen (▔ top rule); report an unknown look instead of skipping it",
+  "merged_at": "2026-12-20",
+  "base": "31797b12a78af2ad72f4872efb70afe0c4e3939e",
+  "head": "90857c2437fe07fe1d31ebab3fa77c08c5832502",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/bugfix-2146-account-dialog.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/bugfix-2510-account-dialog-2-1-353.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/ide-server-windows.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/ide-version.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/spec-2296-comparer.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/servers/conversation/__tests__/stream.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/codev/src/terminal/__tests__/session-manager.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "cluesmith/codev",
+  "pr": 2506,
+  "title": "Fix #2505: stuck mark needs time on the clock, not ten quick checks; reattached copies not counted until redrawn",
+  "merged_at": "2026-12-20",
+  "base": "31797b12a78af2ad72f4872efb70afe0c4e3939e",
+  "head": "45d94cc96035f255ab04274eae18460a9816b7c6",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/bugfix-2214-no-input-box.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/bugfix-2505-reattach-seam.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/ide-server-windows.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/ide-version.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/send-delivery.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/spec-2178-recorded-harness.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/codev/src/agent-farm/servers/conversation/__tests__/stream.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/codev/src/terminal/__tests__/session-manager.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "cluesmith/codev",
+  "pr": 2465,
+  "title": "[Air #2453] feat: Watch quota crossings and send batched alerts",
+  "merged_at": "2026-12-18",
+  "base": "52a4f50b741c418151e74312462c60d723edc8be",
+  "head": "2925e9dd3d80218ded872dcf003605a6704b9b6a",
+  "green_on_head": false,
+  "tests": 4,
+  "head_failed": [
+   "agent-farm/__tests__/afx-json-2263.test.ts"
+  ]
+ },
+ {
+  "repo": "cluesmith/codev",
+  "pr": 2464,
+  "title": "[Air #2451] feat: add --all-towers to afx machine reads",
+  "merged_at": "2026-12-18",
+  "base": "7ae6d677ffcac5a99bd66b0f1da932530f16c7af",
+  "head": "83d5604aca405a250c020ae7d34bd73daedc159d",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/codev/src/agent-farm/__tests__/issue-2451-all-towers.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ }
+]

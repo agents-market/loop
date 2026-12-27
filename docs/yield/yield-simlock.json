@@ -1,0 +1,107 @@
+[
+ {
+  "repo": "callstackincubator/simlock",
+  "pr": 2769,
+  "title": "fix(gateway): a ready device is a warm hit only on the backend the lease requires (#2599)",
+  "merged_at": "2026-12-22",
+  "base": "780658d371038488ac9830a83ac42d9fc91bb4bb",
+  "head": "cf3a9f08edbd04a695d1e92f67f9d11450689a35",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/driver-registry/index.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/gateway/routing.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/gateway/routing/stages/warm-hit.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/lint-rules.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "callstackincubator/simlock",
+  "pr": 2766,
+  "title": "fix(lease-files): an upload still in its disk checks when its lease ends is stopped at once (#2759)",
+  "merged_at": "2026-12-22",
+  "base": "5e4fd21b5401f5ed4f778136b9fcb9982fc15e75",
+  "head": "a4c353401eaf04372eb81fc0c200300d70aab95d",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/daemon/lease-files.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "callstackincubator/simlock",
+  "pr": 2760,
+  "title": "fix(agent-device): a command lets go of its request once it has answered",
+  "merged_at": "2026-12-22",
+  "base": "43671cedb80b8d332b7990aa2fbc08e2be68c8f2",
+  "head": "65a8935a804f760b566f610937a1fde305ae366d",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/agent-device/front/front.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/agent-device/gateway-front.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "callstackincubator/simlock",
+  "pr": 2754,
+  "title": "fix(client): simlock/admin exports the types of every input and answer its client takes",
+  "merged_at": "2026-12-21",
+  "base": "9e33177cec5fd0707d9277e3c3397fec8cd3fdb6",
+  "head": "952603f992e0cb87ccc78400225dc06756389d42",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/admin/index.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "callstackincubator/simlock",
+  "pr": 2748,
+  "title": "fix(usage): a gateway request a worker granted counts as one of its requests",
+  "merged_at": "2026-12-22",
+  "base": "be05c08891c974d8daac7af08bc38876f6f2f9e7",
+  "head": "2c86ae74e4ee186bf2daa6bfe50385010a991c0c",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/core/usage/usage-reader.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

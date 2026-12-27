@@ -1,0 +1,105 @@
+[
+ {
+  "repo": "agentconnect-md/agentconnect",
+  "pr": 5308,
+  "title": "fix(web): keep the switch's text until the meeting's new state is there",
+  "merged_at": "2026-12-25",
+  "base": "37caa77acacdd056eeb3b6c74e8db05314dab8dc",
+  "head": "ec9c0e3d3e89b38f9bcdd608d88842f191dd0c95",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/web/src/components/console/GoogleMeetingIntegration.test.tsx",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "agentconnect-md/agentconnect",
+  "pr": 5307,
+  "title": "feat(control-plane): send sign-in links to domains hosted at a business mail service",
+  "merged_at": "2026-12-25",
+  "base": "e9d1be3f85a51882d622f503f8c0ac85782c6b15",
+  "head": "7e398b2750a4033816624c3d2a7e6c669d4c0029",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/control-plane/src/email-sign-in/mail-exchangers.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/control-plane/src/email-sign-in/policy.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/control-plane/src/email-sign-in/service.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/control-plane/src/github/logto-identity.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/control-plane/src/persistence/deployment-config.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/setup/test/email-sign-in-configure.route.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/setup/test/email-sign-in.page.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/setup/test/sso-configure.route.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "agentconnect-md/agentconnect",
+  "pr": 5061,
+  "title": "fix(daemon): reach a single-host relay's MCP servers from srt sessions",
+  "merged_at": "2026-12-25",
+  "base": "d2ea2e7aa23f9735c9b2a011fe6a2a2ba01f7249",
+  "head": "738377590ee25ae06b22930b1fc4f4f0a1a170e4",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/daemon/test/credential-proxy-mcp-tunnel.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "agentconnect-md/agentconnect",
+  "pr": 5059,
+  "title": "fix(daemon): show an MCP call's arguments on approval cards",
+  "merged_at": "2026-12-25",
+  "base": "4a8b66bcf2461e4dbc84a8a670a5c6c2d07256b1",
+  "head": "592607f9ee4451ada1624e216ab312e400d80129",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/daemon/test/render.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

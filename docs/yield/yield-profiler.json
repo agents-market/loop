@@ -1,0 +1,109 @@
+[
+ {
+  "repo": "firefox-devtools/profiler",
+  "pr": 6566,
+  "title": "Stop bundling React into profiler-edit and profiler-cli",
+  "merged_at": "2026-12-17",
+  "base": "2a54ea926b18958347331be8f4979d688ea7f38e",
+  "head": "bf63326e86b5214e283368ae1c307ed43b440748",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/test/unit/column-sort-state.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "firefox-devtools/profiler",
+  "pr": 6565,
+  "title": "Ignore comments when pairing nodes in the source-map scope tree",
+  "merged_at": "2026-12-16",
+  "base": "07de1e4b326dec940e405fed77b6f5fa12b73a45",
+  "head": "c1dd59e355a7758ff8f35505c8518b988f5e10d6",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/test/unit/source-map-scope-tree.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "firefox-devtools/profiler",
+  "pr": 6554,
+  "title": "Show GC options in major-GC tooltips",
+  "merged_at": "2026-12-16",
+  "base": "e5564fd1ff6308ff2e537ba55c9cc6b0cba6a4c3",
+  "head": "28e492dcaa03129faebb30a410ad210e4d4e9f5c",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/test/components/TooltipMarker.test.tsx",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "firefox-devtools/profiler",
+  "pr": 6551,
+  "title": "Start with the sidebar closed on small screens for all panels",
+  "merged_at": "2026-12-14",
+  "base": "e8f3149158a30636f263c307c4f3755d38078c68",
+  "head": "b8347d8ced63bae1171f609b4da858f049b4b464",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/test/components/Details.test.tsx",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "src/test/store/app.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "firefox-devtools/profiler",
+  "pr": 6542,
+  "title": "Add --set-build-id and --set-source-url to profiler-edit",
+  "merged_at": "2026-12-14",
+  "base": "89245affe86cea7ec8af4d7c1c58f9c28b982aca",
+  "head": "ad5fba3357b75d1d29577957d31738d34f30a95c",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/test/unit/profiler-edit.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "firefox-devtools/profiler",
+  "pr": 6539,
+  "title": "Support window.persistTooltips in the activity graph",
+  "merged_at": "2026-12-16",
+  "base": "23a03371019242b33d07c7dc80f6f5185cd9f797",
+  "head": "c504518cc51c6c875f9ed93ec8d5fcab84a1299f",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/test/components/ThreadActivityGraph.test.tsx",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]
