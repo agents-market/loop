@@ -21,7 +21,7 @@ and nothing is uploaded:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/agents-market/loop/main/review/pipeline.yaml \
   -o /tmp/lazy-review.yaml && \
-npx -y @agentsmarket/cli@0.36.0 pipeline call lazy-review --local --human \
+npx -y @agentsmarket/cli@0.37.0 pipeline call lazy-review --local --human \
   --file /tmp/lazy-review.yaml \
   --inputs '{"scope": "HEAD ."}'
 ```
@@ -279,7 +279,7 @@ The agent reads the repository itself: there is no snapshot to assemble.
 Write it to `/tmp/loop-interview.json`, then:
 
 ```bash
-npx -y @agentsmarket/cli@0.36.0 pipeline call lazy-init --local --no-color \
+npx -y @agentsmarket/cli@0.37.0 pipeline call lazy-init --local --no-color \
   --inputs "$(cat /tmp/loop-interview.json)"
 ```
 
