@@ -37,7 +37,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  LOOP_GATE_REF: fc6292784b091e113c75b2cde5690a9a555254d7
+  LOOP_GATE_REF: f828dac0363435dec9c3edd68f572a3d08e122f4
   LOOP_REVERT_SHA256: 13a6d0ef715706dd7cbd3a7c8a4c552a41c3b03e815d4291d25d6c70446bdff3
 
 jobs:
