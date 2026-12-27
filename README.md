@@ -62,8 +62,9 @@ you want. The code is read on your machine; nothing is uploaded.
 
 ## Three parts
 
-A review, a fixer and a policy writer — and two GitHub workflows that chain
-them. Each part works alone.
+A review, a fixer and a policy writer — and four GitHub workflows: the nightly
+review and the issue fix chain the parts, the proof gate answers on every pull
+request, and the canary revert watches a canary path. Each part works alone.
 
 | Part | What it does | Where it runs |
 |---|---|---|
@@ -85,7 +86,7 @@ Four steps. [`INSTRUCTIONS.md`](INSTRUCTIONS.md) is the same thing written for
 an AI agent to execute.
 
 ```bash
-# 1. the template, as a new repository of yours — or the two workflow files into an existing repo
+# 1. the template, as a new repository of yours — or the workflow files into an existing repo
 gh repo create my-repo --template agents-market/loop --private
 
 # 2. the provider key (the reference install uses MiniMax; OpenRouter works too)
