@@ -294,16 +294,19 @@ nothing here is a subscription.
 
 ## Status
 
-Early, and honest about it. Proven end to end on two repositories:
+Early, and honest about it. Embedded in eleven repositories we do not own, and
+nightly over four nights: 106 findings filed as issues, and 36 draft pull
+requests opened by the loop and merged by a human in seven of the eleven
+repositories. In the other four, no patch has passed the gate yet — the gate
+refuses the patch instead of opening a pull request.
 
-- `agents-market/main` (private) — 11 issues from one nightly review, 2 tested
-  patches, 1 merged.
+- `agents-market/main` (private) — the original proving ground: a nightly
+  review, tested patches, a human merge.
 - [`agents-market/loop-smoke`](https://github.com/agents-market/loop-smoke) — a
   repository the loop had never seen, created to test the install path:
-  findings from two nightly reviews, draft pull requests, none merged.
-  The first review attempt failed on the provider; the second filed four real
-  findings, and the fixes came back with tests. The latest draft came from the
-  one-key run: the fix, the gate and the review of the diff all on OpenCode Go.
+  findings from nightly reviews, draft pull requests, none merged. The latest
+  draft came from the one-key run: the fix, the gate and the review of the diff
+  all on OpenCode Go.
 
 On 10.12 the nightly review itself ran on `opencode-go/deepseek-v4.1-flash`: it
 filed a real finding and closed three stale ones. The fix then refused to patch
@@ -318,7 +321,10 @@ auto-merged a tested patch (#63), a synthetic production signal dispatched
 still waits for ten human-read patches and a real production signal before it
 is trusted on a real path.
 
+`lazy-proof.yml` asks the same test gate of any pull request — the verdict is a
+sticky comment and a step summary, advisory until a repository turns blocking on.
+
 Of the failures along the way, almost all were the plumbing, not the model. The
-plumbing is what got fixed. The next 3 repositories are the experiment.
+plumbing is what got fixed.
 
 MIT.
