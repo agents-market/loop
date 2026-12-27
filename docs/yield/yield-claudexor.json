@@ -1,0 +1,172 @@
+[
+ {
+  "repo": "razzant/claudexor",
+  "pr": 895,
+  "title": "Restore recorded context after Codex rejects a missing local chat",
+  "merged_at": "2026-12-27",
+  "base": "6bb8c4721bf789c44a7f189c6b5907260d3ce027",
+  "head": "0dd3e009470097202efd6156ffaac6ca1c9de693",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/harness-codex/src/missing-rollout.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/orchestrator/src/codex-thread-recovery.integration.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "razzant/claudexor",
+  "pr": 890,
+  "title": "Codex: keep the long context window after delayed startup reads",
+  "merged_at": "2026-12-27",
+  "base": "dbd7e724f4338e42adcacb8b34b0743da2943ed5",
+  "head": "703cf52a514e3338e7c55c931b6565414beba6f3",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/cli/src/inspect-route-lines.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/core/src/proc.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/core/src/process-tree-blocked.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/core/src/runtime-env.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/harness-codex/src/app-server-context-window.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/harness-codex/src/app-server-late-window.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/harness-codex/src/catalog-launch.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/orchestrator/src/attemptTelemetry.transient.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "razzant/claudexor",
+  "pr": 886,
+  "title": "Let Claude Code reuse two parts of the system prompt when history changes",
+  "merged_at": "2026-12-26",
+  "base": "462c12d9439ecd254910d39e6212bc5e7043f2f3",
+  "head": "4b8a2b93578cb207b8a99de4af40e92d45a0b2d3",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/harness-claude/src/attachments.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/harness-claude/src/model-cache-loopback.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/harness-claude/src/model-prompt.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/harness-claude/src/model.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/harness-claude/src/prompt-cache.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/harness-codex/src/model.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "razzant/claudexor",
+  "pr": 883,
+  "title": "Settle the scopes an earlier life left with one look at start",
+  "merged_at": "2026-12-26",
+  "base": "04364dc83460ea9230ed23c736640ad855b69130",
+  "head": "58e29c2e5c037d59cd5915269eaff90f56c45d1d",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/cli/src/run-scope-index.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/cli/src/run-scope-late-settlement.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/core/src/process-scope-census.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/core/src/process-scope-readers.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "razzant/claudexor",
+  "pr": 880,
+  "title": "Keep a workspace at start when it is not certain nobody needs it",
+  "merged_at": "2026-12-25",
+  "base": "ab3e8c110485cbed58039437fecf1c190fff9835",
+  "head": "ea646aa18e97724a9f77c093e3a521dde03fde3a",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/cli/src/orphan-sweeper-custody.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/cli/src/orphan-sweeper.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

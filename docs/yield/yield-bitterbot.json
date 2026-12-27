@@ -1,0 +1,167 @@
+[
+ {
+  "repo": "Bitterbot-AI/bitterbot-desktop",
+  "pr": 420,
+  "title": "fix(a2a): keep sub-micro-dollar digits when pricing Nano payments",
+  "merged_at": "2026-12-15",
+  "base": "7df215669e27beac271b2b9041da6bd25aca81a2",
+  "head": "d5bcde36ebf68fdddb2c235bec0a1fb2a27020e1",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/services/nano-verify.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "Bitterbot-AI/bitterbot-desktop",
+  "pr": 461,
+  "title": "fix(agents): report actions only after their tool call, and do not run fresh scripts unasked",
+  "merged_at": "2026-12-19",
+  "base": "d968e51e1e35c8b815ca2ecffbee8458f94482fd",
+  "head": "b33989914ccc4301f19bbe501be9938c4d123087",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/agents/system-prompt-cache-boundary.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "src/agents/system-prompt.honest-actions.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/agents/tools/artifact-tool.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "Bitterbot-AI/bitterbot-desktop",
+  "pr": 457,
+  "title": "Separate P2P network health from compute jobs, access and batches",
+  "merged_at": "2026-12-18",
+  "base": "257f20c88cf6f6b71e479521b0d57bd5f62478cb",
+  "head": "eacce5198bea84d392a86306265e2c30f0ecedb7",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "desktop/renderer/src/components/compute/ComputeView.test.tsx",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "desktop/renderer/src/components/compute/MeshPanel.test.tsx",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "desktop/renderer/src/components/p2p/P2pDashboard.test.tsx",
+    "red": true,
+    "class": "unknown"
+   }
+  ]
+ },
+ {
+  "repo": "Bitterbot-AI/bitterbot-desktop",
+  "pr": 470,
+  "title": "Fix Control UI sign-in, mobile recovery, file refresh and Settings latency",
+  "merged_at": "2026-12-21",
+  "base": "16f204be8e789699494ebd52540b7051ec6423c6",
+  "head": "d5608c83e8e5389cf95f885871582e3f17d4e2d6",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "desktop/renderer/src/components/workspace/WorkspaceFilesPanel.test.tsx",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "desktop/renderer/src/lib/gateway-client.test.ts",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "src/config/schema.hints.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "Bitterbot-AI/bitterbot-desktop",
+  "pr": 471,
+  "title": "feat(ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups",
+  "merged_at": "2026-12-23",
+  "base": "8e22928547f4a456de6a22b08cb7da0628434382",
+  "head": "790e822235854da21ffd18b6b34588644149c0bd",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "desktop/renderer/src/components/cron/automations.test.ts",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "desktop/renderer/src/components/sample/ReportSample.test.tsx",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "desktop/renderer/src/components/sample/service-report.test.ts",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "src/cron/engine.review.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/cron/isolated-agent.delivery.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "src/gateway/run-evidence.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "src/gateway/server-methods/chat.send-generated-note.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/gateway/server-methods/tasks.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/infra/install-sh.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/infra/release-support.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/wizard/onboarding.p2p.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

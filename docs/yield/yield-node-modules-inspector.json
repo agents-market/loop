@@ -1,0 +1,156 @@
+[
+ {
+  "repo": "made-in-common/node-modules-inspector",
+  "pr": 224,
+  "title": "perf(tools): optimize install-size walk, resolution, and graph population",
+  "merged_at": "2026-12-22",
+  "base": "98d0e3ed19701797fb0a4ed0fd0e11034e110365",
+  "head": "131cda9fa66404062f81c2a3cf4bc4d8fbcafed8",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/node-modules-tools/test/graph.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/node-modules-tools/test/size.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "made-in-common/node-modules-inspector",
+  "pr": 217,
+  "title": "feat(inspector): add side effects indicator for packages",
+  "merged_at": "2026-12-22",
+  "base": "eacd8d92cb5f7e6acc89fbbf060d1ce2ce9f0524",
+  "head": "36d0c7dbc0eb0bc123132059e2a5ab5f4fffb340",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/node-modules-tools/src/utils/package-json.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "made-in-common/node-modules-inspector",
+  "pr": 204,
+  "title": "fix: fallback to LICENSE file when package.json has no license field",
+  "merged_at": "2026-12-22",
+  "base": "eacd8d92cb5f7e6acc89fbbf060d1ce2ce9f0524",
+  "head": "6e8b841fa3fd011389ff6e4e5c64114561d93211",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/node-modules-tools/src/resolve.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "made-in-common/node-modules-inspector",
+  "pr": 19,
+  "title": "feat: support Yarn Berry with the node-modules linker",
+  "merged_at": "2026-12-22",
+  "base": "088e3f1b61027d64997f82cd7f4c9409f236e078",
+  "head": "ab19fcf0c603d6a850399a7afcc89ba0905a063d",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/node-modules-tools/test/yarn/list.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "made-in-common/node-modules-inspector",
+  "pr": 225,
+  "title": "perf(tools): add direct lockfile fast-path scanners for pnpm and npm",
+  "merged_at": "2026-12-22",
+  "base": "20ca1f198490595a4a41ed2de07b091d34ea177e",
+  "head": "94f629caa35cd1a0d4c1fc256e0f30848142c8a8",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/node-modules-tools/test/json-parse-stream.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/node-modules-tools/test/npm/lockfile.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/node-modules-tools/test/pnpm/lockfile.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "made-in-common/node-modules-inspector",
+  "pr": 222,
+  "title": "perf(inspector): fix network request explosion and npm-meta cache overhead",
+  "merged_at": "2026-12-22",
+  "base": "693e9ab5562968614b1e7d90ec4e9cb7b41bbc24",
+  "head": "671ab81040e5b20e782a3a4799f1532877552cb6",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/node-modules-inspector/src/node/cli-report/run-report.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/node-modules-inspector/src/node/rpc/handlers.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/node-modules-inspector/src/shared/version-info.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/node-modules-inspector/src/shared/vulnerable-info.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "made-in-common/node-modules-inspector",
+  "pr": 223,
+  "title": "perf(inspector): optimize reactivity, graph rendering, and reports",
+  "merged_at": "2026-12-22",
+  "base": "98d0e3ed19701797fb0a4ed0fd0e11034e110365",
+  "head": "3be6dcef5217b195a2ac0336096c38e5c0971f35",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/node-modules-inspector/test/maintainers-perf.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/node-modules-inspector/test/state-batching.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ }
+]

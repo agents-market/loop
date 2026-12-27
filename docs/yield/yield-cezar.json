@@ -1,0 +1,145 @@
+[
+ {
+  "repo": "open-mercato/cezar",
+  "pr": 3103,
+  "title": "fix(routines): route Edit with agent like a workspace task and let the user switch its agent",
+  "merged_at": "2026-12-22",
+  "base": "29490da6d37c7379766604651314b7b0fdf5dafb",
+  "head": "d9b09245754ac47de9101c99cd68d3584073002c",
+  "green_on_head": false,
+  "tests": 3,
+  "head_failed": [
+   "packages/cezar/src/server/routine-script-runs-api.test.ts"
+  ]
+ },
+ {
+  "repo": "open-mercato/cezar",
+  "pr": 3101,
+  "title": "fix(review): encode card ids in publish URLs so a task's card can post",
+  "merged_at": "2026-12-22",
+  "base": "d251c8f087034e7f9a40a7e9e3deb211cadfb3ed",
+  "head": "6352bc72a57651b22112dbb73f671c4680a53969",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/cezar/src/server/review-approval.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/web/src/api/review-receipts.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "open-mercato/cezar",
+  "pr": 3098,
+  "title": "fix(review): say why a review card could not publish and offer Retry",
+  "merged_at": "2026-12-22",
+  "base": "3480ae0f1ab2f968cdb815593ec6f6a1fd19c5ba",
+  "head": "0e44c2459c34c0fdaaaf05c88953972925ff22f0",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/cezar/src/server/forge/task-review-receipts.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/cezar/src/server/review-approval.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/cezar/src/server/review-publish-hosted-goal-cards.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/web/src/api/review-receipts.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/web/src/routes/task-thread/ask-card.test.tsx",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "open-mercato/cezar",
+  "pr": 3090,
+  "title": "fix(tasks): send a routine task's wait to its manager as a question card",
+  "merged_at": "2026-12-22",
+  "base": "cd1e9050bd1a2e54c2743634da12cfb86f8c80a0",
+  "head": "f077d9aafed12850f3a237eb5549bc88a339f692",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/cezar/src/managers/automation-reports.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/cezar/src/managers/unmarked-wait-relay.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/cezar/src/workflows/unmarked-turn.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "open-mercato/cezar",
+  "pr": 3088,
+  "title": "fix(automations): save a prepare script's full output when the prompt gets a shortened copy",
+  "merged_at": "2026-12-22",
+  "base": "cd1e9050bd1a2e54c2743634da12cfb86f8c80a0",
+  "head": "8653ddf1052e280f898c2c07d34b8f56d8d03667",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/cezar/src/automations/prepare.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/cezar/src/automations/task-template.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/cezar/src/server/automations-prepare-api.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "open-mercato/cezar",
+  "pr": 3074,
+  "title": "fix(managers): give handed-off waits back to For you when the manager is deactivated",
+  "merged_at": "2026-12-21",
+  "base": "c04e149dc4447a90a99db4f9dbdfa4d2ec6d293a",
+  "head": "f295cafebad4e270437d148566a7a4ce2d8e8015",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/cezar/src/managers/unmarked-wait-relay.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

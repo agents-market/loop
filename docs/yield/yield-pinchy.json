@@ -1,0 +1,114 @@
+[
+ {
+  "repo": "heypinchy/pinchy",
+  "pr": 1586,
+  "title": "fix(chat): keep the first message working while OpenClaw replaces plugins",
+  "merged_at": "2026-12-21",
+  "base": "a21edf802115e155536e6e7217654ded5981192b",
+  "head": "76a834ae3a5e9b567f7d79eced0896484c303b91",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/web/src/__tests__/lib/openclaw-config/push-reload-hang.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/web/src/__tests__/server/chat-dispatch-retry.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/web/src/__tests__/server/client-router.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "heypinchy/pinchy",
+  "pr": 1585,
+  "title": "fix(openclaw): stop asking the npm registry after every gateway start",
+  "merged_at": "2026-12-21",
+  "base": "71179de70ce5673572e6f034e7ca9db36b64aa5f",
+  "head": "5a0d706e363558bfccbf072f57165a58dd038a26",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/web/src/__tests__/lib/openclaw-npm-offline.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "heypinchy/pinchy",
+  "pr": 1582,
+  "title": "fix(docker): give OpenClaw five minutes before its health check fails",
+  "merged_at": "2026-12-19",
+  "base": "be57e31f8615c0f839070965313de040974e5b36",
+  "head": "feaf2fc5a067cd0321a5de8e409e5ee86ab6ecf2",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/web/src/__tests__/config/deployment-healthcheck.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "heypinchy/pinchy",
+  "pr": 1579,
+  "title": "fix(chats): log why the chat list failed before answering 502",
+  "merged_at": "2026-12-19",
+  "base": "212cdc9d636a8547420003189973f1d9f988777d",
+  "head": "c5b76382eb1d5db03561c41c60b28c67662e3fda",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/web/src/__tests__/api/agent-chats-list.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "heypinchy/pinchy",
+  "pr": 1576,
+  "title": "fix(openclaw): retry a secrets.reload the gateway refused",
+  "merged_at": "2026-12-19",
+  "base": "be57e31f8615c0f839070965313de040974e5b36",
+  "head": "b22f031d9b50274209bd73cb134bfc1f49748376",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/web/src/__tests__/lib/openclaw-config/secrets-reload.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "heypinchy/pinchy",
+  "pr": 1575,
+  "title": "fix(openclaw): never start a second gateway beside one that is still starting",
+  "merged_at": "2026-12-18",
+  "base": "306bf622b62c22f7f1ece744092557b05546ebd6",
+  "head": "97e18a6cef2be3b3bf2220f53652928e77afe233",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/web/src/__tests__/lib/gateway-shutdown.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ }
+]

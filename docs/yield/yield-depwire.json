@@ -1,0 +1,143 @@
+[
+ {
+  "repo": "depwire/depwire",
+  "pr": 89,
+  "title": "fix: stop returning outdated answers, isolate temporal analysis (1.29.3)",
+  "merged_at": "2026-12-22",
+  "base": "23e90c3fbbc81113c7fddf05695a00c818eeb13d",
+  "head": "38cfc4ab5bac4e5a0174d2880f012619e7f81d5b",
+  "green_on_head": false,
+  "tests": 9,
+  "head_failed": [
+   "test/parse-cache-freshness.test.ts",
+   "test/silent-failures.test.ts",
+   "test/verify-change-syntax-cache.test.ts",
+   "test/viz-offline.test.ts"
+  ]
+ },
+ {
+  "repo": "depwire/depwire",
+  "pr": 87,
+  "title": "fix: safe structural diff, deterministic security scan, dependency updates (1.29.2)",
+  "merged_at": "2026-12-21",
+  "base": "781ccc253f85f2fb09b5f28e8d7d9c981ad1e1ab",
+  "head": "87c09077ea8e47cc6500e86c0ae38e49a8f45983",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/diff-isolation.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "test/security-determinism.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "test/security-npm-audit.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "test/security-npm-command.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "depwire/depwire",
+  "pr": 83,
+  "title": "release: v1.29.0",
+  "merged_at": "2026-11-10",
+  "base": "f73828ec23dd5856898291598bb37548b5075415",
+  "head": "11975c2071ed1f105cf7ccaabf2acbf3b0948f9b",
+  "green_on_head": false,
+  "tests": 3,
+  "head_failed": [
+   "test/import-site-ledger.test.ts",
+   "test/viz-offline.test.ts"
+  ]
+ },
+ {
+  "repo": "depwire/depwire",
+  "pr": 82,
+  "title": "verify-change: verdict contract, failure accounting, coverage reporting",
+  "merged_at": "2026-11-09",
+  "base": "8b654da5c9dec6521f8fc0864905d400483d9689",
+  "head": "b2168c5cd5c8a444f2d0614dfd864a9f2d0db3b1",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/cache-version.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "test/graph-serialization.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "test/verify-change-boundaries.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "test/verify-change-contract.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "test/verify-change-engine-golden.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "test/verify-change-skip-cli.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "test/verify-change-syntax-cache.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "test/verify-change-syntax-cli.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "test/verify-change-syntax-golden.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "test/verify-change-syntax.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "depwire/depwire",
+  "pr": 85,
+  "title": "chore(release): depwire-cli 1.29.1",
+  "merged_at": "2026-12-02",
+  "base": "1ff7105d05c1eca3a8f550b215b43d603e7f1692",
+  "head": "c55d0785e6c33e3d0d3284d09a461dacfa839d7a",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/bare-mcp-cli.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ }
+]

@@ -1,0 +1,127 @@
+[
+ {
+  "repo": "apollographql/apollo-client-devtools",
+  "pr": 1924,
+  "title": "Update client not found UX",
+  "merged_at": "2026-12-02",
+  "base": "acf8f212deddd811d210a20f92834ef35c40a5dc",
+  "head": "5e080564066621b768a283a59c3add54f3675af5",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/application/components/NoClientEmptyState/__tests__/NoClientEmptyState.test.tsx",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "apollographql/apollo-client-devtools",
+  "pr": 1922,
+  "title": "Use RxJS observables for `MessageAdapter`",
+  "merged_at": "2026-12-02",
+  "base": "16a4b9cc4bd4d38c187a1039325a5294d8eddc4d",
+  "head": "d680664917848c5041d3ad2cc5b4a84e070bd123",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/extension/__tests__/messageAdapters.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/extension/__tests__/rpc.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "apollographql/apollo-client-devtools",
+  "pr": 1920,
+  "title": "Execute explorer requests through an RPC stream",
+  "merged_at": "2026-12-02",
+  "base": "012dc33e69948d9787d184ceba78229451464e03",
+  "head": "3ce956d925bb88966c2162828b0cb42d08592ba6",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/extension/__tests__/rpc.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "src/extension/tab/__tests__/clientHandler.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "apollographql/apollo-client-devtools",
+  "pr": 1919,
+  "title": "Per-client message routing",
+  "merged_at": "2026-12-02",
+  "base": "19bfaf0d2d9cc9528b0ec092e713e1947ad4faa1",
+  "head": "e9c22f25e16001fa8b26e2b4d7f2309e09508a5d",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/application/__tests__/App.test.tsx",
+    "red": true,
+    "class": "unknown"
+   },
+   {
+    "test": "src/application/components/Queries/__tests__/Queries.test.tsx",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "src/extension/__tests__/actor.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "src/extension/__tests__/messageAdapters.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/extension/__tests__/rpc.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "apollographql/apollo-client-devtools",
+  "pr": 1913,
+  "title": "Move listener multiplexing to message adapter and refactor message type structure",
+  "merged_at": "2026-11-20",
+  "base": "3949d7ad32723543bc79cc1aa26d283293079481",
+  "head": "e2472f53aeadb60ded0305832b4b615cb3a8cb14",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "src/extension/__tests__/actor.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/extension/__tests__/messageAdapters.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "src/extension/__tests__/rpc.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ }
+]

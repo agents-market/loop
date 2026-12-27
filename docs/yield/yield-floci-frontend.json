@@ -1,0 +1,108 @@
+[
+ {
+  "repo": "floci-io/floci-ui",
+  "pr": 451,
+  "title": "feat(aws): region switcher",
+  "merged_at": "2026-11-26",
+  "base": "d518ec04fc44b31b1b7e779120a7216e8c926c08",
+  "head": "9c2be9188a098c9c464c36f7243873a1355fc3fa",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/frontend/src/api/api.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/frontend/src/api/aws/ec2.api.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/frontend/src/components/AppConfigPanel.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/frontend/src/components/ComputePanel.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/frontend/src/components/DynamicResourceView.test.tsx",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/frontend/src/components/PaymentCryptographyLifecycleSection.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/frontend/src/components/ResourceTagsEditor.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/frontend/src/components/StorageObjectBrowser.test.tsx",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/frontend/src/lib/regionStore.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/frontend/src/pages/SettingsPage.test.tsx",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/frontend/src/pages/SettingsTheme.test.tsx",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "floci-io/floci-ui",
+  "pr": 552,
+  "title": "fix(s3): keep keyboard focus in the object delete confirm",
+  "merged_at": "2026-12-03",
+  "base": "53cff554532010ee6c516f8420d4b56be5e2b749",
+  "head": "719045c8bbcad3d747c72afc6284d64370edea1c",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/frontend/src/components/StorageObjectBrowser.test.tsx",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "floci-io/floci-ui",
+  "pr": 497,
+  "title": "fix(paymentcryptography): the keys of the account are closed to another origin",
+  "merged_at": "2026-12-05",
+  "base": "3d28ddb2e157791d53f19f9e31364d4f353f63e6",
+  "head": "ebcddeeb02cfb47067431f9e56ed1ace524ef6f5",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/frontend/src/api/cloudProxyClient.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "packages/frontend/src/lib/viteProxy.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

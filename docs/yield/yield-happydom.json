@@ -1,0 +1,122 @@
+[
+ {
+  "repo": "capricorn86/happy-dom",
+  "pr": 2537,
+  "title": "fix: Fixed a code injection vulnerability in the ESM compiler",
+  "merged_at": "2026-10-20",
+  "base": "75ab0fb732faf7b801cf644d4338b663f1a8cae7",
+  "head": "716f6f338a590f59968bd3649ba4daadd4850044",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/happy-dom/test/module/ECMAScriptModuleCompiler.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "capricorn86/happy-dom",
+  "pr": 2521,
+  "title": "fix: Fixes security vulnerability where authorization header was forwarded when redirecting",
+  "merged_at": "2026-10-15",
+  "base": "1f3ffdf634231361de1a2acb629b4fe8ee1bd85d",
+  "head": "61fe5e35b15b05bec552bf11e52a5cbf3bb71f7f",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/happy-dom/test/fetch/Fetch.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/happy-dom/test/fetch/SyncFetch.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "capricorn86/happy-dom",
+  "pr": 2477,
+  "title": "fix: Fixes cookie scope forgery vulnerability",
+  "merged_at": "2026-10-08",
+  "base": "0d4cdbe7442af49d16b49ddf1acf7cc9684ed318",
+  "head": "fa48bf3f1e6bfee673842d42068c1a9ebb2226dd",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/happy-dom/test/cookie-store/CookieStore.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/happy-dom/test/cookie/CookieContainer.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/happy-dom/test/cookie/urilities/CookieDomainUtility.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/happy-dom/test/cookie/urilities/CookieURLUtility.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/happy-dom/test/cookie/urilities/PublicSuffixList.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/happy-dom/test/fetch/Fetch.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/happy-dom/test/web-socket/WebSocket.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "capricorn86/happy-dom",
+  "pr": 2410,
+  "title": "fix: [#2409] Preserve character references in comment data",
+  "merged_at": "2026-09-12",
+  "base": "5fb1df3df8fcbd037341e848bfd33e5a35c6d910",
+  "head": "ce9aa845c896d073998b5e4cb9e14a521c23095e",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/happy-dom/test/html-parser/HTMLParser.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "capricorn86/happy-dom",
+  "pr": 2408,
+  "title": "fix: [#2407] End comments at the first comment end tag when it overlaps a comment start tag",
+  "merged_at": "2026-09-11",
+  "base": "5fb1df3df8fcbd037341e848bfd33e5a35c6d910",
+  "head": "519152726e9e877a350633b347ed52b9c190a1d2",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/happy-dom/test/html-parser/HTMLParser.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

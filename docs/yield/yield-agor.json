@@ -1,0 +1,102 @@
+[
+ {
+  "repo": "Preset-io/agor",
+  "pr": 3364,
+  "title": "feat(models): add Claude Opus 5.6 and Sonnet 5.6 (0.29.2)",
+  "merged_at": "2026-12-21",
+  "base": "34d9b0a2878738f5091ede44fef055c1e6236893",
+  "head": "4cccb8fddd88c057f447429aea9e764c8a46609a",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/agor-daemon/src/mcp/tools/sessions.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "apps/agor-daemon/src/services/claude-models.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "Preset-io/agor",
+  "pr": 3342,
+  "title": "fix(gateway): tell senders how to get set up instead of a dead-end error",
+  "merged_at": "2026-12-17",
+  "base": "a2f0700342d5fdd695738ecce303289caf5160d5",
+  "head": "1ac4c4867a264140e27771b51dacaf4ee88c8a67",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/agor-daemon/src/services/gateway-setup-messages.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "apps/agor-daemon/src/services/gateway.failed-turn-notice.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "apps/agor-daemon/src/services/gateway.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "Preset-io/agor",
+  "pr": 3334,
+  "title": "feat(models): add GPT-6.3 Astra (0.29.1)",
+  "merged_at": "2026-12-14",
+  "base": "2cc339b95020f4d7d92e6a7b1fdae8050e9e7f8e",
+  "head": "99c6c68a158a91a3ebd905c9085b5de3b44f514d",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/agor-daemon/src/mcp/tools/sessions.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "Preset-io/agor",
+  "pr": 3305,
+  "title": "fix(rbac): return 404 for missing tasks and messages instead of 500",
+  "merged_at": "2026-12-03",
+  "base": "268e97d314ba1936acf7d982eadffb09801eaaa4",
+  "head": "d5316ebf7133013637751aee9cc2551a90887acd",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/agor-daemon/src/utils/branch-authorization.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "Preset-io/agor",
+  "pr": 3322,
+  "title": "chore(deps): runtime, tooling and override catch-up + SQLite busy-timeout fix",
+  "merged_at": "2026-12-10",
+  "base": "8e0fbbc4d279f85c16da39fcca76d39800e1a569",
+  "head": "24058310fb76269bbe06c8aa8aba0d59228708dd",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/agor-daemon/src/services/mcp-oauth-compatibility.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

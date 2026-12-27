@@ -1,0 +1,178 @@
+[
+ {
+  "repo": "rajudandigam/agent-inspect",
+  "pr": 613,
+  "title": "fix(langchain): preserve model identities and streamed usage details",
+  "merged_at": "2026-12-24",
+  "base": "7541b2d7161a002f71a1f3faa06f9fbdadf7d925",
+  "head": "957fb1ec8e033319ecdc95f086b0f808f299b621",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/langchain/test/chat-model-usage.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/langchain/test/metadata.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "rajudandigam/agent-inspect",
+  "pr": 611,
+  "title": "fix(core): recover nested attempt identity for relationship facts",
+  "merged_at": "2026-12-24",
+  "base": "6dd9eaa93f55abf941bb602d01c12590c356ea04",
+  "head": "fbe70303ac6d268020a477092ba8804af88bf448",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/test/checks/relationship-facts.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "rajudandigam/agent-inspect",
+  "pr": 606,
+  "title": "fix(cli): record custom HTML names in Evidence sidecars",
+  "merged_at": "2026-12-24",
+  "base": "f02126760a83ee383cc9dcdda4e41e6d71a512f5",
+  "head": "41f58a282bb74c856c07387c1360450eb50eb0d7",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/cli/test/bundle-open.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/cli/test/bundle.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "rajudandigam/agent-inspect",
+  "pr": 604,
+  "title": "fix(redact): replace IBANs and private home paths on share/strict copies",
+  "merged_at": "2026-12-24",
+  "base": "dcae646be6c4bb0faacde6380952dd2e2655dcc2",
+  "head": "5b0a17ce7c553fee25d56d271c04e798d10ebd5b",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/cli/test/bundle.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/cli/test/safety.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/redact/test/account-path.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "packages/redact/test/index.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "rajudandigam/agent-inspect",
+  "pr": 595,
+  "title": "feat(exporters): preserve explicit cache token counts in OTLP JSON",
+  "merged_at": "2026-12-18",
+  "base": "3f48d47ec18eca48b7126550ec1f6ca07b514431",
+  "head": "7942c0af1f93b99bd3a9cebbbc41de29a939755f",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/test/exporters/otlp-declared-emitted-inventory.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/core/test/exporters/otlp-json-exporter.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "rajudandigam/agent-inspect",
+  "pr": 592,
+  "title": "fix(langchain): read usage and model name from LangChain 1.x chat models",
+  "merged_at": "2026-12-17",
+  "base": "0bae07e280ef3dc9c0e96e6f66b3f51a340b0e79",
+  "head": "80fd700846fe549608f74ec1f7adcecf1d89007e",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/langchain/test/chat-model-usage.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/langchain/test/metadata.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "rajudandigam/agent-inspect",
+  "pr": 587,
+  "title": "fix(evidence): show check outcomes and findings in CI HTML",
+  "merged_at": "2026-12-13",
+  "base": "c3ab985b37631c825652c7bcea14eb430ff42086",
+  "head": "f0a0de291393b9b5bfb690a64ebefcc1b5afd6cf",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/core/test/evidence/evidence-ci.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "rajudandigam/agent-inspect",
+  "pr": 583,
+  "title": "fix(mcp): forward V2 callTool options via callToolSignature",
+  "merged_at": "2026-12-09",
+  "base": "70fcbd0dd1e9fdb6374ce4817af81b373f27cc01",
+  "head": "b46bda45a389f9770bdf92bb9a3e412864207e93",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/mcp/test/request-options.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/mcp/test/tool-arguments.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ }
+]

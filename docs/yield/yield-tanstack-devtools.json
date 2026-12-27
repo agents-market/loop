@@ -1,0 +1,87 @@
+[
+ {
+  "repo": "TanStack/devtools",
+  "pr": 703,
+  "title": "test(devtools-a11y/audit-overlay): add test case for clearing a selected issue highlight before re-running an audit while overlays are hidden",
+  "merged_at": "2026-12-23",
+  "base": "7e8d581f3b706c809a2facbccd4bceb6929e73d5",
+  "head": "de4be8f4de1cb464699192351b5cbaddb5df87c9",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/devtools-a11y/tests/audit-overlay.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "TanStack/devtools",
+  "pr": 702,
+  "title": "test(devtools-a11y/audit-overlay): add missing 'devtoolsOpen' prop to 'Devtools'",
+  "merged_at": "2026-12-23",
+  "base": "20f3961f5798303ca2bb07242e6d17b34cf65d59",
+  "head": "df6afba1df7a7c345f0ec179fe4052b7cb538874",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/devtools-a11y/tests/audit-overlay.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "TanStack/devtools",
+  "pr": 701,
+  "title": "fix(devtools-a11y): recolor page overlays in place with 'updateOverlayTheme' on a theme change instead of re-querying every issue selector",
+  "merged_at": "2026-12-23",
+  "base": "c365e4d91c9a0cb1717e2db6d7a436d484c974fe",
+  "head": "f390207c106afdede4a8fe072be805f5ea0c8e26",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/devtools-a11y/tests/overlay-lifecycle.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "TanStack/devtools",
+  "pr": 700,
+  "title": "fix(devtools-a11y): clear page overlays with 'clearHighlights' before re-running an audit in 'triggerAllyScan'",
+  "merged_at": "2026-12-23",
+  "base": "ca45a27909c35e236f70cbce66b0b1f81b4fc4c3",
+  "head": "65987f6318e6b356da91b52a8362f1e66a0f2fed",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/devtools-a11y/tests/audit-overlay.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "TanStack/devtools",
+  "pr": 699,
+  "title": "fix(devtools-a11y): clear page overlays when the panel unmounts or devtools closes, and redraw them on reopen",
+  "merged_at": "2026-12-23",
+  "base": "ca45a27909c35e236f70cbce66b0b1f81b4fc4c3",
+  "head": "c26ccb10c7f47bf59247e2b2803e7865709fb5bd",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/devtools-a11y/tests/overlay-lifecycle.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

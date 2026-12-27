@@ -1,0 +1,120 @@
+[
+ {
+  "repo": "happier-dev/happier",
+  "pr": 1252,
+  "title": "fix(cli): settle all OpenCode background subagent calls targeting the same child session",
+  "merged_at": "2026-12-24",
+  "base": "b4e70dfa43cbd448978ed95e493b393e4d549445",
+  "head": "ae4c40ff93b696a2e6e9fccb1279c78ee5b37b2d",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/cli/src/backends/opencode/server/client.v2.contract.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "apps/cli/src/backends/opencode/server/openCodeTranscriptStreamBridge.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "apps/cli/src/backends/opencode/server/runtime.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "apps/ui/sources/components/sessions/transcript/toolCalls/units/ToolCallsGroupUnitHeaderRow.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "apps/ui/sources/components/tools/shell/presentation/resolveToolHeaderTextPresentation.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "apps/ui/sources/sync/domains/session/subagents/subAgentSidechains/deriveSubAgentSidechainSubagents.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "happier-dev/happier",
+  "pr": 1241,
+  "title": "fix(gemini): preserve native journals across ACP launches",
+  "merged_at": "2026-12-24",
+  "base": "8527669f4a6d88ab8174feb81acc0cf747d161bc",
+  "head": "13dc998c64b90586bfc4f389a759f7b5098474e2",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/cli/src/backends/gemini/acp/backend.authMethod.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "apps/cli/src/backends/gemini/connectedServices/geminiChatSessionFiles.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "apps/cli/src/backends/gemini/connectedServices/verifyResumeReachableGemini.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "apps/cli/src/backends/gemini/mcp/createGeminiMcpCliEnvironment.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "happier-dev/happier",
+  "pr": 1253,
+  "title": "fix(cli): reconcile OpenCode output-limit continuations and idle failures",
+  "merged_at": "2026-12-24",
+  "base": "9963a33ce8d4dbe8c2cdfb3f6f469ae36fbc988e",
+  "head": "862370cae2c1c1869277c73415bf5bba655361f0",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/cli/src/backends/opencode/server/client.v2.contract.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "apps/cli/src/backends/opencode/server/runtime.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "happier-dev/happier",
+  "pr": 1259,
+  "title": "fix(ui): run desktop pet overlay commands asynchronously",
+  "merged_at": "2026-12-24",
+  "base": "aff2074abfd0087ed3a3da953ccee0d265a194fc",
+  "head": "859cc478c1dadb43ea365f695eabb4ddcd5735c4",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "apps/ui/sources/components/pets/desktop/bridge/desktopPetOverlayBridge.test.ts",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "apps/ui/sources/components/pets/desktop/runtime/DesktopPetOverlayRuntime.test.tsx",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

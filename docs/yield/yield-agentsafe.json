@@ -1,0 +1,191 @@
+[
+ {
+  "repo": "decionis/agentsafe",
+  "pr": 713,
+  "title": "fix(runtime): agentsafe authority starts in the container image as documented",
+  "merged_at": "2026-12-27",
+  "base": "d4babfe4e9bb16bb086ea240fbccf0e658904fe1",
+  "head": "4643745fb00fb08ee27c74d32909ea923f44394c",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/agentsafe/test/cli/Authority.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "decionis/agentsafe",
+  "pr": 712,
+  "title": "feat(runtime): agentsafe authority answers the SDKs' grants, holds and gate decisions on your own policy",
+  "merged_at": "2026-12-26",
+  "base": "89a4ddb7fba89524ad3472d2cb60f7b40c6fd4d9",
+  "head": "2b73205e78aaa96bd3f1f64b48dbb854d8051552",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/agentsafe/test/authority/AuthorityService.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/agentsafe/test/authority/AuthorityStore.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/agentsafe/test/cli/Authority.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "packages/agentsafe/test/cli/Commands.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/agentsafe/test/http/AuthorityHttpServer.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "decionis/agentsafe",
+  "pr": 710,
+  "title": "feat(runtime): hold a gateway /mcp call for agentsafe approve on your own policy",
+  "merged_at": "2026-12-26",
+  "base": "804271a3acf0a9e29869171cf34ba0bd15feda74",
+  "head": "268d73e2cc6b01c3cdb24f57c987a5ec27176af0",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/agentsafe/test/gateway/GatewayMcpLocalApproval.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "decionis/agentsafe",
+  "pr": 706,
+  "title": "feat(presets): add database policy preset for Supabase and Neon MCP servers",
+  "merged_at": "2026-12-25",
+  "base": "d3cd1af5467d7d0b8d92a7080b60e83391f049ee",
+  "head": "4948ccedb44deec6b69bb9eb4d9b6e639654845b",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/agentsafe/test/cli/Policy.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/agentsafe/test/edge/PolicyPresets.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "decionis/agentsafe",
+  "pr": 700,
+  "title": "feat(runtime): state the whole delegation; end a hold with its token",
+  "merged_at": "2026-12-25",
+  "base": "19ac0d55872086e100128ad12ba3982a9528266d",
+  "head": "9548615e3e5087ddc557e0cbe0ba9747a9831b43",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/agentsafe/test/adapters/mcp/McpEscalation.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/agentsafe/test/adapters/mcp/McpIntentBinder.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/agentsafe/test/gateway/LocalApproval.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/agentsafe/test/gateway/SubjectGateway.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/agentsafe/test/gateway/SubjectSessions.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "decionis/agentsafe",
+  "pr": 699,
+  "title": "feat(runtime): state who acts for the subject as session.actor",
+  "merged_at": "2026-12-25",
+  "base": "91d19cb5f24791db0fe71c429de409b46853d98d",
+  "head": "7a899dbd0b7492aa38eb9b5f6f4cf976d263e350",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/agentsafe/test/adapters/mcp/McpEscalation.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/agentsafe/test/adapters/mcp/McpIntentBinder.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/agentsafe/test/gateway/LocalApproval.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/agentsafe/test/gateway/SubjectGateway.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/agentsafe/test/gateway/SubjectSessions.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "decionis/agentsafe",
+  "pr": 697,
+  "title": "Escape markup delimiters in AgentSafe HTTP JSON responses",
+  "merged_at": "2026-12-25",
+  "base": "efef4ae5679507cab5c075c87022e71b34c893bc",
+  "head": "10ef0e187979a372374ddf8ed44bd0c426163eb1",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "packages/agentsafe/test/http/ExecutorHttpServer.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "packages/agentsafe/test/http/GatewayHttpServer.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

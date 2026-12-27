@@ -1,0 +1,228 @@
+[
+ {
+  "repo": "noodle-rest/noodle",
+  "pr": 329,
+  "title": "fix(timeline): correct the Timeline list, details, and export",
+  "merged_at": "2026-12-25",
+  "base": "d46b722f9c2a8f6152a13c9891b10afb31cb10d3",
+  "head": "b59c20424347ce431900ebcba3736e159a5726d9",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "tests/timeline-format.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "tests/unit/AppOverlays.test.tsx",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "tests/unit/ResponseBinaryBody.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "tests/unit/ResponsePaneStatus.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "tests/unit/TimelineDetailOverlay.test.tsx",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "tests/unit/TimelineTab.test.tsx",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "tests/unit/timeline-export.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "tests/unit/useTimeline.test.tsx",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "noodle-rest/noodle",
+  "pr": 326,
+  "title": "fix(folder): correct the Activity tab, keep history on rename, and remember folder tabs",
+  "merged_at": "2026-12-25",
+  "base": "49e96448e2f4ac53516a3899cdb5095489af77b0",
+  "head": "cf9c479581d2742015aa47c140a8b1e1010ef42d",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "tests/timeline-filestore.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "tests/tree.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "tests/unit/App-folders.test.tsx",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "tests/unit/FolderPane-tabs.test.tsx",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "tests/unit/uiState.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "noodle-rest/noodle",
+  "pr": 321,
+  "title": "refactor(ui): move binary response actions to the footer",
+  "merged_at": "2026-12-23",
+  "base": "e0131836fe98690b1f55411bb9a9afaff79a7984",
+  "head": "86f3ce7736f74ff5437f1a29953a8e380eb5573e",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "tests/unit/ResponseBinaryBody.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "tests/unit/ResponsePaneLargeBody.test.tsx",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "tests/unit/StatusBar.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "tests/unit/keybindingHints.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "tests/unit/modalImageComposition.test.tsx",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "noodle-rest/noodle",
+  "pr": 309,
+  "title": "fix: TUI signal listener cleanup and filter-result placeholder notice",
+  "merged_at": "2026-12-15",
+  "base": "8029ee2eb657b2894de5670ae897fb3b1bf4dc0e",
+  "head": "e5e89dc46a407ed59d478690e13d7192accfea94",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "tests/bootstrap.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "tests/unit/ResponsePaneLargeBody.test.tsx",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "noodle-rest/noodle",
+  "pr": 307,
+  "title": "fix(editor): move Home/End within the current line",
+  "merged_at": "2026-12-14",
+  "base": "e3ee7d27dff6804436491d03cdc21088a212424e",
+  "head": "2d467c98c4db12aaaecef7670838ac4b2378c4d1",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "tests/unit/CodeEditor.test.tsx",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "noodle-rest/noodle",
+  "pr": 301,
+  "title": "fix(ui): move focus between response filter and results with Tab",
+  "merged_at": "2026-12-04",
+  "base": "a6d21fb6a22be7b4df195cbbac0fd9bb30bab8a9",
+  "head": "611e6dc526902db4a4ab9097f6644b0f91ab9327",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "tests/unit/ResponsePaneStatus.test.tsx",
+    "red": false,
+    "class": "green"
+   },
+   {
+    "test": "tests/unit/ResponseVisualBody.test.tsx",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "tests/unit/getContextualSegments.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "noodle-rest/noodle",
+  "pr": 298,
+  "title": "Fix/variable length",
+  "merged_at": "2026-12-01",
+  "base": "e00433f031bb8bc1eb918b76b60dd378aa5280bd",
+  "head": "83a9dc9a6ee2b10df9ed10c073fe5514ea67c8d5",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "tests/unit/VarInput.test.tsx",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "noodle-rest/noodle",
+  "pr": 296,
+  "title": "Fix/wl copy",
+  "merged_at": "2026-11-30",
+  "base": "71797b5e0d229f58ae386aa3f0ac717684f0156a",
+  "head": "f5fdfd2a4548872d4546d95397c5f3c5c790539b",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "tests/unit/clipboard.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ }
+]

@@ -1,0 +1,153 @@
+[
+ {
+  "repo": "Get-Concord-AI/concord-mcp",
+  "pr": 466,
+  "title": "test: stub ancestor probe in work tests",
+  "merged_at": "2026-12-14",
+  "base": "b23318ad48ec565d6ff7e2caccca2fcebad1a1ed",
+  "head": "da10b2ed04f1cec1a4cec216a5f4c0047cd5896b",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/cli/work.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "Get-Concord-AI/concord-mcp",
+  "pr": 533,
+  "title": "feat: carry waiting messages on Concord tool results",
+  "merged_at": "2026-12-16",
+  "base": "41a99c11d47d45ac08d83bb14386f745f3411c82",
+  "head": "79d72748e1a6df668eb562c36e1a1b9d5b133e5d",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/domain/harness-config.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "test/tools/message-note.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "Get-Concord-AI/concord-mcp",
+  "pr": 528,
+  "title": "fix(install): keep the user's own settings in the Codex Concord table",
+  "merged_at": "2026-12-16",
+  "base": "55503e6af677c7466e08e02230c959c643b22012",
+  "head": "52136ab77e5bac20ddfc256a5531c05b9610754f",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/install/codex-config.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "Get-Concord-AI/concord-mcp",
+  "pr": 523,
+  "title": "fix(artifacts): keep agent text from injecting markdown into review artifacts",
+  "merged_at": "2026-12-16",
+  "base": "55503e6af677c7466e08e02230c959c643b22012",
+  "head": "7c21256701ba7219794c4ab5e6c9031d1c2db7a3",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/artifacts/artifacts.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "test/artifacts/renderers.test.ts",
+    "red": true,
+    "class": "runtime"
+   }
+  ]
+ },
+ {
+  "repo": "Get-Concord-AI/concord-mcp",
+  "pr": 529,
+  "title": "fix(install): stop removing Grok's Concord table at array table headers",
+  "merged_at": "2026-12-16",
+  "base": "55503e6af677c7466e08e02230c959c643b22012",
+  "head": "f5da652781b1f6cdb0d3dad89f7cf32bdb055334",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/install/mcp-config.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "Get-Concord-AI/concord-mcp",
+  "pr": 517,
+  "title": "test: resolve the temp repo path so cloud status passes on macOS",
+  "merged_at": "2026-12-16",
+  "base": "55503e6af677c7466e08e02230c959c643b22012",
+  "head": "085e540205f2e71d3c8037b9510cda15be0270b6",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/cli/cloud-report.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "Get-Concord-AI/concord-mcp",
+  "pr": 521,
+  "title": "fix(handoff): let owners resume after an offer expires",
+  "merged_at": "2026-12-16",
+  "base": "55503e6af677c7466e08e02230c959c643b22012",
+  "head": "1273c3b2eed3f18322eebc1f0cb02dbad73c07b6",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/tools/handoff-lifecycle.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "Get-Concord-AI/concord-mcp",
+  "pr": 414,
+  "title": "feat: receive live Concord messages in OpenClaw",
+  "merged_at": "2026-11-25",
+  "base": "ba198c03aac144274e0e797da052a4f617ce05e2",
+  "head": "b29ddffc324ea89136c7f465d325ef4435215c7c",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "test/cli/openclaw-adapter.test.ts",
+    "red": true,
+    "class": "build"
+   },
+   {
+    "test": "test/install/adapters.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ }
+]

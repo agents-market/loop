@@ -1,0 +1,169 @@
+[
+ {
+  "repo": "prapaa-ai/agav",
+  "pr": 1521,
+  "title": "fix(schedule): run on either day when day-of-month and day-of-week are both set",
+  "merged_at": "2026-12-26",
+  "base": "99614ee2e92de785cd2e166ef8cec5790aebac16",
+  "head": "3b11c8baa3938550e5c3ff8403d2a4aa3034b400",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "source/__tests__/config-theme-scheduler.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "source/background-jobs/__tests__/schedule.cron.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "prapaa-ai/agav",
+  "pr": 1516,
+  "title": "feat(cli): add streaming JSON I/O formats (#218, #1428)",
+  "merged_at": "2026-12-25",
+  "base": "27060f9cda80214f412631946b18bf96d3f590fb",
+  "head": "9f45ba4f1f708d5d2ce817f76cbf079e5b08ae06",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "source/__tests__/stream-json.test.ts",
+    "red": true,
+    "class": "build"
+   }
+  ]
+ },
+ {
+  "repo": "prapaa-ai/agav",
+  "pr": 1509,
+  "title": "fix(find_files): match patterns with a path or a {a,b} list",
+  "merged_at": "2026-12-25",
+  "base": "123c0ea63647790689cb0b1ed81175d80cea975f",
+  "head": "1eb465a7eb17ea3203d2cabbcde9a56b16411d29",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "source/__tests__/tools.find-files.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "prapaa-ai/agav",
+  "pr": 1508,
+  "title": "fix(edit_notebook): keep parallel edits and support /undo",
+  "merged_at": "2026-12-25",
+  "base": "190dd1c87e033b9d4e8a95d0cbf06b81c8119d85",
+  "head": "c053cfcc454ed5e00833d5f948cc2e98473dde16",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "source/__tests__/tools.notebook-edit.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "prapaa-ai/agav",
+  "pr": 1507,
+  "title": "fix(edit_file): keep the other bytes of a file that is not UTF-8",
+  "merged_at": "2026-12-25",
+  "base": "697b4fd26f83450cae59ac4618e6212dfe339889",
+  "head": "8750123d2c8759b335db4908ec9b77b8f25af17e",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "source/__tests__/agent.loop.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "source/__tests__/tools.file-edit.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "source/__tests__/utils.undo.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "prapaa-ai/agav",
+  "pr": 1506,
+  "title": "feat(config): let users choose the /fast and /deep models",
+  "merged_at": "2026-12-25",
+  "base": "0af5520742c0aa9532a90e804ab44fff6f71bdde",
+  "head": "0b4c6207ae39925d5d0f9775576288244cf00f65",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "source/__tests__/cli.config-override.test.ts",
+    "red": true,
+    "class": "runtime"
+   },
+   {
+    "test": "source/__tests__/commands.model-recent.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "source/__tests__/commands.model-routing.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "source/__tests__/config.test.ts",
+    "red": false,
+    "class": "green"
+   }
+  ]
+ },
+ {
+  "repo": "prapaa-ai/agav",
+  "pr": 1505,
+  "title": "perf(sessions): keep only the clean exit marker in session state",
+  "merged_at": "2026-12-25",
+  "base": "43fbaa4304581a1db5f3e11235cd8fd93484216d",
+  "head": "ec98b79c9e172fe093bbc5a7a5f26b05ae6338c5",
+  "reverted": true,
+  "green_on_head": true,
+  "results": [
+   {
+    "test": "source/__tests__/config.session-state.test.ts",
+    "red": true,
+    "class": "assertion"
+   },
+   {
+    "test": "source/__tests__/use-agent.turn-summary.test.ts",
+    "red": true,
+    "class": "assertion"
+   }
+  ]
+ },
+ {
+  "repo": "prapaa-ai/agav",
+  "pr": 1513,
+  "title": "feat(approval): show live denial feedback counts and truncation",
+  "merged_at": "2026-12-25",
+  "base": "3fbd2f34a6f645822c904bc84182f80c9421f7f1",
+  "head": "261daf4db2c24005703c798da9ecb7ffe717add8",
+  "green_on_head": false,
+  "tests": 1,
+  "head_failed": [
+   "agav/source/__tests__/tool-confirm.test.ts"
+  ]
+ }
+]
