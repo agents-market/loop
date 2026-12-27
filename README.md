@@ -44,7 +44,7 @@ with an OpenCode, Claude Code or Codex CLI already configured:
 # one command: no key, no account, only the agent CLI already on your machine
 curl -fsSL https://raw.githubusercontent.com/agents-market/loop/main/review/pipeline.yaml \
   -o /tmp/lazy-review.yaml && \
-npx -y @agentsmarket/cli@0.36.0 pipeline call lazy-review --local --human \
+npx -y @agentsmarket/cli@0.37.0 pipeline call lazy-review --local --human \
   --file /tmp/lazy-review.yaml \
   --inputs '{"scope": "HEAD ."}'
 ```
