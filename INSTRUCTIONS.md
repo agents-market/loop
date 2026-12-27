@@ -223,7 +223,7 @@ into a temp directory and print a unified diff per changed file, so the moving
 parts are lines you can read: `LOOP_GATE_REF`, `LAZY_FIX_VERSION`,
 `LAZY_REVIEW_VERSION`, `AGENTSMARKET_CLI_VERSION`. Both write nothing;
 `--check` exits `1` while the copy differs, which is what a reminder job needs.
-Without a flag the same download replaces the two workflow files whole, or
+Without a flag the same download replaces the workflow files whole, or
 creates them when the repository has none.
 
 A template clone also has `scripts/sync-workflows.sh`; it is the same script and
