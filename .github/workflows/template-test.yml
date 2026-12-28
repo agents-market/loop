@@ -17,5 +17,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash scripts/sync-workflows.test.sh
+      - run: bash scripts/test-sync-workflows.sh
       - run: python3 scripts/check-loop-doctor.py
