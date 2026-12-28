@@ -36,7 +36,7 @@ base="https://raw.githubusercontent.com/$repo/$ref/workflows"
 staged=$(mktemp -d)
 trap 'rm -rf "$staged"' EXIT
 stale=0
-for f in lazy-review-daily.yml ai-issue-fix.yml lazy-proof.yml loop-canary-revert.yml; do
+for f in lazy-review-daily.yml ai-issue-fix.yml lazy-proof.yml deterministic-review.yml loop-canary-revert.yml; do
   curl -fsSL "$base/$f" -o "$staged/$f"
   # macOS sed wants the backup suffix; the file is replaced either way.
   sed -i.bak "s|^  LOOP_GATE_REF: latest$|  LOOP_GATE_REF: $ref|" "$staged/$f"

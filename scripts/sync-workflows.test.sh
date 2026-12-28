@@ -30,6 +30,10 @@ cat > "$fixtures/example/remote/$ref/workflows/lazy-proof.yml" <<'YAML'
 env:
   LOOP_GATE_REF: latest
 YAML
+cat > "$fixtures/example/remote/$ref/workflows/deterministic-review.yml" <<'YAML'
+env:
+  LOOP_GATE_REF: latest
+YAML
 mkdir -p "$fixtures/example/remote/$ref/scripts"
 printf 'print("revert")\n' > "$fixtures/example/remote/$ref/scripts/loop-revert.py"
 cat > "$fixtures/example/remote/$ref/workflows/loop-canary-revert.yml" <<'YAML'
@@ -74,6 +78,10 @@ cat > "$checkout/.github/workflows/lazy-proof.yml" <<'YAML'
 env:
   LOOP_GATE_REF: e6679ee497d3c109673e166792a10d9649f1afaf
 YAML
+cat > "$checkout/.github/workflows/deterministic-review.yml" <<'YAML'
+env:
+  LOOP_GATE_REF: e6679ee497d3c109673e166792a10d9649f1afaf
+YAML
 cat > "$checkout/.github/workflows/loop-canary-revert.yml" <<'YAML'
 env:
   LOOP_GATE_REF: e6679ee497d3c109673e166792a10d9649f1afaf
@@ -104,12 +112,13 @@ grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/ai-issue-fix.yml || fail "ap
 grep -q "LAZY_FIX_VERSION: '0.1.6'" .github/workflows/ai-issue-fix.yml || fail "apply did not take the source pins"
 grep -q "LAZY_REVIEW_VERSION: '1.6.0'" .github/workflows/lazy-review-daily.yml || fail "apply skipped the review workflow"
 grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/lazy-proof.yml || fail "apply skipped the proof workflow"
+grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/deterministic-review.yml || fail "apply skipped the deterministic review workflow"
 grep -q "^  LOOP_REVERT_SHA256: $revert_sha$" .github/workflows/loop-canary-revert.yml || fail "apply did not pin the revert script hash"
 
 if ! out=$("$script" --check example/remote "$ref" 2>&1); then
   fail "--check exited non-zero after apply"
 fi
-[ "$(grep -c '^up to date: ' <<<"$out")" = 4 ] || fail "--check did not report all four files up to date"
+[ "$(grep -c '^up to date: ' <<<"$out")" = 5 ] || fail "--check did not report all five files up to date"
 
 # install: a repository that has no workflows yet
 install=$root/install
@@ -119,6 +128,7 @@ cd "$install"
 grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/ai-issue-fix.yml || fail "install did not create the fix workflow"
 grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/lazy-review-daily.yml || fail "install did not create the review workflow"
 grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/lazy-proof.yml || fail "install did not create the proof workflow"
+grep -q "^  LOOP_GATE_REF: $ref$" .github/workflows/deterministic-review.yml || fail "install did not create the deterministic review workflow"
 grep -q "^  LOOP_REVERT_SHA256: $revert_sha$" .github/workflows/loop-canary-revert.yml || fail "install did not pin the revert script hash"
 
 # The local-review copy in review/pipeline.yaml is what the one-command README
